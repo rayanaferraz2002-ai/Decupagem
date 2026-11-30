@@ -1,0 +1,152 @@
+{
+ "MVI_0327.MP4": [],
+ "MVI_0614.MP4": [
+  {
+   "ini": 5.74,
+   "fim": 7.14,
+   "texto": "MÚSICA",
+   "palavras": [
+    {
+     "p": "MÚSICA",
+     "ini": 5.74,
+     "fim": 7.14,
+     "prob": 0.52
+    }
+   ]
+  }
+ ],
+ "MVI_0671.MP4": [
+  {
+   "ini": 1.64,
+   "fim": 3.04,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 1.64,
+     "fim": 3.04,
+     "prob": 0.42
+    }
+   ]
+  },
+  {
+   "ini": 3.04,
+   "fim": 4.74,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 3.04,
+     "fim": 4.74,
+     "prob": 0.5
+    }
+   ]
+  },
+  {
+   "ini": 4.74,
+   "fim": 6.66,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 4.74,
+     "fim": 6.66,
+     "prob": 0.89
+    }
+   ]
+  }
+ ],
+ "MVI_0702.MP4": [
+  {
+   "ini": 1.94,
+   "fim": 3.34,
+   "texto": "MÚSICA",
+   "palavras": [
+    {
+     "p": "MÚSICA",
+     "ini": 1.94,
+     "fim": 3.34,
+     "prob": 0.51
+    }
+   ]
+  }
+ ],
+ "MVI_0703.MP4": [
+  {
+   "ini": 6.74,
+   "fim": 8.3,
+   "texto": "Inscreva-se no canal!",
+   "palavras": [
+    {
+     "p": "Inscreva",
+     "ini": 6.74,
+     "fim": 8.14,
+     "prob": 0.62
+    },
+    {
+     "p": "-se",
+     "ini": 8.14,
+     "fim": 8.3,
+     "prob": 0.99
+    },
+    {
+     "p": "no",
+     "ini": 8.3,
+     "fim": 8.3,
+     "prob": 0.4
+    },
+    {
+     "p": "canal!",
+     "ini": 8.3,
+     "fim": 8.3,
+     "prob": 0.71
+    }
+   ]
+  }
+ ],
+ "MVI_0722.MP4": [
+  {
+   "ini": 2.06,
+   "fim": 3.46,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 2.06,
+     "fim": 3.46,
+     "prob": 0.47
+    }
+   ]
+  }
+ ],
+ "MVI_0723.MP4": [
+  {
+   "ini": 3.9,
+   "fim": 5.3,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 3.9,
+     "fim": 5.3,
+     "prob": 0.48
+    }
+   ]
+  }
+ ],
+ "MVI_0725.MP4": [
+  {
+   "ini": 2.62,
+   "fim": 4.02,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 2.62,
+     "fim": 4.02,
+     "prob": 0.48
+    }
+   ]
+  }
+ ]
+}

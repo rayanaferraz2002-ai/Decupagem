@@ -1,0 +1,148 @@
+{
+ "_doc": "Cada plano: clipe, janela [a,b] (s no original) onde o script procura o melhor trecho, batidas (duração), zoom (zoom-in lento), transicao_entrada, fade_out.",
+ "nome": "Ketchup TT - maquina e lanche",
+ "fps": 30,
+ "largura": 1080,
+ "altura": 1920,
+ "musica": {
+  "arquivo": "Grateful (Instrumental).mp4",
+  "inicio_aprox": 70.19,
+  "volume_db": -3,
+  "fade_out_s": 1.5
+ },
+ "planos": [
+  {
+   "cena": "1",
+   "clipe": "MVI_0327",
+   "janela": [
+    0.3,
+    3.9
+   ],
+   "batidas": 2,
+   "motivo": "direcional: cena rápida do ketchup em cima da mesa"
+  },
+  {
+   "cena": "2",
+   "clipe": "MVI_0702",
+   "janela": [
+    0.05,
+    3.55
+   ],
+   "batidas": 5,
+   "zoom": 1.2,
+   "motivo": "direcional: frasco sendo aberto, com zoom-in; termina no drop da música"
+  },
+  {
+   "cena": "3",
+   "clipe": "MVI_0614",
+   "janela": [
+    0.5,
+    4.9
+   ],
+   "batidas": 2,
+   "motivo": "ketchup no lanche (entra no drop)"
+  },
+  {
+   "cena": "3",
+   "clipe": "MVI_0722",
+   "janela": [
+    0.1,
+    2.2
+   ],
+   "batidas": 2,
+   "motivo": "máquina: garra levando um frasco"
+  },
+  {
+   "cena": "3",
+   "clipe": "MVI_0671",
+   "janela": [
+    0.3,
+    6.4
+   ],
+   "batidas": 2,
+   "motivo": "ketchup no lanche"
+  },
+  {
+   "cena": "3",
+   "clipe": "MVI_0723",
+   "janela": [
+    0.0,
+    1.45
+   ],
+   "batidas": 2,
+   "motivo": "máquina: cliente jogando, apertando o botão"
+  },
+  {
+   "cena": "3",
+   "clipe": "MVI_0703",
+   "janela": [
+    3.0,
+    8.5
+   ],
+   "batidas": 2,
+   "motivo": "ketchup no lanche"
+  },
+  {
+   "cena": "3",
+   "clipe": "MVI_0723",
+   "janela": [
+    5.5,
+    9.3
+   ],
+   "batidas": 2,
+   "motivo": "máquina: garra descendo sobre os frascos"
+  },
+  {
+   "cena": "3",
+   "clipe": "MVI_0725",
+   "janela": [
+    0.2,
+    4.9
+   ],
+   "batidas": 2,
+   "motivo": "ketchup no lanche"
+  },
+  {
+   "cena": "3",
+   "clipe": "MVI_0722",
+   "janela": [
+    3.6,
+    5.4
+   ],
+   "batidas": 2,
+   "motivo": "máquina: cliente reagindo, gesticulando"
+  },
+  {
+   "cena": "3",
+   "clipe": "MVI_0614",
+   "janela": [
+    5.5,
+    8.0
+   ],
+   "batidas": 2,
+   "motivo": "ketchup no lanche (outro momento do 0614: falta material diferente)"
+  },
+  {
+   "cena": "4",
+   "clipe": "MVI_0723",
+   "janela": [
+    13.9,
+    17.6
+   ],
+   "batidas": 5,
+   "motivo": "reação espontânea: cliente comemora e ri olhando para a câmera"
+  },
+  {
+   "cena": "4",
+   "clipe": "MVI_0725",
+   "janela": [
+    6.4,
+    10.95
+   ],
+   "batidas": 6,
+   "fade_out": true,
+   "motivo": "aprovação: a mordida no lanche com ketchup, fecha com fade"
+  }
+ ],
+ "nota_texto": "Sem texto na tela: o direcional não pede texto e não há referência; por isso não há .srt."
+}
