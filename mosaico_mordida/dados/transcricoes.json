@@ -1,0 +1,239 @@
+{
+ "grupolocale_pindown.io_1796125857.mp4": [
+  {
+   "ini": 3.22,
+   "fim": 4.62,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 3.22,
+     "fim": 4.62,
+     "prob": 0.41
+    }
+   ]
+  }
+ ],
+ "MVI_0334.MP4": [
+  {
+   "ini": 0.0,
+   "fim": 1.56,
+   "texto": ".",
+   "palavras": [
+    {
+     "p": ".",
+     "ini": 0.0,
+     "fim": 1.56,
+     "prob": 0.02
+    }
+   ]
+  },
+  {
+   "ini": 3.76,
+   "fim": 5.16,
+   "texto": ".",
+   "palavras": [
+    {
+     "p": ".",
+     "ini": 3.76,
+     "fim": 5.16,
+     "prob": 0.93
+    }
+   ]
+  }
+ ],
+ "MVI_0613.MP4": [
+  {
+   "ini": 15.88,
+   "fim": 17.28,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 15.88,
+     "fim": 17.28,
+     "prob": 0.42
+    }
+   ]
+  }
+ ],
+ "MVI_0616.MP4": [
+  {
+   "ini": 4.44,
+   "fim": 5.84,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 4.44,
+     "fim": 5.84,
+     "prob": 0.46
+    }
+   ]
+  },
+  {
+   "ini": 5.84,
+   "fim": 8.52,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 5.84,
+     "fim": 8.52,
+     "prob": 0.22
+    }
+   ]
+  }
+ ],
+ "MVI_0617.MP4": [
+  {
+   "ini": 2.74,
+   "fim": 4.14,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 2.74,
+     "fim": 4.14,
+     "prob": 0.48
+    }
+   ]
+  }
+ ],
+ "MVI_0669.MP4": [
+  {
+   "ini": 2.98,
+   "fim": 4.38,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 2.98,
+     "fim": 4.38,
+     "prob": 0.46
+    }
+   ]
+  }
+ ],
+ "MVI_0670.MP4": [
+  {
+   "ini": 0.0,
+   "fim": 3.3,
+   "texto": "A CIDA STUDIO",
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 0.0,
+     "fim": 1.46,
+     "prob": 0.03
+    },
+    {
+     "p": "CIDA",
+     "ini": 1.46,
+     "fim": 1.68,
+     "prob": 0.18
+    },
+    {
+     "p": "STUDIO",
+     "ini": 1.68,
+     "fim": 3.3,
+     "prob": 0.22
+    }
+   ]
+  },
+  {
+   "ini": 3.3,
+   "fim": 5.02,
+   "texto": "A CIDA STUDIO",
+   "palavras": [
+    {
+     "p": "A",
+     "ini": 3.3,
+     "fim": 3.8,
+     "prob": 0.04
+    },
+    {
+     "p": "CIDA",
+     "ini": 3.8,
+     "fim": 4.52,
+     "prob": 0.7
+    },
+    {
+     "p": "STUDIO",
+     "ini": 4.52,
+     "fim": 5.02,
+     "prob": 0.85
+    }
+   ]
+  },
+  {
+   "ini": 5.02,
+   "fim": 5.12,
+   "texto": "Dzidane",
+   "palavras": [
+    {
+     "p": "Dzidane",
+     "ini": 5.02,
+     "fim": 5.12,
+     "prob": 0.66
+    }
+   ]
+  },
+  {
+   "ini": 5.12,
+   "fim": 7.16,
+   "texto": "Dzidane",
+   "palavras": [
+    {
+     "p": "Dzidane",
+     "ini": 5.12,
+     "fim": 7.16,
+     "prob": 0.91
+    }
+   ]
+  },
+  {
+   "ini": 7.16,
+   "fim": 7.88,
+   "texto": "Dzidane",
+   "palavras": [
+    {
+     "p": "Dzidane",
+     "ini": 7.16,
+     "fim": 7.88,
+     "prob": 0.94
+    }
+   ]
+  }
+ ],
+ "MVI_0672.MP4": [
+  {
+   "ini": 2.7,
+   "fim": 4.1,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 2.7,
+     "fim": 4.1,
+     "prob": 0.49
+    }
+   ]
+  }
+ ],
+ "MVI_0724.MP4": [
+  {
+   "ini": 3.0,
+   "fim": 4.4,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 3.0,
+     "fim": 4.4,
+     "prob": 0.48
+    }
+   ]
+  }
+ ]
+}

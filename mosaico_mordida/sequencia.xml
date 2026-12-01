@@ -4,7 +4,7 @@
   <sequence id="sequence-1">
     <uuid>bcee9e0a-8a58-5648-aac0-739a50caca6d</uuid>
     <name>Mosaico mordidas embaixadores</name>
-    <duration>175</duration>
+    <duration>251</duration>
     <rate>
       <timebase>25</timebase>
       <ntsc>FALSE</ntsc>
@@ -44,9 +44,9 @@
               <ntsc>FALSE</ntsc>
             </rate>
             <start>0</start>
-            <end>175</end>
-            <in>25</in>
-            <out>200</out>
+            <end>251</end>
+            <in>8</in>
+            <out>228</out>
             <alphatype>none</alphatype>
             <pixelaspectratio>square</pixelaspectratio>
             <anamorphic>FALSE</anamorphic>
@@ -123,6 +123,37 @@
             </filter>
             <filter>
               <effect>
+                <name>Time Remap</name>
+                <effectid>timeremap</effectid>
+                <effectcategory>motion</effectcategory>
+                <effecttype>motion</effecttype>
+                <mediatype>video</mediatype>
+                <parameter>
+                  <parameterid>variablespeed</parameterid>
+                  <name>variablespeed</name>
+                  <value>0</value>
+                </parameter>
+                <parameter>
+                  <parameterid>speed</parameterid>
+                  <name>speed</name>
+                  <valuemin>-100000</valuemin>
+                  <valuemax>100000</valuemax>
+                  <value>87.49</value>
+                </parameter>
+                <parameter>
+                  <parameterid>reverse</parameterid>
+                  <name>reverse</name>
+                  <value>FALSE</value>
+                </parameter>
+                <parameter>
+                  <parameterid>frameblending</parameterid>
+                  <name>frameblending</name>
+                  <value>FALSE</value>
+                </parameter>
+              </effect>
+            </filter>
+            <filter>
+              <effect>
                 <name>Crop</name>
                 <effectid>crop</effectid>
                 <effectcategory>motion</effectcategory>
@@ -160,8 +191,8 @@
             </filter>
           </clipitem>
           <transitionitem>
-            <start>165</start>
-            <end>175</end>
+            <start>239</start>
+            <end>251</end>
             <alignment>end-black</alignment>
             <rate>
               <timebase>25</timebase>
@@ -189,9 +220,9 @@
               <ntsc>FALSE</ntsc>
             </rate>
             <start>0</start>
-            <end>175</end>
-            <in>112</in>
-            <out>287</out>
+            <end>251</end>
+            <in>92</in>
+            <out>343</out>
             <alphatype>none</alphatype>
             <pixelaspectratio>square</pixelaspectratio>
             <anamorphic>FALSE</anamorphic>
@@ -318,9 +349,9 @@
               <ntsc>FALSE</ntsc>
             </rate>
             <start>0</start>
-            <end>175</end>
+            <end>251</end>
             <in>0</in>
-            <out>175</out>
+            <out>251</out>
             <alphatype>none</alphatype>
             <pixelaspectratio>square</pixelaspectratio>
             <anamorphic>FALSE</anamorphic>
@@ -447,9 +478,9 @@
               <ntsc>FALSE</ntsc>
             </rate>
             <start>0</start>
-            <end>175</end>
-            <in>18</in>
-            <out>193</out>
+            <end>251</end>
+            <in>0</in>
+            <out>236</out>
             <alphatype>none</alphatype>
             <pixelaspectratio>square</pixelaspectratio>
             <anamorphic>FALSE</anamorphic>
@@ -526,6 +557,37 @@
             </filter>
             <filter>
               <effect>
+                <name>Time Remap</name>
+                <effectid>timeremap</effectid>
+                <effectcategory>motion</effectcategory>
+                <effecttype>motion</effecttype>
+                <mediatype>video</mediatype>
+                <parameter>
+                  <parameterid>variablespeed</parameterid>
+                  <name>variablespeed</name>
+                  <value>0</value>
+                </parameter>
+                <parameter>
+                  <parameterid>speed</parameterid>
+                  <name>speed</name>
+                  <valuemin>-100000</valuemin>
+                  <valuemax>100000</valuemax>
+                  <value>94.22</value>
+                </parameter>
+                <parameter>
+                  <parameterid>reverse</parameterid>
+                  <name>reverse</name>
+                  <value>FALSE</value>
+                </parameter>
+                <parameter>
+                  <parameterid>frameblending</parameterid>
+                  <name>frameblending</name>
+                  <value>FALSE</value>
+                </parameter>
+              </effect>
+            </filter>
+            <filter>
+              <effect>
                 <name>Crop</name>
                 <effectid>crop</effectid>
                 <effectcategory>motion</effectcategory>
@@ -576,9 +638,9 @@
               <ntsc>FALSE</ntsc>
             </rate>
             <start>0</start>
-            <end>175</end>
-            <in>215</in>
-            <out>390</out>
+            <end>251</end>
+            <in>190</in>
+            <out>441</out>
             <alphatype>none</alphatype>
             <pixelaspectratio>square</pixelaspectratio>
             <anamorphic>FALSE</anamorphic>
@@ -705,9 +767,9 @@
               <ntsc>FALSE</ntsc>
             </rate>
             <start>0</start>
-            <end>175</end>
-            <in>48</in>
-            <out>223</out>
+            <end>251</end>
+            <in>25</in>
+            <out>270</out>
             <alphatype>none</alphatype>
             <pixelaspectratio>square</pixelaspectratio>
             <anamorphic>FALSE</anamorphic>
@@ -784,6 +846,37 @@
             </filter>
             <filter>
               <effect>
+                <name>Time Remap</name>
+                <effectid>timeremap</effectid>
+                <effectcategory>motion</effectcategory>
+                <effecttype>motion</effecttype>
+                <mediatype>video</mediatype>
+                <parameter>
+                  <parameterid>variablespeed</parameterid>
+                  <name>variablespeed</name>
+                  <value>0</value>
+                </parameter>
+                <parameter>
+                  <parameterid>speed</parameterid>
+                  <name>speed</name>
+                  <valuemin>-100000</valuemin>
+                  <valuemax>100000</valuemax>
+                  <value>97.55</value>
+                </parameter>
+                <parameter>
+                  <parameterid>reverse</parameterid>
+                  <name>reverse</name>
+                  <value>FALSE</value>
+                </parameter>
+                <parameter>
+                  <parameterid>frameblending</parameterid>
+                  <name>frameblending</name>
+                  <value>FALSE</value>
+                </parameter>
+              </effect>
+            </filter>
+            <filter>
+              <effect>
                 <name>Crop</name>
                 <effectid>crop</effectid>
                 <effectcategory>motion</effectcategory>
@@ -834,9 +927,9 @@
               <ntsc>FALSE</ntsc>
             </rate>
             <start>0</start>
-            <end>175</end>
-            <in>20</in>
-            <out>195</out>
+            <end>251</end>
+            <in>0</in>
+            <out>197</out>
             <alphatype>none</alphatype>
             <pixelaspectratio>square</pixelaspectratio>
             <anamorphic>FALSE</anamorphic>
@@ -913,6 +1006,37 @@
             </filter>
             <filter>
               <effect>
+                <name>Time Remap</name>
+                <effectid>timeremap</effectid>
+                <effectcategory>motion</effectcategory>
+                <effecttype>motion</effecttype>
+                <mediatype>video</mediatype>
+                <parameter>
+                  <parameterid>variablespeed</parameterid>
+                  <name>variablespeed</name>
+                  <value>0</value>
+                </parameter>
+                <parameter>
+                  <parameterid>speed</parameterid>
+                  <name>speed</name>
+                  <valuemin>-100000</valuemin>
+                  <valuemax>100000</valuemax>
+                  <value>78.43</value>
+                </parameter>
+                <parameter>
+                  <parameterid>reverse</parameterid>
+                  <name>reverse</name>
+                  <value>FALSE</value>
+                </parameter>
+                <parameter>
+                  <parameterid>frameblending</parameterid>
+                  <name>frameblending</name>
+                  <value>FALSE</value>
+                </parameter>
+              </effect>
+            </filter>
+            <filter>
+              <effect>
                 <name>Crop</name>
                 <effectid>crop</effectid>
                 <effectcategory>motion</effectcategory>
@@ -963,9 +1087,9 @@
               <ntsc>FALSE</ntsc>
             </rate>
             <start>0</start>
-            <end>175</end>
-            <in>123</in>
-            <out>298</out>
+            <end>251</end>
+            <in>95</in>
+            <out>346</out>
             <alphatype>none</alphatype>
             <pixelaspectratio>square</pixelaspectratio>
             <anamorphic>FALSE</anamorphic>
@@ -1100,9 +1224,9 @@
               <ntsc>FALSE</ntsc>
             </rate>
             <start>0</start>
-            <end>175</end>
+            <end>251</end>
             <in>819</in>
-            <out>994</out>
+            <out>1070</out>
             <file id="file-musica">
               <name>Chic_Sweet_Instrumental.mp4</name>
               <pathurl>file://localhost/MIDIA/Chic_Sweet_Instrumental.mp4</pathurl>
@@ -1137,14 +1261,230 @@
                   <name>Level</name>
                   <valuemin>0</valuemin>
                   <valuemax>3.98109</valuemax>
-                  <value>0.70795</value>
+                  <value>0.39811</value>
                 </parameter>
               </effect>
             </filter>
           </clipitem>
           <transitionitem>
-            <start>150</start>
-            <end>175</end>
+            <start>213</start>
+            <end>251</end>
+            <alignment>end</alignment>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <effect>
+              <name>Cross Fade (+3dB)</name>
+              <effectid>Cross Fade (+3dB)</effectid>
+              <effectcategory>Dissolve</effectcategory>
+              <effecttype>transition</effecttype>
+              <mediatype>audio</mediatype>
+            </effect>
+          </transitionitem>
+          <enabled>TRUE</enabled>
+          <locked>FALSE</locked>
+        </track>
+        <track>
+          <clipitem id="amb-MVI_0616">
+            <masterclipid>master-amb-MVI_0616</masterclipid>
+            <name>MVI_0616.MP4</name>
+            <enabled>TRUE</enabled>
+            <duration>473</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>251</end>
+            <in>0</in>
+            <out>251</out>
+            <file id="file-amb-MVI_0616">
+              <name>MVI_0616.MP4</name>
+              <pathurl>file://localhost/MIDIA/MVI_0616.MP4</pathurl>
+              <rate>
+                <timebase>25</timebase>
+                <ntsc>FALSE</ntsc>
+              </rate>
+              <duration>473</duration>
+              <media>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>16</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>2</channelcount>
+                </audio>
+              </media>
+            </file>
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <parameter>
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>0.1</value>
+                </parameter>
+              </effect>
+            </filter>
+          </clipitem>
+          <transitionitem>
+            <start>213</start>
+            <end>251</end>
+            <alignment>end</alignment>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <effect>
+              <name>Cross Fade (+3dB)</name>
+              <effectid>Cross Fade (+3dB)</effectid>
+              <effectcategory>Dissolve</effectcategory>
+              <effecttype>transition</effecttype>
+              <mediatype>audio</mediatype>
+            </effect>
+          </transitionitem>
+          <enabled>TRUE</enabled>
+          <locked>FALSE</locked>
+        </track>
+        <track>
+          <clipitem id="amb-MVI_0613">
+            <masterclipid>master-amb-MVI_0613</masterclipid>
+            <name>MVI_0613.MP4</name>
+            <enabled>TRUE</enabled>
+            <duration>482</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>251</end>
+            <in>190</in>
+            <out>441</out>
+            <file id="file-amb-MVI_0613">
+              <name>MVI_0613.MP4</name>
+              <pathurl>file://localhost/MIDIA/MVI_0613.MP4</pathurl>
+              <rate>
+                <timebase>25</timebase>
+                <ntsc>FALSE</ntsc>
+              </rate>
+              <duration>482</duration>
+              <media>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>16</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>2</channelcount>
+                </audio>
+              </media>
+            </file>
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <parameter>
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>0.1</value>
+                </parameter>
+              </effect>
+            </filter>
+          </clipitem>
+          <transitionitem>
+            <start>213</start>
+            <end>251</end>
+            <alignment>end</alignment>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <effect>
+              <name>Cross Fade (+3dB)</name>
+              <effectid>Cross Fade (+3dB)</effectid>
+              <effectcategory>Dissolve</effectcategory>
+              <effecttype>transition</effecttype>
+              <mediatype>audio</mediatype>
+            </effect>
+          </transitionitem>
+          <enabled>TRUE</enabled>
+          <locked>FALSE</locked>
+        </track>
+        <track>
+          <clipitem id="sfx">
+            <masterclipid>master-sfx</masterclipid>
+            <name>sfx_mordidas.wav</name>
+            <enabled>TRUE</enabled>
+            <duration>254</duration>
+            <rate>
+              <timebase>25</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>0</start>
+            <end>251</end>
+            <in>0</in>
+            <out>251</out>
+            <file id="file-sfx">
+              <name>sfx_mordidas.wav</name>
+              <pathurl>file://localhost/MIDIA/sfx_mordidas.wav</pathurl>
+              <rate>
+                <timebase>25</timebase>
+                <ntsc>FALSE</ntsc>
+              </rate>
+              <duration>254</duration>
+              <media>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>16</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>2</channelcount>
+                </audio>
+              </media>
+            </file>
+            <sourcetrack>
+              <mediatype>audio</mediatype>
+              <trackindex>1</trackindex>
+            </sourcetrack>
+            <filter>
+              <effect>
+                <name>Audio Levels</name>
+                <effectid>audiolevels</effectid>
+                <effectcategory>audiolevels</effectcategory>
+                <effecttype>audiolevels</effecttype>
+                <mediatype>audio</mediatype>
+                <parameter>
+                  <parameterid>level</parameterid>
+                  <name>Level</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>3.98109</valuemax>
+                  <value>1.0</value>
+                </parameter>
+              </effect>
+            </filter>
+          </clipitem>
+          <transitionitem>
+            <start>213</start>
+            <end>251</end>
             <alignment>end</alignment>
             <rate>
               <timebase>25</timebase>

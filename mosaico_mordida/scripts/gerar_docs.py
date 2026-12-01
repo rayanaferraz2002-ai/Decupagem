@@ -15,6 +15,12 @@ def tc(f): s = int(f // FPS); return f"00:00:{s:02d}:{int(f % FPS):02d}"
 def stc(x): f = round(x * 24000 / 1001); return f"{f // 24 // 60:02d}:{f // 24 % 60:02d}:{f % 24:02d}"
 
 
+EVENTOS = []
+try:
+    _ev = json.load(open(os.path.join(out, os.path.splitext((P.get("sfx") or {}).get("arquivo", "x.wav"))[0] + "_eventos.json")))
+    EVENTOS = [f"{tc(round(t * FPS))} — {tipo} ({c})" for tipo, c, t in sorted(_ev, key=lambda e: e[2])]
+except Exception:
+    pass
 pos = ["topo-esq.", "topo-dir."] + [f"linha {r + 1}-{'esq.' if c == 0 else 'dir.'}" for r in range(1, S["grade"][1] - 1) for c in range(2)] + ["base-esq.", "base-dir."]
 T = ["| # | Trilha | Posição na grade | Arquivo original | Entrada → saída no original | Motivo |", "|---|---|---|---|---|---|"]
 for q in Q:
@@ -44,13 +50,21 @@ O XML leva Scale, Center e Crop. Se algum quadro vier fora do lugar, aplique à 
 - [ ] Fade-out da música: Cross Fade de {M['fade_out_s']} s em {tc(DUR - fo)} → {tc(DUR)}. Se não vier, faça com keyframes de volume.
 - [ ] Música começa em {M['in_s']:.3f} s da faixa (XML: quadro {round(M['in_s'] * FPS)} = {round(M['in_s'] * FPS) / FPS:.3f} s).
 
-## 4. Áudio
-- Só música (−3 dB). O som de câmera dos clipes não entra (são 8 ao mesmo tempo, só ruído de salão).
+## 4. Câmera lenta (filtro Time Remap no XML — confira)
+""" + ("\n".join(f"- [ ] V{q['n']} {q['clipe']}: velocidade **{q['velocidade'] * 100:.1f}%** (Clique direito → Velocidade/Duração). Precisa cobrir 00:00:00:00 → {tc(DUR)}." for q in Q if q.get('velocidade', 1) < 1) or "- Nenhuma.") + f"""
+- Se a importação falhar, use **`sequencia_sem_camera_lenta.xml`** e aplique essas velocidades à mão (os clipes lentos vão chegar mais curtos na timeline).
 
-## 5. Velocidade / textos
-- Sem alteração de velocidade. Sem texto na tela (o direcional não pede), então não há .srt.
+## 5. Áudio
+- **A1** música ({M['volume_db']} dB) · **A2/A3** ambiente real do salão ({', '.join((P.get('ambiente') or {}).get('clipes', []))}, {(P.get('ambiente') or {}).get('volume_db')} dB) · **A4** efeitos `{(P.get('sfx') or {}).get('arquivo')}`.
+- [ ] Copie **`{(P.get('sfx') or {}).get('arquivo')}`** (entregue junto) para a pasta dos vídeos antes de importar, para o Link Media achar.
+- [ ] **Os efeitos são SINTETIZADOS** (os clipes não captaram mastigação nem "hmm"): mordida crocante em cada quadro, mastigação em metade deles e 3 "hmm". Se algum não convencer, troque por um efeito gravado (Adobe Stock / banco de SFX) no mesmo ponto:
+""" + "\n".join(f"      - {e}" for e in EVENTOS) + """
+- Se as trilhas de áudio extras travarem a importação, use **`sequencia_so_musica.xml`** e arraste o `sfx_mordidas.wav` para uma trilha começando em 00:00:00:00.
 
-## 6. Cor (não vai no XML)
+## 6. Textos
+- Sem texto na tela (o direcional não pede), então não há .srt.
+
+## 7. Cor (não vai no XML)
 - [ ] Os clipes vêm de lugares diferentes (salão interno, área externa, fundo rosa). Lumetri por trilha para igualar temperatura e exposição; o mosaico fica mais limpo com o tom parecido entre os quadros.
 """
 open(os.path.join(out, "checklist_premiere.md"), "w").write(C)

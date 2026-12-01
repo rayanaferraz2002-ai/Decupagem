@@ -12,7 +12,10 @@ if len(tr) != len(P["quadros"]): E.append(f"{len(tr)} trilhas de vídeo, plano t
 cob = set()
 for t, q in zip(tr, P["quadros"]):
     c = t.find("clipitem"); s, e, i, o = (int(c.findtext(k)) for k in ("start", "end", "in", "out"))
-    if (s, e) != (0, DUR) or o - i != DUR: E.append(f"{q['clipe']}: tempos errados")
+    vel = q.get("velocidade", 1.0)
+    if (s, e) != (0, DUR) or abs((o - i) - DUR * vel) > 1: E.append(f"{q['clipe']}: tempos errados")
+    sp = c.findtext("filter/effect[effectid='timeremap']/parameter[parameterid='speed']/value")
+    if (vel < 1.0) != (sp is not None) or (sp is not None and abs(float(sp) - vel * 100) > 0.1): E.append(f"{q['clipe']}: velocidade no XML não confere")
     if o > int(c.findtext("duration")): E.append(f"{q['clipe']}: out passa do fim da mídia")
     if c.findtext("file/name") != q["arquivo"] or not os.path.exists(f"{orig}/{q['arquivo']}"): E.append(f"{q['clipe']}: original não encontrado")
     sv = float(c.findtext("filter/effect[effectid='basic']/parameter[parameterid='scale']/value"))
@@ -22,8 +25,12 @@ for t, q in zip(tr, P["quadros"]):
     cob.add((q["x"], q["y"]))
 if len(cob) != len(P["quadros"]): E.append("quadros sobrepostos")
 if sum(q["w"] * q["h"] for q in P["quadros"]) != S["largura"] * S["altura"]: E.append("a grade não cobre a tela inteira")
-mus = seq.findall("media/audio/track/clipitem")
-if len(mus) != 1 or int(mus[0].findtext("end")) != DUR: E.append("música não cobre a sequência")
+aud = seq.findall("media/audio/track/clipitem")
+esp = 1 + len((P.get("ambiente") or {}).get("clipes", [])) + (1 if P.get("sfx") else 0)
+if len(aud) != esp: E.append(f"{len(aud)} clipes de áudio, esperado {esp} (música + ambiente + efeitos)")
+for c in aud:
+    if int(c.findtext("end")) != DUR: E.append(f"áudio {c.findtext('name')} não cobre a sequência")
+    if any(ch in c.findtext("file/name") for ch in "&()"): E.append(f"nome de arquivo com & ou parênteses: {c.findtext('file/name')}")
 msg = "OTIO não instalado"
 try:
     import opentimelineio as otio

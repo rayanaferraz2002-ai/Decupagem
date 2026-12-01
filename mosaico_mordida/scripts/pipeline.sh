@@ -12,7 +12,10 @@ fi
 [ -f "$WORK/musica.wav" ] || ffmpeg -v error -y -i "$MUS" -ac 2 -ar 48000 "$WORK/musica.wav"
 [ -f "$R/dados/mapa_batidas_musica.json" ] || python3 -I "$G/analisar_musica.py" "$WORK/musica.wav" "$R/dados/mapa_batidas_musica.json"
 python3 -I "$R/scripts/montar_plano.py" "$R/dados/escolhas.json" "$R/dados/mapa_batidas_musica.json" "$MAT/clipes" "$R/plano.json"
-python3 -I "$R/scripts/gerar_preview.py" "$R/plano.json" "$MAT/clipes" "$MUS" "$R/preview.mp4"
-python3 -I "$R/scripts/gerar_xml.py" "$R/plano.json" "$MAT/clipes" "$MUS" "$R/sequencia.xml" ${BASE:+--base "$BASE"}
+SEM=$(python3 -I -c "import json,sys;print(json.load(open(sys.argv[1]))['sfx'].get('semente',7))" "$R/dados/escolhas.json")
+python3 -I "$R/scripts/gerar_sfx.py" "$R/plano.json" "$R/sfx_mordidas.wav" "$SEM"   # efeitos sintetizados
+python3 -I "$R/scripts/gerar_preview.py" "$R/plano.json" "$MAT/clipes" "$MUS" "$R/preview.mp4" "$R/sfx_mordidas.wav"
+python3 -I "$R/scripts/gerar_xml.py" "$R/plano.json" "$MAT/clipes" "$MUS" "$R/sequencia.xml" "$R/sfx_mordidas.wav" ${BASE:+--base "$BASE"}
+python3 -I "$R/scripts/gerar_reservas_xml.py" "$R/sequencia.xml" "$R"
 python3 -I "$R/scripts/validar_xml.py" "$R/sequencia.xml" "$R/plano.json" "$MAT/clipes"
 python3 -I "$R/scripts/gerar_docs.py" "$R/plano.json" "$R"
