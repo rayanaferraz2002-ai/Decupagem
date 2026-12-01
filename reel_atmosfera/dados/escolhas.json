@@ -1,0 +1,103 @@
+{
+ "_doc": "Reel horizontal 1280x720@30. Cada plano: clipe, janela [a,b] (s no original) onde o script escolhe o melhor trecho, batidas, transicao_entrada (corte|dissolve), y_centro (só p/ clipes em pé: centro vertical da faixa 16:9 recortada, 0-1).",
+ "nome": "Reel atmosfera So Luiz",
+ "fps": 30,
+ "largura": 1280,
+ "altura": 720,
+ "musica": {
+  "arquivo": "Corinthian Leather (Instrumental).mp4",
+  "inicio_aprox": 46.76,
+  "volume_db": -3,
+  "fade_out_s": 1.5
+ },
+ "dissolve_f": 10,
+ "fade_video_s": 0.6,
+ "planos": [
+  {
+   "cena": "1 detalhe de marca",
+   "clipe": "MVI_9479",
+   "janela": [
+    0.1,
+    4.0
+   ],
+   "batidas": 4,
+   "motivo": "selo 'A' pendurado, luzes do salão desfocadas ao fundo"
+  },
+  {
+   "cena": "1 detalhe de marca",
+   "clipe": "MVI_9471",
+   "janela": [
+    0.1,
+    3.5
+   ],
+   "batidas": 4,
+   "motivo": "logo 'Só Luiz Gastronomia' com a bicicleta, gravado no vidro"
+  },
+  {
+   "cena": "2 restaurante por fora + logo",
+   "clipe": "MVI_9490",
+   "janela": [
+    1.15,
+    3.95
+   ],
+   "batidas": 6,
+   "motivo": "beiral e árvores por fora, terminando no letreiro 'Só Luiz' aceso"
+  },
+  {
+   "cena": "3 luminárias e arquitetura",
+   "clipe": "MVI_9488",
+   "janela": [
+    0.1,
+    2.6
+   ],
+   "batidas": 4,
+   "transicao_entrada": "dissolve",
+   "motivo": "luminária de palha no teto de bambu (entra com a subida da música)"
+  },
+  {
+   "cena": "3 luminárias e arquitetura",
+   "clipe": "MVI_9489",
+   "janela": [
+    0.1,
+    4.9
+   ],
+   "batidas": 4,
+   "motivo": "parede com arandela e a janela da cozinha"
+  },
+  {
+   "cena": "4 revelar o salão",
+   "clipe": "MVI_9551",
+   "janela": [
+    1.0,
+    16.0
+   ],
+   "batidas": 6,
+   "y_centro": 0.52,
+   "transicao_entrada": "dissolve",
+   "motivo": "salão revelado através da moldura do bar, cliente à mesa"
+  },
+  {
+   "cena": "5 atendimento",
+   "clipe": "MVI_9551",
+   "janela": [
+    22.5,
+    31.0
+   ],
+   "batidas": 4,
+   "y_centro": 0.52,
+   "motivo": "garçom atendendo a mesa"
+  },
+  {
+   "cena": "6 pessoas ocupando o espaço",
+   "clipe": "MVI_9550",
+   "janela": [
+    0.1,
+    2.83
+   ],
+   "batidas": 6,
+   "y_centro": 0.55,
+   "fade_out": true,
+   "motivo": "duas clientes conversando à mesa; fecha com fade"
+  }
+ ]
+}
