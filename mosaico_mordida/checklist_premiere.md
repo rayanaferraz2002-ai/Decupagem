@@ -3,9 +3,10 @@
 Sequência **720×1280, 25 fps, 7.0 s (175 quadros)**. Mosaico 2×4: **uma trilha de vídeo por quadro (V1–V8)**, todos do início ao fim. Música na A1.
 
 ## 1. Importar
-- [ ] File → Import → `sequencia.xml`. Em "Link Media", aponte a pasta dos originais (MVI_0334.MP4, MVI_0669.MP4, MVI_0616.MP4, MVI_0672.MP4, MVI_0613.MP4, MVI_0724.MP4, MVI_0670.MP4, MVI_0617.MP4) e a música `Chic & Sweet (Instrumental).mp4`, com *Align by: File Name*.
+- [ ] **Antes de importar:** renomeie a música `Chic & Sweet (Instrumental).mp4` para **`Chic_Sweet_Instrumental.mp4`** (o Premiere recusa importar o XML com "&" e parênteses no nome). Se preferir não renomear, no Link Media aponte a música manualmente.
+- [ ] Arquivo → Importar → `sequencia.xml`. Em "Link Media", aponte a pasta dos originais (MVI_0334.MP4, MVI_0669.MP4, MVI_0616.MP4, MVI_0672.MP4, MVI_0613.MP4, MVI_0724.MP4, MVI_0670.MP4, MVI_0617.MP4) e a música, com *Align by: File Name*.
 
-## 2. Posição, escala e recorte de cada quadro (confira: é o ponto mais sensível do XML)
+## 2. Posição, escala e recorte de cada quadro (confira)
 O XML leva Scale, Center e Crop. Se algum quadro vier fora do lugar, aplique à mão (Effect Controls → Motion e Effects → Transform → Crop):
 
 | Trilha | Clipe | Position (px) | Scale | Crop Left | Crop Right |

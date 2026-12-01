@@ -1016,7 +1016,7 @@
         </track>
         <track>
           <clipitem id="clipitem-musica">
-            <name>Like A Win (Instrumental).mp4</name>
+            <name>Like_A_Win_Instrumental.mp4</name>
             <enabled>TRUE</enabled>
             <duration>4901</duration>
             <rate>
@@ -1028,8 +1028,8 @@
             <in>1574</in>
             <out>2600</out>
             <file id="file-musica">
-              <name>Like A Win (Instrumental).mp4</name>
-              <pathurl>file://localhost/MIDIA/Like%20A%20Win%20%28Instrumental%29.mp4</pathurl>
+              <name>Like_A_Win_Instrumental.mp4</name>
+              <pathurl>file://localhost/MIDIA/Like_A_Win_Instrumental.mp4</pathurl>
               <rate>
                 <timebase>24</timebase>
                 <ntsc>FALSE</ntsc>

@@ -3868,7 +3868,7 @@
         </format>
         <track>
           <clipitem id="clipitem-musica">
-            <name>Bring It (Instrumental).mp4</name>
+            <name>Bring_It_Instrumental.mp4</name>
             <enabled>TRUE</enabled>
             <duration>5882</duration>
             <rate>
@@ -3880,8 +3880,8 @@
             <in>453</in>
             <out>1772</out>
             <file id="file-musica">
-              <name>Bring It (Instrumental).mp4</name>
-              <pathurl>file://localhost/MIDIA/Bring%20It%20%28Instrumental%29.mp4</pathurl>
+              <name>Bring_It_Instrumental.mp4</name>
+              <pathurl>file://localhost/MIDIA/Bring_It_Instrumental.mp4</pathurl>
               <rate>
                 <timebase>30</timebase>
                 <ntsc>FALSE</ntsc>

@@ -108,8 +108,8 @@
                   <parameterid>center</parameterid>
                   <name>Center</name>
                   <value>
-                    <horiz>-0.25</horiz>
-                    <vert>-0.375</vert>
+                    <horiz>-0.09375</horiz>
+                    <vert>-0.444444</vert>
                   </value>
                 </parameter>
                 <parameter>
@@ -253,8 +253,8 @@
                   <parameterid>center</parameterid>
                   <name>Center</name>
                   <value>
-                    <horiz>0.25</horiz>
-                    <vert>-0.375</vert>
+                    <horiz>0.09375</horiz>
+                    <vert>-0.444444</vert>
                   </value>
                 </parameter>
                 <parameter>
@@ -382,8 +382,8 @@
                   <parameterid>center</parameterid>
                   <name>Center</name>
                   <value>
-                    <horiz>-0.25</horiz>
-                    <vert>-0.125</vert>
+                    <horiz>-0.09375</horiz>
+                    <vert>-0.148148</vert>
                   </value>
                 </parameter>
                 <parameter>
@@ -511,8 +511,8 @@
                   <parameterid>center</parameterid>
                   <name>Center</name>
                   <value>
-                    <horiz>0.25</horiz>
-                    <vert>-0.125</vert>
+                    <horiz>0.09375</horiz>
+                    <vert>-0.148148</vert>
                   </value>
                 </parameter>
                 <parameter>
@@ -640,8 +640,8 @@
                   <parameterid>center</parameterid>
                   <name>Center</name>
                   <value>
-                    <horiz>-0.25</horiz>
-                    <vert>0.125</vert>
+                    <horiz>-0.09375</horiz>
+                    <vert>0.148148</vert>
                   </value>
                 </parameter>
                 <parameter>
@@ -769,8 +769,8 @@
                   <parameterid>center</parameterid>
                   <name>Center</name>
                   <value>
-                    <horiz>0.25</horiz>
-                    <vert>0.125</vert>
+                    <horiz>0.09375</horiz>
+                    <vert>0.148148</vert>
                   </value>
                 </parameter>
                 <parameter>
@@ -898,8 +898,8 @@
                   <parameterid>center</parameterid>
                   <name>Center</name>
                   <value>
-                    <horiz>-0.25</horiz>
-                    <vert>0.375</vert>
+                    <horiz>-0.09375</horiz>
+                    <vert>0.444444</vert>
                   </value>
                 </parameter>
                 <parameter>
@@ -1027,8 +1027,8 @@
                   <parameterid>center</parameterid>
                   <name>Center</name>
                   <value>
-                    <horiz>0.25</horiz>
-                    <vert>0.375</vert>
+                    <horiz>0.09375</horiz>
+                    <vert>0.444444</vert>
                   </value>
                 </parameter>
                 <parameter>
@@ -1092,7 +1092,7 @@
         <track>
           <clipitem id="clipitem-musica">
             <masterclipid>masterclip-musica</masterclipid>
-            <name>Chic &amp; Sweet (Instrumental).mp4</name>
+            <name>Chic_Sweet_Instrumental.mp4</name>
             <enabled>TRUE</enabled>
             <duration>3400</duration>
             <rate>
@@ -1104,8 +1104,8 @@
             <in>819</in>
             <out>994</out>
             <file id="file-musica">
-              <name>Chic &amp; Sweet (Instrumental).mp4</name>
-              <pathurl>file://localhost/MIDIA/Chic%20%26%20Sweet%20%28Instrumental%29.mp4</pathurl>
+              <name>Chic_Sweet_Instrumental.mp4</name>
+              <pathurl>file://localhost/MIDIA/Chic_Sweet_Instrumental.mp4</pathurl>
               <rate>
                 <timebase>25</timebase>
                 <ntsc>FALSE</ntsc>

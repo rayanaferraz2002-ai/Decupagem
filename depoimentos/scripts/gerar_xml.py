@@ -18,6 +18,13 @@ plano_p, orig, musica, saida = args
 P = json.load(open(plano_p)); S = P["sequencia"]; FPS = S["fps"]; DUR = S["duracao_f"]
 
 
+def nome_seguro(n):
+    """o Premiere recusa importar o XML com '&'/parênteses no nome do arquivo: 'X (Instrumental).mp4' -> 'X_Instrumental.mp4'"""
+    import re
+    b, e = os.path.splitext(n)
+    return re.sub(r"_+", "_", re.sub(r"[^A-Za-z0-9._-]+", "_", b)).strip("_") + e
+
+
 def url(n): return "file://localhost" + urllib.parse.quote(os.path.join(base or "/MIDIA", n))
 
 
@@ -98,7 +105,7 @@ for p in P["planos"]:
 for t in (vt, a1): sub(t, "enabled", "TRUE"); sub(t, "locked", "FALSE")
 
 # A2 música
-M = P["musica"]; md = float(probe(musica)["format"]["duration"]); mn = os.path.basename(musica)
+M = P["musica"]; md = float(probe(musica)["format"]["duration"]); mn = nome_seguro(os.path.basename(musica))
 a2 = sub(aud, "track"); ci = sub(a2, "clipitem", id="clipitem-musica")
 sub(ci, "name", mn); sub(ci, "enabled", "TRUE"); sub(ci, "duration", round(md * FPS)); rate(ci, FPS)
 m_in = round(M["in_s"] * FPS); sub(ci, "start", 0); sub(ci, "end", DUR); sub(ci, "in", m_in); sub(ci, "out", m_in + DUR)

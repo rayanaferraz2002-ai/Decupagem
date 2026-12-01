@@ -1,8 +1,9 @@
 """sequencia.xml (FCP7 xmeml v4) do mosaico: uma trilha de vídeo por quadro (V1..Vn), cada clipe com
 Basic Motion (Scale + Center) e Crop (Left/Right); música na A1 com Cross Fade no fim e fade para preto no V1.
 Uso: python3 -I gerar_xml.py plano.json pasta_originais musica.mp4 saida.xml [--base "/pasta/no/seu/computador"]
-Center: deslocamento do centro do quadro em relação ao centro da sequência, em fração da largura/altura da
-sequência (convenção FCP7; o checklist traz a Position em pixels do Premiere para conferir)."""
+Center: deslocamento do centro do quadro em relação ao centro da sequência, em fração da largura/altura do
+ARQUIVO ORIGINAL (é assim que o Premiere lê; conferido na importação). O nome da música vai "seguro" (sem &, espaços,
+parênteses), porque o Premiere recusa a importação com esses caracteres: renomeie o arquivo ou reconecte no Link Media."""
 import json, os, subprocess, sys, urllib.parse
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
@@ -10,6 +11,13 @@ a = sys.argv[1:]; base = None
 if "--base" in a: i = a.index("--base"); base = a[i + 1]; del a[i:i + 2]
 P = json.load(open(a[0])); orig, musica, saida = a[1:4]
 S = P["sequencia"]; FPS = S["fps"]; DUR = S["duracao_f"]; W, H = S["largura"], S["altura"]
+
+
+def nome_seguro(n):
+    """o Premiere recusa o XML com '&' e parênteses no nome do arquivo (testado): 'Chic & Sweet (Instrumental).mp4' -> 'Chic_Sweet_Instrumental.mp4'"""
+    import re
+    b, e = os.path.splitext(n)
+    return re.sub(r"_+", "_", re.sub(r"[^A-Za-z0-9._-]+", "_", b)).strip("_") + e
 
 
 def url(n): return "file://localhost" + urllib.parse.quote(os.path.join(base or "/MIDIA", n))
@@ -55,7 +63,9 @@ for q in P["quadros"]:
     fm = sub(f, "media"); fs = sub(sub(fm, "video"), "samplecharacteristics"); rate(fs, round(num / den), den == 1001)
     sub(fs, "width", s["w"]); sub(fs, "height", s["h"]); sub(fs, "anamorphic", "FALSE"); sub(fs, "pixelaspectratio", "square"); sub(fs, "fielddominance", "none")
     fa = sub(fm, "audio"); fas = sub(fa, "samplecharacteristics"); sub(fas, "depth", 16); sub(fas, "samplerate", 48000); sub(fa, "channelcount", 2)
-    cx = (q["x"] + q["w"] / 2 - W / 2) / W; cy = (q["y"] + q["h"] / 2 - H / 2) / H
+    # Center: o Premiere lê o deslocamento como fração do tamanho do ORIGINAL (1920x1080), não da sequência
+    # (medido na importação real: horiz -0,25 virou -480 px = -0,25 x 1920)
+    cx = (q["x"] + q["w"] / 2 - W / 2) / s["w"]; cy = (q["y"] + q["h"] / 2 - H / 2) / s["h"]
     efeito(ci, "Basic Motion", "basic", [("scale", 100 * q["escala"], 0, 1000), ("center", (cx, cy), 0, 0), ("rotation", 0, -8640, 8640)])
     efeito(ci, "Crop", "crop", [("left", q["crop_esq_pct"], 0, 100), ("right", q["crop_dir_pct"], 0, 100), ("top", 0, 0, 100), ("bottom", 0, 0, 100)])
     if q["n"] == 1:  # fade para preto no fim (aplicar igual nas demais trilhas: ver checklist)
@@ -67,7 +77,7 @@ for q in P["quadros"]:
 M = P["musica"]; md = float(json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", musica],
                                                      capture_output=True, text=True).stdout)["format"]["duration"])
 aud = sub(med, "audio"); asc = sub(sub(aud, "format"), "samplecharacteristics"); sub(asc, "depth", 16); sub(asc, "samplerate", 48000)
-at = sub(aud, "track"); mn = os.path.basename(musica); ci = sub(at, "clipitem", id="clipitem-musica"); sub(ci, "masterclipid", "masterclip-musica")
+at = sub(aud, "track"); mn = nome_seguro(os.path.basename(musica)); ci = sub(at, "clipitem", id="clipitem-musica"); sub(ci, "masterclipid", "masterclip-musica")
 sub(ci, "name", mn); sub(ci, "enabled", "TRUE"); sub(ci, "duration", round(md * FPS)); rate(ci, FPS); sub(ci, "start", 0); sub(ci, "end", DUR)
 mi = round(M["in_s"] * FPS); sub(ci, "in", mi); sub(ci, "out", mi + DUR)
 f = sub(ci, "file", id="file-musica"); sub(f, "name", mn); sub(f, "pathurl", url(mn)); rate(f, FPS); sub(f, "duration", round(md * FPS))

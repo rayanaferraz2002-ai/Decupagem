@@ -965,7 +965,7 @@
         </track>
         <track>
           <clipitem id="clipitem-musica">
-            <name>Feels Good (Instrumental).mp4</name>
+            <name>Feels_Good_Instrumental.mp4</name>
             <enabled>TRUE</enabled>
             <duration>4051</duration>
             <rate>
@@ -977,8 +977,8 @@
             <in>1490</in>
             <out>2789</out>
             <file id="file-musica">
-              <name>Feels Good (Instrumental).mp4</name>
-              <pathurl>file://localhost/MIDIA/Feels%20Good%20%28Instrumental%29.mp4</pathurl>
+              <name>Feels_Good_Instrumental.mp4</name>
+              <pathurl>file://localhost/MIDIA/Feels_Good_Instrumental.mp4</pathurl>
               <rate>
                 <timebase>30</timebase>
                 <ntsc>FALSE</ntsc>

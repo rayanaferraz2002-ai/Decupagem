@@ -3,6 +3,12 @@ import json, sys, os
 P = json.load(open(sys.argv[1])); out = sys.argv[2]; S = P["sequencia"]; FPS = S["fps"]; DUR = S["duracao_f"]; M = P["musica"]; Q = P["quadros"]
 
 
+def seguro(n):
+    import re
+    b, e = os.path.splitext(n)
+    return re.sub(r"_+", "_", re.sub(r"[^A-Za-z0-9._-]+", "_", b)).strip("_") + e
+
+
 def tc(f): s = int(f // FPS); return f"00:00:{s:02d}:{int(f % FPS):02d}"
 
 
@@ -21,9 +27,10 @@ C = f"""# Checklist — o que conferir/aplicar no Premiere
 Sequência **{S['largura']}×{S['altura']}, {FPS} fps, {S['duracao_s']} s ({DUR} quadros)**. Mosaico {S['grade'][0]}×{S['grade'][1]}: **uma trilha de vídeo por quadro (V1–V{len(Q)})**, todos do início ao fim. Música na A1.
 
 ## 1. Importar
-- [ ] File → Import → `sequencia.xml`. Em "Link Media", aponte a pasta dos originais ({', '.join(q['arquivo'] for q in Q)}) e a música `{M['arquivo']}`, com *Align by: File Name*.
+- [ ] **Antes de importar:** renomeie a música `{M['arquivo']}` para **`{seguro(M['arquivo'])}`** (o Premiere recusa importar o XML com "&" e parênteses no nome). Se preferir não renomear, no Link Media aponte a música manualmente.
+- [ ] Arquivo → Importar → `sequencia.xml`. Em "Link Media", aponte a pasta dos originais ({', '.join(q['arquivo'] for q in Q)}) e a música, com *Align by: File Name*.
 
-## 2. Posição, escala e recorte de cada quadro (confira: é o ponto mais sensível do XML)
+## 2. Posição, escala e recorte de cada quadro (confira)
 O XML leva Scale, Center e Crop. Se algum quadro vier fora do lugar, aplique à mão (Effect Controls → Motion e Effects → Transform → Crop):
 
 | Trilha | Clipe | Position (px) | Scale | Crop Left | Crop Right |
