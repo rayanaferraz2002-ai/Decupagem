@@ -1,0 +1,1967 @@
+{
+ "C0839.mp4": [
+  {
+   "ini": 0.0,
+   "fim": 2.02,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 0.0,
+     "fim": 2.02,
+     "prob": 0.43
+    }
+   ]
+  },
+  {
+   "ini": 2.02,
+   "fim": 3.62,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 2.02,
+     "fim": 3.62,
+     "prob": 0.49
+    }
+   ]
+  },
+  {
+   "ini": 3.62,
+   "fim": 4.38,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 3.62,
+     "fim": 4.38,
+     "prob": 0.8
+    }
+   ]
+  },
+  {
+   "ini": 4.38,
+   "fim": 4.5,
+   "texto": "Música",
+   "palavras": [
+    {
+     "p": "Música",
+     "ini": 4.38,
+     "fim": 4.5,
+     "prob": 0.96
+    }
+   ]
+  }
+ ],
+ "C0845.mp4": [
+  {
+   "ini": 0.0,
+   "fim": 1.16,
+   "texto": "Pode ir lá.",
+   "palavras": [
+    {
+     "p": "Pode",
+     "ini": 0.0,
+     "fim": 0.6,
+     "prob": 0.54
+    },
+    {
+     "p": "ir",
+     "ini": 0.6,
+     "fim": 0.76,
+     "prob": 0.82
+    },
+    {
+     "p": "lá.",
+     "ini": 0.76,
+     "fim": 1.16,
+     "prob": 0.97
+    }
+   ]
+  }
+ ],
+ "C0848.mp4": [
+  {
+   "ini": 0.0,
+   "fim": 2.48,
+   "texto": "E, pode ir lá.",
+   "palavras": [
+    {
+     "p": "E,",
+     "ini": 0.0,
+     "fim": 0.46,
+     "prob": 0.22
+    },
+    {
+     "p": "pode",
+     "ini": 0.8,
+     "fim": 0.98,
+     "prob": 0.7
+    },
+    {
+     "p": "ir",
+     "ini": 0.98,
+     "fim": 1.14,
+     "prob": 0.98
+    },
+    {
+     "p": "lá.",
+     "ini": 1.14,
+     "fim": 2.48,
+     "prob": 0.99
+    }
+   ]
+  }
+ ],
+ "C0851.mp4": [],
+ "C0853.mp4": [
+  {
+   "ini": 0.0,
+   "fim": 4.24,
+   "texto": "Eu tenho contagios, mas eu tenho contagios, sabe?",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 0.0,
+     "fim": 0.34,
+     "prob": 0.08
+    },
+    {
+     "p": "tenho",
+     "ini": 0.34,
+     "fim": 0.78,
+     "prob": 0.81
+    },
+    {
+     "p": "contagios,",
+     "ini": 0.78,
+     "fim": 1.48,
+     "prob": 0.4
+    },
+    {
+     "p": "mas",
+     "ini": 1.64,
+     "fim": 2.9,
+     "prob": 0.78
+    },
+    {
+     "p": "eu",
+     "ini": 2.9,
+     "fim": 3.06,
+     "prob": 0.83
+    },
+    {
+     "p": "tenho",
+     "ini": 3.06,
+     "fim": 3.3,
+     "prob": 0.99
+    },
+    {
+     "p": "contagios,",
+     "ini": 3.3,
+     "fim": 3.84,
+     "prob": 0.93
+    },
+    {
+     "p": "sabe?",
+     "ini": 4.1,
+     "fim": 4.24,
+     "prob": 0.68
+    }
+   ]
+  },
+  {
+   "ini": 4.42,
+   "fim": 8.0,
+   "texto": "É como se eu tivesse gosto da comida e eu tivesse gostado do pão...",
+   "palavras": [
+    {
+     "p": "É",
+     "ini": 4.42,
+     "fim": 4.46,
+     "prob": 0.06
+    },
+    {
+     "p": "como",
+     "ini": 4.46,
+     "fim": 4.66,
+     "prob": 0.65
+    },
+    {
+     "p": "se",
+     "ini": 4.66,
+     "fim": 4.86,
+     "prob": 0.92
+    },
+    {
+     "p": "eu",
+     "ini": 4.86,
+     "fim": 5.0,
+     "prob": 0.34
+    },
+    {
+     "p": "tivesse",
+     "ini": 5.0,
+     "fim": 5.16,
+     "prob": 0.55
+    },
+    {
+     "p": "gosto",
+     "ini": 5.16,
+     "fim": 5.48,
+     "prob": 0.48
+    },
+    {
+     "p": "da",
+     "ini": 5.48,
+     "fim": 5.86,
+     "prob": 0.09
+    },
+    {
+     "p": "comida",
+     "ini": 5.86,
+     "fim": 5.92,
+     "prob": 0.46
+    },
+    {
+     "p": "e",
+     "ini": 5.92,
+     "fim": 6.1,
+     "prob": 0.54
+    },
+    {
+     "p": "eu",
+     "ini": 6.1,
+     "fim": 6.16,
+     "prob": 0.11
+    },
+    {
+     "p": "tivesse",
+     "ini": 6.16,
+     "fim": 6.72,
+     "prob": 0.65
+    },
+    {
+     "p": "gostado",
+     "ini": 6.72,
+     "fim": 6.98,
+     "prob": 0.56
+    },
+    {
+     "p": "do",
+     "ini": 6.98,
+     "fim": 7.5,
+     "prob": 0.36
+    },
+    {
+     "p": "pão...",
+     "ini": 7.5,
+     "fim": 8.0,
+     "prob": 0.48
+    }
+   ]
+  },
+  {
+   "ini": 8.54,
+   "fim": 10.0,
+   "texto": "Aí, de repente, eu lembro...",
+   "palavras": [
+    {
+     "p": "Aí,",
+     "ini": 8.54,
+     "fim": 8.72,
+     "prob": 0.5
+    },
+    {
+     "p": "de",
+     "ini": 8.76,
+     "fim": 8.76,
+     "prob": 0.29
+    },
+    {
+     "p": "repente,",
+     "ini": 8.76,
+     "fim": 9.0,
+     "prob": 1.0
+    },
+    {
+     "p": "eu",
+     "ini": 9.3,
+     "fim": 9.3,
+     "prob": 0.95
+    },
+    {
+     "p": "lembro...",
+     "ini": 9.3,
+     "fim": 10.0,
+     "prob": 0.81
+    }
+   ]
+  }
+ ],
+ "C0890.mp4": [],
+ "C1069.mp4": [
+  {
+   "ini": 0.0,
+   "fim": 4.6,
+   "texto": "Façem os copos. Cuidado para não quebrar o copo do coleguinha, tá? Vamos lá.",
+   "palavras": [
+    {
+     "p": "Façem",
+     "ini": 0.0,
+     "fim": 0.58,
+     "prob": 0.43
+    },
+    {
+     "p": "os",
+     "ini": 0.58,
+     "fim": 1.24,
+     "prob": 0.95
+    },
+    {
+     "p": "copos.",
+     "ini": 1.24,
+     "fim": 2.1,
+     "prob": 0.98
+    },
+    {
+     "p": "Cuidado",
+     "ini": 2.36,
+     "fim": 2.72,
+     "prob": 0.99
+    },
+    {
+     "p": "para",
+     "ini": 2.72,
+     "fim": 2.82,
+     "prob": 0.61
+    },
+    {
+     "p": "não",
+     "ini": 2.82,
+     "fim": 2.92,
+     "prob": 0.97
+    },
+    {
+     "p": "quebrar",
+     "ini": 2.92,
+     "fim": 3.22,
+     "prob": 1.0
+    },
+    {
+     "p": "o",
+     "ini": 3.22,
+     "fim": 3.36,
+     "prob": 0.88
+    },
+    {
+     "p": "copo",
+     "ini": 3.36,
+     "fim": 3.52,
+     "prob": 0.99
+    },
+    {
+     "p": "do",
+     "ini": 3.52,
+     "fim": 3.66,
+     "prob": 0.88
+    },
+    {
+     "p": "coleguinha,",
+     "ini": 3.66,
+     "fim": 4.06,
+     "prob": 0.91
+    },
+    {
+     "p": "tá?",
+     "ini": 4.14,
+     "fim": 4.26,
+     "prob": 0.98
+    },
+    {
+     "p": "Vamos",
+     "ini": 4.32,
+     "fim": 4.4,
+     "prob": 0.9
+    },
+    {
+     "p": "lá.",
+     "ini": 4.4,
+     "fim": 4.6,
+     "prob": 0.99
+    }
+   ]
+  },
+  {
+   "ini": 4.84,
+   "fim": 6.14,
+   "texto": "3, 2, 1, vai!",
+   "palavras": [
+    {
+     "p": "3,",
+     "ini": 4.84,
+     "fim": 5.16,
+     "prob": 0.61
+    },
+    {
+     "p": "2,",
+     "ini": 5.22,
+     "fim": 5.56,
+     "prob": 0.98
+    },
+    {
+     "p": "1,",
+     "ini": 5.68,
+     "fim": 5.84,
+     "prob": 0.99
+    },
+    {
+     "p": "vai!",
+     "ini": 6.06,
+     "fim": 6.14,
+     "prob": 0.99
+    }
+   ]
+  }
+ ],
+ "C1070.mp4": [],
+ "C2829.mp4": [
+  {
+   "ini": 0.8,
+   "fim": 3.26,
+   "texto": "Ah, toda a maratona que eu faço eu levo no banho.",
+   "palavras": [
+    {
+     "p": "Ah,",
+     "ini": 0.8,
+     "fim": 1.18,
+     "prob": 0.16
+    },
+    {
+     "p": "toda",
+     "ini": 1.4,
+     "fim": 1.52,
+     "prob": 0.75
+    },
+    {
+     "p": "a",
+     "ini": 1.52,
+     "fim": 1.7,
+     "prob": 0.82
+    },
+    {
+     "p": "maratona",
+     "ini": 1.7,
+     "fim": 1.98,
+     "prob": 0.79
+    },
+    {
+     "p": "que",
+     "ini": 1.98,
+     "fim": 2.1,
+     "prob": 0.99
+    },
+    {
+     "p": "eu",
+     "ini": 2.1,
+     "fim": 2.3,
+     "prob": 0.99
+    },
+    {
+     "p": "faço",
+     "ini": 2.3,
+     "fim": 2.48,
+     "prob": 0.99
+    },
+    {
+     "p": "eu",
+     "ini": 2.48,
+     "fim": 2.66,
+     "prob": 0.29
+    },
+    {
+     "p": "levo",
+     "ini": 2.66,
+     "fim": 2.9,
+     "prob": 0.77
+    },
+    {
+     "p": "no",
+     "ini": 2.9,
+     "fim": 3.06,
+     "prob": 0.1
+    },
+    {
+     "p": "banho.",
+     "ini": 3.06,
+     "fim": 3.26,
+     "prob": 0.58
+    }
+   ]
+  },
+  {
+   "ini": 4.26,
+   "fim": 6.48,
+   "texto": "Todas que eu fico eu levo no banho.",
+   "palavras": [
+    {
+     "p": "Todas",
+     "ini": 4.26,
+     "fim": 4.54,
+     "prob": 0.45
+    },
+    {
+     "p": "que",
+     "ini": 4.54,
+     "fim": 4.66,
+     "prob": 0.69
+    },
+    {
+     "p": "eu",
+     "ini": 4.66,
+     "fim": 4.82,
+     "prob": 0.99
+    },
+    {
+     "p": "fico",
+     "ini": 4.82,
+     "fim": 5.06,
+     "prob": 0.6
+    },
+    {
+     "p": "eu",
+     "ini": 5.06,
+     "fim": 5.28,
+     "prob": 0.78
+    },
+    {
+     "p": "levo",
+     "ini": 5.28,
+     "fim": 5.54,
+     "prob": 0.98
+    },
+    {
+     "p": "no",
+     "ini": 5.54,
+     "fim": 5.66,
+     "prob": 0.96
+    },
+    {
+     "p": "banho.",
+     "ini": 5.66,
+     "fim": 6.48,
+     "prob": 0.99
+    }
+   ]
+  },
+  {
+   "ini": 6.82,
+   "fim": 8.52,
+   "texto": "Meio que na real eu esqueço que eu levo no banho.",
+   "palavras": [
+    {
+     "p": "Meio",
+     "ini": 6.82,
+     "fim": 7.12,
+     "prob": 0.57
+    },
+    {
+     "p": "que",
+     "ini": 7.12,
+     "fim": 7.16,
+     "prob": 0.15
+    },
+    {
+     "p": "na",
+     "ini": 7.16,
+     "fim": 7.18,
+     "prob": 0.39
+    },
+    {
+     "p": "real",
+     "ini": 7.18,
+     "fim": 7.36,
+     "prob": 0.58
+    },
+    {
+     "p": "eu",
+     "ini": 7.36,
+     "fim": 7.48,
+     "prob": 0.16
+    },
+    {
+     "p": "esqueço",
+     "ini": 7.48,
+     "fim": 7.78,
+     "prob": 0.78
+    },
+    {
+     "p": "que",
+     "ini": 7.78,
+     "fim": 7.9,
+     "prob": 0.2
+    },
+    {
+     "p": "eu",
+     "ini": 7.9,
+     "fim": 7.94,
+     "prob": 0.87
+    },
+    {
+     "p": "levo",
+     "ini": 7.94,
+     "fim": 8.1,
+     "prob": 0.88
+    },
+    {
+     "p": "no",
+     "ini": 8.1,
+     "fim": 8.18,
+     "prob": 0.98
+    },
+    {
+     "p": "banho.",
+     "ini": 8.18,
+     "fim": 8.52,
+     "prob": 0.99
+    }
+   ]
+  }
+ ],
+ "C2831.mp4": [
+  {
+   "ini": 2.5,
+   "fim": 3.84,
+   "texto": "Eu vou ter que ter.",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 2.5,
+     "fim": 3.1,
+     "prob": 0.04
+    },
+    {
+     "p": "vou",
+     "ini": 3.1,
+     "fim": 3.3,
+     "prob": 0.51
+    },
+    {
+     "p": "ter",
+     "ini": 3.3,
+     "fim": 3.6,
+     "prob": 0.59
+    },
+    {
+     "p": "que",
+     "ini": 3.6,
+     "fim": 3.74,
+     "prob": 0.48
+    },
+    {
+     "p": "ter.",
+     "ini": 3.74,
+     "fim": 3.84,
+     "prob": 0.2
+    }
+   ]
+  },
+  {
+   "ini": 6.3,
+   "fim": 7.58,
+   "texto": "Tem dois chutes.",
+   "palavras": [
+    {
+     "p": "Tem",
+     "ini": 6.3,
+     "fim": 6.9,
+     "prob": 0.17
+    },
+    {
+     "p": "dois",
+     "ini": 6.9,
+     "fim": 7.32,
+     "prob": 0.73
+    },
+    {
+     "p": "chutes.",
+     "ini": 7.32,
+     "fim": 7.58,
+     "prob": 0.11
+    }
+   ]
+  },
+  {
+   "ini": 9.12,
+   "fim": 10.02,
+   "texto": "Tem um chute de cor.",
+   "palavras": [
+    {
+     "p": "Tem",
+     "ini": 9.12,
+     "fim": 9.48,
+     "prob": 0.31
+    },
+    {
+     "p": "um",
+     "ini": 9.48,
+     "fim": 9.66,
+     "prob": 0.44
+    },
+    {
+     "p": "chute",
+     "ini": 9.66,
+     "fim": 9.78,
+     "prob": 0.97
+    },
+    {
+     "p": "de",
+     "ini": 9.78,
+     "fim": 10.02,
+     "prob": 0.45
+    },
+    {
+     "p": "cor.",
+     "ini": 10.02,
+     "fim": 10.02,
+     "prob": 0.06
+    }
+   ]
+  },
+  {
+   "ini": 10.48,
+   "fim": 12.4,
+   "texto": "Tem um chute de cor.",
+   "palavras": [
+    {
+     "p": "Tem",
+     "ini": 10.48,
+     "fim": 10.88,
+     "prob": 0.29
+    },
+    {
+     "p": "um",
+     "ini": 10.88,
+     "fim": 10.9,
+     "prob": 0.74
+    },
+    {
+     "p": "chute",
+     "ini": 10.9,
+     "fim": 12.12,
+     "prob": 0.99
+    },
+    {
+     "p": "de",
+     "ini": 12.12,
+     "fim": 12.22,
+     "prob": 0.92
+    },
+    {
+     "p": "cor.",
+     "ini": 12.22,
+     "fim": 12.4,
+     "prob": 0.98
+    }
+   ]
+  }
+ ],
+ "C2835.mp4": [
+  {
+   "ini": 2.22,
+   "fim": 5.52,
+   "texto": "Com licença. Fish & Chips.",
+   "palavras": [
+    {
+     "p": "Com",
+     "ini": 2.22,
+     "fim": 3.54,
+     "prob": 0.89
+    },
+    {
+     "p": "licença.",
+     "ini": 3.54,
+     "fim": 4.32,
+     "prob": 1.0
+    },
+    {
+     "p": "Fish",
+     "ini": 4.98,
+     "fim": 5.06,
+     "prob": 0.78
+    },
+    {
+     "p": "&",
+     "ini": 5.06,
+     "fim": 5.22,
+     "prob": 0.4
+    },
+    {
+     "p": "Chips.",
+     "ini": 5.22,
+     "fim": 5.52,
+     "prob": 0.93
+    }
+   ]
+  },
+  {
+   "ini": 7.6,
+   "fim": 9.16,
+   "texto": "Ah, rapaz!",
+   "palavras": [
+    {
+     "p": "Ah,",
+     "ini": 7.6,
+     "fim": 8.06,
+     "prob": 0.58
+    },
+    {
+     "p": "rapaz!",
+     "ini": 8.22,
+     "fim": 9.16,
+     "prob": 0.99
+    }
+   ]
+  },
+  {
+   "ini": 12.8,
+   "fim": 13.68,
+   "texto": "Bolinha de bacalhau.",
+   "palavras": [
+    {
+     "p": "Bolinha",
+     "ini": 12.8,
+     "fim": 13.0,
+     "prob": 0.41
+    },
+    {
+     "p": "de",
+     "ini": 13.0,
+     "fim": 13.12,
+     "prob": 0.99
+    },
+    {
+     "p": "bacalhau.",
+     "ini": 13.12,
+     "fim": 13.68,
+     "prob": 0.84
+    }
+   ]
+  },
+  {
+   "ini": 24.58,
+   "fim": 25.9,
+   "texto": "Ceviche.",
+   "palavras": [
+    {
+     "p": "Ceviche.",
+     "ini": 24.58,
+     "fim": 25.9,
+     "prob": 0.78
+    }
+   ]
+  },
+  {
+   "ini": 30.56,
+   "fim": 40.94,
+   "texto": "Hum, que gostoso!",
+   "palavras": [
+    {
+     "p": "Hum,",
+     "ini": 30.56,
+     "fim": 31.96,
+     "prob": 0.04
+    },
+    {
+     "p": "que",
+     "ini": 31.98,
+     "fim": 32.0,
+     "prob": 0.33
+    },
+    {
+     "p": "gostoso!",
+     "ini": 32.0,
+     "fim": 40.94,
+     "prob": 0.52
+    }
+   ]
+  },
+  {
+   "ini": 50.0,
+   "fim": 51.88,
+   "texto": "Bom apetite pessoal!",
+   "palavras": [
+    {
+     "p": "Bom",
+     "ini": 49.42,
+     "fim": 50.12,
+     "prob": 0.42
+    },
+    {
+     "p": "apetite",
+     "ini": 50.12,
+     "fim": 51.52,
+     "prob": 1.0
+    },
+    {
+     "p": "pessoal!",
+     "ini": 51.52,
+     "fim": 51.88,
+     "prob": 0.36
+    }
+   ]
+  },
+  {
+   "ini": 52.3,
+   "fim": 53.12,
+   "texto": "Obrigado!",
+   "palavras": [
+    {
+     "p": "Obrigado!",
+     "ini": 52.3,
+     "fim": 53.12,
+     "prob": 0.92
+    }
+   ]
+  }
+ ],
+ "C2838.mp4": [
+  {
+   "ini": 0.0,
+   "fim": 10.36,
+   "texto": "uma delas",
+   "palavras": [
+    {
+     "p": "uma",
+     "ini": 0.0,
+     "fim": 0.02,
+     "prob": 0.21
+    },
+    {
+     "p": "delas",
+     "ini": 0.02,
+     "fim": 10.36,
+     "prob": 0.97
+    }
+   ]
+  }
+ ],
+ "C2840.mp4": [
+  {
+   "ini": 0.0,
+   "fim": 1.1,
+   "texto": "Eu tenho que ir embora?",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 0.0,
+     "fim": 0.42,
+     "prob": 0.11
+    },
+    {
+     "p": "tenho",
+     "ini": 0.42,
+     "fim": 0.48,
+     "prob": 0.04
+    },
+    {
+     "p": "que",
+     "ini": 0.48,
+     "fim": 0.76,
+     "prob": 0.48
+    },
+    {
+     "p": "ir",
+     "ini": 0.76,
+     "fim": 0.92,
+     "prob": 0.59
+    },
+    {
+     "p": "embora?",
+     "ini": 0.92,
+     "fim": 1.1,
+     "prob": 0.4
+    }
+   ]
+  },
+  {
+   "ini": 1.38,
+   "fim": 2.4,
+   "texto": "Eu bato, tudo bem?",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 1.38,
+     "fim": 1.56,
+     "prob": 0.36
+    },
+    {
+     "p": "bato,",
+     "ini": 1.56,
+     "fim": 1.8,
+     "prob": 0.62
+    },
+    {
+     "p": "tudo",
+     "ini": 1.82,
+     "fim": 2.06,
+     "prob": 0.99
+    },
+    {
+     "p": "bem?",
+     "ini": 2.06,
+     "fim": 2.4,
+     "prob": 1.0
+    }
+   ]
+  },
+  {
+   "ini": 3.44,
+   "fim": 5.16,
+   "texto": "Eu não tenho contigo, como passar?",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 3.44,
+     "fim": 3.56,
+     "prob": 0.27
+    },
+    {
+     "p": "não",
+     "ini": 3.56,
+     "fim": 3.68,
+     "prob": 0.19
+    },
+    {
+     "p": "tenho",
+     "ini": 3.68,
+     "fim": 3.7,
+     "prob": 0.16
+    },
+    {
+     "p": "contigo,",
+     "ini": 3.7,
+     "fim": 4.6,
+     "prob": 0.5
+    },
+    {
+     "p": "como",
+     "ini": 4.64,
+     "fim": 4.8,
+     "prob": 0.62
+    },
+    {
+     "p": "passar?",
+     "ini": 4.8,
+     "fim": 5.16,
+     "prob": 0.42
+    }
+   ]
+  }
+ ],
+ "C2850.mp4": [
+  {
+   "ini": 0.66,
+   "fim": 3.28,
+   "texto": "Só que eu acho que a Clara tirou um, entendeu? Deve ter levado a Clara.",
+   "palavras": [
+    {
+     "p": "Só",
+     "ini": 0.66,
+     "fim": 0.94,
+     "prob": 0.37
+    },
+    {
+     "p": "que",
+     "ini": 0.94,
+     "fim": 1.1,
+     "prob": 0.98
+    },
+    {
+     "p": "eu",
+     "ini": 1.1,
+     "fim": 1.1,
+     "prob": 0.62
+    },
+    {
+     "p": "acho",
+     "ini": 1.1,
+     "fim": 1.2,
+     "prob": 1.0
+    },
+    {
+     "p": "que",
+     "ini": 1.2,
+     "fim": 1.32,
+     "prob": 0.99
+    },
+    {
+     "p": "a",
+     "ini": 1.32,
+     "fim": 1.38,
+     "prob": 0.97
+    },
+    {
+     "p": "Clara",
+     "ini": 1.38,
+     "fim": 1.48,
+     "prob": 0.92
+    },
+    {
+     "p": "tirou",
+     "ini": 1.48,
+     "fim": 1.78,
+     "prob": 0.97
+    },
+    {
+     "p": "um,",
+     "ini": 1.78,
+     "fim": 1.88,
+     "prob": 0.86
+    },
+    {
+     "p": "entendeu?",
+     "ini": 2.06,
+     "fim": 2.08,
+     "prob": 0.89
+    },
+    {
+     "p": "Deve",
+     "ini": 2.16,
+     "fim": 2.26,
+     "prob": 0.85
+    },
+    {
+     "p": "ter",
+     "ini": 2.26,
+     "fim": 2.38,
+     "prob": 1.0
+    },
+    {
+     "p": "levado",
+     "ini": 2.38,
+     "fim": 2.62,
+     "prob": 0.99
+    },
+    {
+     "p": "a",
+     "ini": 2.62,
+     "fim": 2.8,
+     "prob": 0.97
+    },
+    {
+     "p": "Clara.",
+     "ini": 2.8,
+     "fim": 3.28,
+     "prob": 1.0
+    }
+   ]
+  },
+  {
+   "ini": 5.34,
+   "fim": 6.66,
+   "texto": "Ah, deve ser a Clara que tá tirando um.",
+   "palavras": [
+    {
+     "p": "Ah,",
+     "ini": 5.34,
+     "fim": 5.44,
+     "prob": 0.61
+    },
+    {
+     "p": "deve",
+     "ini": 5.56,
+     "fim": 5.58,
+     "prob": 0.7
+    },
+    {
+     "p": "ser",
+     "ini": 5.58,
+     "fim": 5.88,
+     "prob": 0.95
+    },
+    {
+     "p": "a",
+     "ini": 5.88,
+     "fim": 6.02,
+     "prob": 0.63
+    },
+    {
+     "p": "Clara",
+     "ini": 6.02,
+     "fim": 6.1,
+     "prob": 0.99
+    },
+    {
+     "p": "que",
+     "ini": 6.1,
+     "fim": 6.24,
+     "prob": 0.97
+    },
+    {
+     "p": "tá",
+     "ini": 6.24,
+     "fim": 6.28,
+     "prob": 0.27
+    },
+    {
+     "p": "tirando",
+     "ini": 6.28,
+     "fim": 6.52,
+     "prob": 0.99
+    },
+    {
+     "p": "um.",
+     "ini": 6.52,
+     "fim": 6.66,
+     "prob": 0.82
+    }
+   ]
+  },
+  {
+   "ini": 7.24,
+   "fim": 8.48,
+   "texto": "Isso aí me atrapalha todinho, cara.",
+   "palavras": [
+    {
+     "p": "Isso",
+     "ini": 7.24,
+     "fim": 7.4,
+     "prob": 0.65
+    },
+    {
+     "p": "aí",
+     "ini": 7.4,
+     "fim": 7.44,
+     "prob": 0.96
+    },
+    {
+     "p": "me",
+     "ini": 7.44,
+     "fim": 7.62,
+     "prob": 0.99
+    },
+    {
+     "p": "atrapalha",
+     "ini": 7.62,
+     "fim": 7.92,
+     "prob": 0.99
+    },
+    {
+     "p": "todinho,",
+     "ini": 7.92,
+     "fim": 8.32,
+     "prob": 0.85
+    },
+    {
+     "p": "cara.",
+     "ini": 8.48,
+     "fim": 8.48,
+     "prob": 0.86
+    }
+   ]
+  }
+ ],
+ "C2910.mp4": [
+  {
+   "ini": 0.0,
+   "fim": 2.86,
+   "texto": "Eu vou tentar fazer vinte e um, cara, ó.",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 0.0,
+     "fim": 0.72,
+     "prob": 0.26
+    },
+    {
+     "p": "vou",
+     "ini": 0.72,
+     "fim": 0.86,
+     "prob": 0.94
+    },
+    {
+     "p": "tentar",
+     "ini": 0.86,
+     "fim": 1.06,
+     "prob": 0.99
+    },
+    {
+     "p": "fazer",
+     "ini": 1.06,
+     "fim": 1.32,
+     "prob": 0.99
+    },
+    {
+     "p": "vinte",
+     "ini": 1.32,
+     "fim": 1.7,
+     "prob": 0.59
+    },
+    {
+     "p": "e",
+     "ini": 1.7,
+     "fim": 1.8,
+     "prob": 0.95
+    },
+    {
+     "p": "um,",
+     "ini": 1.8,
+     "fim": 1.86,
+     "prob": 0.99
+    },
+    {
+     "p": "cara,",
+     "ini": 1.94,
+     "fim": 2.16,
+     "prob": 0.45
+    },
+    {
+     "p": "ó.",
+     "ini": 2.86,
+     "fim": 2.86,
+     "prob": 0.68
+    }
+   ]
+  },
+  {
+   "ini": 3.1,
+   "fim": 5.76,
+   "texto": "Eu vou tentar fazer vinte e um.",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 3.1,
+     "fim": 3.58,
+     "prob": 0.31
+    },
+    {
+     "p": "vou",
+     "ini": 3.58,
+     "fim": 3.68,
+     "prob": 0.97
+    },
+    {
+     "p": "tentar",
+     "ini": 3.68,
+     "fim": 3.84,
+     "prob": 0.98
+    },
+    {
+     "p": "fazer",
+     "ini": 3.84,
+     "fim": 4.04,
+     "prob": 0.9
+    },
+    {
+     "p": "vinte",
+     "ini": 4.04,
+     "fim": 4.44,
+     "prob": 0.82
+    },
+    {
+     "p": "e",
+     "ini": 4.44,
+     "fim": 4.44,
+     "prob": 0.9
+    },
+    {
+     "p": "um.",
+     "ini": 4.44,
+     "fim": 5.76,
+     "prob": 0.88
+    }
+   ]
+  },
+  {
+   "ini": 9.32,
+   "fim": 13.0,
+   "texto": "Aí eu vou fazer um dez e meio, ali em cima, sete.",
+   "palavras": [
+    {
+     "p": "Aí",
+     "ini": 9.32,
+     "fim": 9.56,
+     "prob": 0.66
+    },
+    {
+     "p": "eu",
+     "ini": 9.56,
+     "fim": 9.76,
+     "prob": 0.87
+    },
+    {
+     "p": "vou",
+     "ini": 9.76,
+     "fim": 9.9,
+     "prob": 0.99
+    },
+    {
+     "p": "fazer",
+     "ini": 9.9,
+     "fim": 9.94,
+     "prob": 0.54
+    },
+    {
+     "p": "um",
+     "ini": 9.94,
+     "fim": 10.08,
+     "prob": 0.79
+    },
+    {
+     "p": "dez",
+     "ini": 10.08,
+     "fim": 10.32,
+     "prob": 0.83
+    },
+    {
+     "p": "e",
+     "ini": 10.32,
+     "fim": 10.5,
+     "prob": 0.98
+    },
+    {
+     "p": "meio,",
+     "ini": 10.5,
+     "fim": 10.9,
+     "prob": 0.99
+    },
+    {
+     "p": "ali",
+     "ini": 10.9,
+     "fim": 11.32,
+     "prob": 0.21
+    },
+    {
+     "p": "em",
+     "ini": 11.32,
+     "fim": 11.54,
+     "prob": 0.74
+    },
+    {
+     "p": "cima,",
+     "ini": 11.54,
+     "fim": 11.86,
+     "prob": 0.5
+    },
+    {
+     "p": "sete.",
+     "ini": 12.2,
+     "fim": 13.0,
+     "prob": 0.78
+    }
+   ]
+  },
+  {
+   "ini": 15.8,
+   "fim": 17.38,
+   "texto": "Eu vou dar companhia lá.",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 15.8,
+     "fim": 16.28,
+     "prob": 0.22
+    },
+    {
+     "p": "vou",
+     "ini": 16.28,
+     "fim": 16.34,
+     "prob": 0.81
+    },
+    {
+     "p": "dar",
+     "ini": 16.34,
+     "fim": 16.46,
+     "prob": 0.41
+    },
+    {
+     "p": "companhia",
+     "ini": 16.46,
+     "fim": 17.38,
+     "prob": 0.77
+    },
+    {
+     "p": "lá.",
+     "ini": 17.38,
+     "fim": 17.38,
+     "prob": 0.26
+    }
+   ]
+  },
+  {
+   "ini": 18.48,
+   "fim": 20.88,
+   "texto": "Não, eu quero tentar fazer quinze pelo menos, cara.",
+   "palavras": [
+    {
+     "p": "Não,",
+     "ini": 18.48,
+     "fim": 18.88,
+     "prob": 0.93
+    },
+    {
+     "p": "eu",
+     "ini": 18.96,
+     "fim": 19.02,
+     "prob": 0.96
+    },
+    {
+     "p": "quero",
+     "ini": 19.02,
+     "fim": 19.24,
+     "prob": 1.0
+    },
+    {
+     "p": "tentar",
+     "ini": 19.24,
+     "fim": 19.5,
+     "prob": 0.99
+    },
+    {
+     "p": "fazer",
+     "ini": 19.5,
+     "fim": 19.72,
+     "prob": 1.0
+    },
+    {
+     "p": "quinze",
+     "ini": 19.72,
+     "fim": 20.18,
+     "prob": 0.79
+    },
+    {
+     "p": "pelo",
+     "ini": 20.18,
+     "fim": 20.38,
+     "prob": 0.83
+    },
+    {
+     "p": "menos,",
+     "ini": 20.38,
+     "fim": 20.64,
+     "prob": 0.99
+    },
+    {
+     "p": "cara.",
+     "ini": 20.88,
+     "fim": 20.88,
+     "prob": 0.75
+    }
+   ]
+  },
+  {
+   "ini": 22.56,
+   "fim": 24.66,
+   "texto": "Eu vou tentar fazer vinte e um.",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 22.56,
+     "fim": 23.16,
+     "prob": 0.04
+    },
+    {
+     "p": "vou",
+     "ini": 23.16,
+     "fim": 23.58,
+     "prob": 0.02
+    },
+    {
+     "p": "tentar",
+     "ini": 23.58,
+     "fim": 24.2,
+     "prob": 0.0
+    },
+    {
+     "p": "fazer",
+     "ini": 24.2,
+     "fim": 24.2,
+     "prob": 0.17
+    },
+    {
+     "p": "vinte",
+     "ini": 24.2,
+     "fim": 24.66,
+     "prob": 0.07
+    },
+    {
+     "p": "e",
+     "ini": 24.66,
+     "fim": 24.66,
+     "prob": 0.29
+    },
+    {
+     "p": "um.",
+     "ini": 24.66,
+     "fim": 24.66,
+     "prob": 0.12
+    }
+   ]
+  },
+  {
+   "ini": 24.66,
+   "fim": 26.04,
+   "texto": "Eu tenho um problema de correndo.",
+   "palavras": [
+    {
+     "p": "Eu",
+     "ini": 24.66,
+     "fim": 24.92,
+     "prob": 0.3
+    },
+    {
+     "p": "tenho",
+     "ini": 24.92,
+     "fim": 24.92,
+     "prob": 0.57
+    },
+    {
+     "p": "um",
+     "ini": 24.92,
+     "fim": 24.92,
+     "prob": 0.44
+    },
+    {
+     "p": "problema",
+     "ini": 24.92,
+     "fim": 25.36,
+     "prob": 0.99
+    },
+    {
+     "p": "de",
+     "ini": 25.36,
+     "fim": 25.64,
+     "prob": 0.85
+    },
+    {
+     "p": "correndo.",
+     "ini": 25.64,
+     "fim": 26.04,
+     "prob": 0.75
+    }
+   ]
+  },
+  {
+   "ini": 30.16,
+   "fim": 31.88,
+   "texto": "Meus treinos estão mais fortes.",
+   "palavras": [
+    {
+     "p": "Meus",
+     "ini": 30.16,
+     "fim": 30.76,
+     "prob": 0.33
+    },
+    {
+     "p": "treinos",
+     "ini": 30.76,
+     "fim": 31.06,
+     "prob": 0.68
+    },
+    {
+     "p": "estão",
+     "ini": 31.06,
+     "fim": 31.24,
+     "prob": 0.74
+    },
+    {
+     "p": "mais",
+     "ini": 31.24,
+     "fim": 31.72,
+     "prob": 0.99
+    },
+    {
+     "p": "fortes.",
+     "ini": 31.72,
+     "fim": 32.02,
+     "prob": 0.57
+    }
+   ]
+  },
+  {
+   "ini": 32.62,
+   "fim": 34.22,
+   "texto": "Até hoje eu corro em dez.",
+   "palavras": [
+    {
+     "p": "Até",
+     "ini": 32.62,
+     "fim": 32.9,
+     "prob": 0.82
+    },
+    {
+     "p": "hoje",
+     "ini": 32.9,
+     "fim": 33.22,
+     "prob": 0.99
+    },
+    {
+     "p": "eu",
+     "ini": 33.22,
+     "fim": 33.36,
+     "prob": 0.55
+    },
+    {
+     "p": "corro",
+     "ini": 33.36,
+     "fim": 33.66,
+     "prob": 0.54
+    },
+    {
+     "p": "em",
+     "ini": 33.66,
+     "fim": 33.78,
+     "prob": 0.75
+    },
+    {
+     "p": "dez.",
+     "ini": 33.78,
+     "fim": 34.22,
+     "prob": 0.94
+    }
+   ]
+  },
+  {
+   "ini": 34.6,
+   "fim": 36.08,
+   "texto": "Mas o treino agora está ok.",
+   "palavras": [
+    {
+     "p": "Mas",
+     "ini": 34.6,
+     "fim": 34.88,
+     "prob": 0.24
+    },
+    {
+     "p": "o",
+     "ini": 34.88,
+     "fim": 34.98,
+     "prob": 0.34
+    },
+    {
+     "p": "treino",
+     "ini": 34.98,
+     "fim": 35.2,
+     "prob": 0.87
+    },
+    {
+     "p": "agora",
+     "ini": 35.2,
+     "fim": 35.58,
+     "prob": 0.07
+    },
+    {
+     "p": "está",
+     "ini": 35.58,
+     "fim": 35.82,
+     "prob": 0.41
+    },
+    {
+     "p": "ok.",
+     "ini": 35.82,
+     "fim": 36.08,
+     "prob": 0.79
+    }
+   ]
+  },
+  {
+   "ini": 36.22,
+   "fim": 38.04,
+   "texto": "Quase seiscentos, nove e quarenta.",
+   "palavras": [
+    {
+     "p": "Quase",
+     "ini": 36.22,
+     "fim": 36.52,
+     "prob": 0.4
+    },
+    {
+     "p": "seiscentos,",
+     "ini": 36.52,
+     "fim": 37.12,
+     "prob": 0.6
+    },
+    {
+     "p": "nove",
+     "ini": 37.22,
+     "fim": 37.36,
+     "prob": 0.2
+    },
+    {
+     "p": "e",
+     "ini": 37.36,
+     "fim": 37.52,
+     "prob": 0.27
+    },
+    {
+     "p": "quarenta.",
+     "ini": 37.52,
+     "fim": 38.04,
+     "prob": 0.99
+    }
+   ]
+  },
+  {
+   "ini": 38.04,
+   "fim": 39.66,
+   "texto": "Quase seiscentos, nove e quarenta.",
+   "palavras": [
+    {
+     "p": "Quase",
+     "ini": 38.04,
+     "fim": 38.62,
+     "prob": 0.56
+    },
+    {
+     "p": "seiscentos,",
+     "ini": 38.62,
+     "fim": 39.0,
+     "prob": 0.69
+    },
+    {
+     "p": "nove",
+     "ini": 39.0,
+     "fim": 39.26,
+     "prob": 0.88
+    },
+    {
+     "p": "e",
+     "ini": 39.26,
+     "fim": 39.34,
+     "prob": 0.98
+    },
+    {
+     "p": "quarenta.",
+     "ini": 39.34,
+     "fim": 39.66,
+     "prob": 0.73
+    }
+   ]
+  },
+  {
+   "ini": 39.82,
+   "fim": 41.14,
+   "texto": "Agora você está em dez.",
+   "palavras": [
+    {
+     "p": "Agora",
+     "ini": 39.82,
+     "fim": 40.1,
+     "prob": 0.96
+    },
+    {
+     "p": "você",
+     "ini": 40.1,
+     "fim": 40.28,
+     "prob": 0.22
+    },
+    {
+     "p": "está",
+     "ini": 40.28,
+     "fim": 40.52,
+     "prob": 0.44
+    },
+    {
+     "p": "em",
+     "ini": 40.52,
+     "fim": 40.52,
+     "prob": 0.45
+    },
+    {
+     "p": "dez.",
+     "ini": 40.52,
+     "fim": 41.14,
+     "prob": 0.99
+    }
+   ]
+  },
+  {
+   "ini": 42.36,
+   "fim": 43.54,
+   "texto": "Já foi de quatro.",
+   "palavras": [
+    {
+     "p": "Já",
+     "ini": 42.36,
+     "fim": 42.68,
+     "prob": 0.52
+    },
+    {
+     "p": "foi",
+     "ini": 42.68,
+     "fim": 42.84,
+     "prob": 0.19
+    },
+    {
+     "p": "de",
+     "ini": 42.84,
+     "fim": 43.22,
+     "prob": 0.23
+    },
+    {
+     "p": "quatro.",
+     "ini": 43.22,
+     "fim": 43.54,
+     "prob": 0.27
+    }
+   ]
+  },
+  {
+   "ini": 44.68,
+   "fim": 45.52,
+   "texto": "Já foi de quatro.",
+   "palavras": [
+    {
+     "p": "Já",
+     "ini": 44.68,
+     "fim": 44.96,
+     "prob": 0.1
+    },
+    {
+     "p": "foi",
+     "ini": 44.96,
+     "fim": 45.16,
+     "prob": 0.26
+    },
+    {
+     "p": "de",
+     "ini": 45.16,
+     "fim": 45.22,
+     "prob": 0.85
+    },
+    {
+     "p": "quatro.",
+     "ini": 45.22,
+     "fim": 45.52,
+     "prob": 0.58
+    }
+   ]
+  },
+  {
+   "ini": 46.28,
+   "fim": 47.3,
+   "texto": "Você sabe agarrar?",
+   "palavras": [
+    {
+     "p": "Você",
+     "ini": 46.28,
+     "fim": 46.46,
+     "prob": 0.08
+    },
+    {
+     "p": "sabe",
+     "ini": 46.46,
+     "fim": 46.68,
+     "prob": 0.69
+    },
+    {
+     "p": "agarrar?",
+     "ini": 46.68,
+     "fim": 47.3,
+     "prob": 0.73
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "_doc": "Cada plano: cena, clipe, janela [a,b] (s no original), batidas; in_fixo quando a fala define a entrada; som=true + voz [[a,b]] para usar a fala do clipe (trilha própria, música baixa).",
+ "nome": "Jantar e brindes", "fps": 29.97002997, "largura": 1080, "altura": 1920,
+ "musica": {"arquivo": "Dog Days (Instrumental) (1).mp4", "inicio_aprox": 39.69, "volume_fala_db": -20, "volume_livre_db": -6, "fade_out_s": 1.5},
+ "fade_video_s": 0.5,
+ "nota_texto": "Sem texto na tela (o direcional não pede), por isso não há .srt.",
+ "planos": [
+  {"cena": "1 garçom preparando os pratos", "clipe": "C2829", "janela": [2.0, 8.8], "batidas": 3, "motivo": "garçom arrumando os pratos na mesa"},
+  {"cena": "2 taças sendo arrumadas", "clipe": "C2910", "janela": [0.2, 13.0], "batidas": 3, "motivo": "taças alinhadas na mesa recebendo o vinho"},
+  {"cena": "3 mulher olhando o cardápio", "clipe": "C2831", "janela": [0.5, 13.0], "batidas": 3, "motivo": "cliente lendo o cardápio"},
+  {"cena": "4 garçom servindo a taça da mulher loira", "clipe": "C0845", "janela": [10.5, 18.5], "batidas": 3, "motivo": "garçom servindo vinho branco na taça (close)"},
+  {"cena": "5 mulher loira dando risada", "clipe": "C0851", "janela": [1.5, 6.4], "batidas": 3, "motivo": "cliente rindo"},
+  {"cena": "6 prato de camarão", "clipe": "C0839", "janela": [0.1, 3.9], "batidas": 2, "motivo": "close do prato com camarão"},
+  {"cena": "7 garçom chega: bolinho de bacalhau", "clipe": "C2835", "janela": [11.45, 13.85], "batidas": 4, "in_fixo": 11.45, "som": true, "voz": [[12.6, 13.6]], "texto": "Bolinho de bacalhau.", "motivo": "garçom chega à mesa e anuncia 'Bolinho de bacalhau' (fala real)"},
+  {"cena": "8 pessoa comendo o bolinho", "clipe": "C2840", "janela": [0.3, 6.0], "batidas": 2, "motivo": "cliente comendo os bolinhos (sem close: decisão sua)"},
+  {"cena": "9 família reunida comendo", "clipe": "C0848", "janela": [0.3, 9.5], "batidas": 2, "motivo": "família na mesa redonda"},
+  {"cena": "9 família reunida comendo", "clipe": "C2838", "janela": [0.3, 8.5], "batidas": 2, "motivo": "família com criança comendo"},
+  {"cena": "10 amigos sorrindo", "clipe": "C0853", "janela": [0.2, 5.3], "batidas": 2, "motivo": "amigo sorrindo para a câmera"},
+  {"cena": "11 brindando", "clipe": "C1069", "janela": [4.58, 8.78], "batidas": 7, "in_fixo": 4.58, "som": true, "voz": [[4.6, 6.1]], "texto": "3, 2, 1, vai!", "motivo": "brinde coletivo com contagem '3, 2, 1, vai!' (fala real), no início do clímax da música"},
+  {"cena": "12 takes de brinde e final", "clipe": "C1070", "janela": [1.5, 5.5], "batidas": 3, "motivo": "clientes brindando com chopp"},
+  {"cena": "12 takes de brinde e final", "clipe": "C1070", "janela": [8.5, 13.0], "batidas": 3, "fade_out": true, "motivo": "equipe e clientes brindando; fecha com fade"}
+ ]
+}

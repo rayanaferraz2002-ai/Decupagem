@@ -1,0 +1,506 @@
+{
+ "sequencia": {
+  "nome": "Jantar e brindes",
+  "largura": 1080,
+  "altura": 1920,
+  "fps": 29.97002997,
+  "duracao_f": 756,
+  "duracao_s": 25.225,
+  "fonte": "definida com a usuária (sem referência)"
+ },
+ "musica": {
+  "arquivo": "Dog Days (Instrumental) (1).mp4",
+  "in_s": 39.683,
+  "out_s": 64.908,
+  "volume_fala_db": -20,
+  "volume_livre_db": -6,
+  "fade_out_s": 1.5,
+  "falas_f": [
+   [
+    339,
+    369
+   ],
+   [
+    523,
+    568
+   ]
+  ],
+  "bpm": 100.01
+ },
+ "fade_video_f": 15,
+ "nota_texto": "Sem texto na tela (o direcional não pede), por isso não há .srt.",
+ "planos": [
+  {
+   "n": 1,
+   "cena": "1 garçom preparando os pratos",
+   "clipe": "C2829",
+   "arquivo": "C2829.MP4",
+   "janela": [
+    2.0,
+    8.8
+   ],
+   "batidas": 3,
+   "timeline_in_f": 0,
+   "timeline_out_f": 54,
+   "timeline_in_tc": "00:00:00:00",
+   "in_s": 4.5,
+   "out_s": 6.302,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": false,
+   "ganho_fala_db": 0.0,
+   "voz_s": [],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "",
+   "motivo": "garçom arrumando os pratos na mesa",
+   "nota_escolha": "fixado do plano anterior",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 9.5095
+   }
+  },
+  {
+   "n": 2,
+   "cena": "2 taças sendo arrumadas",
+   "clipe": "C2910",
+   "arquivo": "C2910.MP4",
+   "janela": [
+    0.2,
+    13.0
+   ],
+   "batidas": 3,
+   "timeline_in_f": 54,
+   "timeline_out_f": 109,
+   "timeline_in_tc": "00:00:01:24",
+   "in_s": 9.575,
+   "out_s": 11.41,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": false,
+   "ganho_fala_db": 0.0,
+   "voz_s": [],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "",
+   "motivo": "taças alinhadas na mesa recebendo o vinho",
+   "nota_escolha": "fixado do plano anterior",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 48.5485
+   }
+  },
+  {
+   "n": 3,
+   "cena": "3 mulher olhando o cardápio",
+   "clipe": "C2831",
+   "arquivo": "C2831.MP4",
+   "janela": [
+    0.5,
+    13.0
+   ],
+   "batidas": 3,
+   "timeline_in_f": 109,
+   "timeline_out_f": 162,
+   "timeline_in_tc": "00:00:03:19",
+   "in_s": 11.125,
+   "out_s": 12.893,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": false,
+   "ganho_fala_db": 0.0,
+   "voz_s": [],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "",
+   "motivo": "cliente lendo o cardápio",
+   "nota_escolha": "fixado do plano anterior",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 15.015
+   }
+  },
+  {
+   "n": 4,
+   "cena": "4 garçom servindo a taça da mulher loira",
+   "clipe": "C0845",
+   "arquivo": "C0845.MP4",
+   "janela": [
+    10.5,
+    18.5
+   ],
+   "batidas": 3,
+   "timeline_in_f": 162,
+   "timeline_out_f": 216,
+   "timeline_in_tc": "00:00:05:12",
+   "in_s": 12.625,
+   "out_s": 14.427,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": false,
+   "ganho_fala_db": 0.0,
+   "voz_s": [],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "",
+   "motivo": "garçom servindo vinho branco na taça (close)",
+   "nota_escolha": "fixado do plano anterior",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 22.022
+   }
+  },
+  {
+   "n": 5,
+   "cena": "5 mulher loira dando risada",
+   "clipe": "C0851",
+   "arquivo": "C0851.MP4",
+   "janela": [
+    1.5,
+    6.4
+   ],
+   "batidas": 3,
+   "timeline_in_f": 216,
+   "timeline_out_f": 270,
+   "timeline_in_tc": "00:00:07:06",
+   "in_s": 2.625,
+   "out_s": 4.427,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": false,
+   "ganho_fala_db": 0.0,
+   "voz_s": [],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "",
+   "motivo": "cliente rindo",
+   "nota_escolha": "fixado do plano anterior",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 7.5075
+   }
+  },
+  {
+   "n": 6,
+   "cena": "6 prato de camarão",
+   "clipe": "C0839",
+   "arquivo": "C0839.MP4",
+   "janela": [
+    0.1,
+    3.9
+   ],
+   "batidas": 2,
+   "timeline_in_f": 270,
+   "timeline_out_f": 305,
+   "timeline_in_tc": "00:00:09:00",
+   "in_s": 1.35,
+   "out_s": 2.518,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": false,
+   "ganho_fala_db": 0.0,
+   "voz_s": [],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "",
+   "motivo": "close do prato com camarão",
+   "nota_escolha": "fixado do plano anterior",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 4.5045
+   }
+  },
+  {
+   "n": 7,
+   "cena": "7 garçom chega: bolinho de bacalhau",
+   "clipe": "C2835",
+   "arquivo": "C2835.MP4",
+   "janela": [
+    11.45,
+    13.85
+   ],
+   "batidas": 4,
+   "timeline_in_f": 305,
+   "timeline_out_f": 378,
+   "timeline_in_tc": "00:00:10:05",
+   "in_s": 11.45,
+   "out_s": 13.886,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": true,
+   "ganho_fala_db": 2.5,
+   "voz_s": [
+    [
+     12.6,
+     13.6
+    ]
+   ],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "Bolinho de bacalhau.",
+   "motivo": "garçom chega à mesa e anuncia 'Bolinho de bacalhau' (fala real)",
+   "nota_escolha": "entrada fixa (fala)",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 56.5565
+   }
+  },
+  {
+   "n": 8,
+   "cena": "8 pessoa comendo o bolinho",
+   "clipe": "C2840",
+   "arquivo": "C2840.MP4",
+   "janela": [
+    0.3,
+    6.0
+   ],
+   "batidas": 2,
+   "timeline_in_f": 378,
+   "timeline_out_f": 414,
+   "timeline_in_tc": "00:00:12:18",
+   "in_s": 1.675,
+   "out_s": 2.876,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": false,
+   "ganho_fala_db": 0.0,
+   "voz_s": [],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "",
+   "motivo": "cliente comendo os bolinhos (sem close: decisão sua)",
+   "nota_escolha": "fixado do plano anterior",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 6.5065
+   }
+  },
+  {
+   "n": 9,
+   "cena": "9 família reunida comendo",
+   "clipe": "C0848",
+   "arquivo": "C0848.MP4",
+   "janela": [
+    0.3,
+    9.5
+   ],
+   "batidas": 2,
+   "timeline_in_f": 414,
+   "timeline_out_f": 450,
+   "timeline_in_tc": "00:00:13:24",
+   "in_s": 4.55,
+   "out_s": 5.751,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": false,
+   "ganho_fala_db": 0.0,
+   "voz_s": [],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "",
+   "motivo": "família na mesa redonda",
+   "nota_escolha": "fixado do plano anterior",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 10.01
+   }
+  },
+  {
+   "n": 10,
+   "cena": "9 família reunida comendo",
+   "clipe": "C2838",
+   "arquivo": "C2838.MP4",
+   "janela": [
+    0.3,
+    8.5
+   ],
+   "batidas": 2,
+   "timeline_in_f": 450,
+   "timeline_out_f": 486,
+   "timeline_in_tc": "00:00:15:00",
+   "in_s": 6.3,
+   "out_s": 7.501,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": false,
+   "ganho_fala_db": 0.0,
+   "voz_s": [],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "",
+   "motivo": "família com criança comendo",
+   "nota_escolha": "fixado do plano anterior",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 16.016
+   }
+  },
+  {
+   "n": 11,
+   "cena": "10 amigos sorrindo",
+   "clipe": "C0853",
+   "arquivo": "C0853.MP4",
+   "janela": [
+    0.2,
+    5.3
+   ],
+   "batidas": 2,
+   "timeline_in_f": 486,
+   "timeline_out_f": 522,
+   "timeline_in_tc": "00:00:16:06",
+   "in_s": 1.075,
+   "out_s": 2.276,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": false,
+   "ganho_fala_db": 0.0,
+   "voz_s": [],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "",
+   "motivo": "amigo sorrindo para a câmera",
+   "nota_escolha": "fixado do plano anterior",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 15.015
+   }
+  },
+  {
+   "n": 12,
+   "cena": "11 brindando",
+   "clipe": "C1069",
+   "arquivo": "C1069.MP4",
+   "janela": [
+    4.58,
+    8.78
+   ],
+   "batidas": 7,
+   "timeline_in_f": 522,
+   "timeline_out_f": 648,
+   "timeline_in_tc": "00:00:17:13",
+   "in_s": 4.58,
+   "out_s": 8.784,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": true,
+   "ganho_fala_db": 8.7,
+   "voz_s": [
+    [
+     4.6,
+     6.1
+    ]
+   ],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "3, 2, 1, vai!",
+   "motivo": "brinde coletivo com contagem '3, 2, 1, vai!' (fala real), no início do clímax da música",
+   "nota_escolha": "entrada fixa (fala)",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 12.5125
+   }
+  },
+  {
+   "n": 13,
+   "cena": "12 takes de brinde e final",
+   "clipe": "C1070",
+   "arquivo": "C1070.MP4",
+   "janela": [
+    1.5,
+    5.5
+   ],
+   "batidas": 3,
+   "timeline_in_f": 648,
+   "timeline_out_f": 701,
+   "timeline_in_tc": "00:00:21:19",
+   "in_s": 2.0,
+   "out_s": 3.768,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": false,
+   "ganho_fala_db": 0.0,
+   "voz_s": [],
+   "transicao_entrada": "corte",
+   "fade_out": false,
+   "texto": "",
+   "motivo": "clientes brindando com chopp",
+   "nota_escolha": "fixado do plano anterior",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 19.5195
+   }
+  },
+  {
+   "n": 14,
+   "cena": "12 takes de brinde e final",
+   "clipe": "C1070",
+   "arquivo": "C1070.MP4",
+   "janela": [
+    8.5,
+    13.0
+   ],
+   "batidas": 3,
+   "timeline_in_f": 701,
+   "timeline_out_f": 756,
+   "timeline_in_tc": "00:00:23:12",
+   "in_s": 9.25,
+   "out_s": 11.085,
+   "rotacao": "cw",
+   "zoom": false,
+   "zoom_fim": 1.0,
+   "som": false,
+   "ganho_fala_db": 0.0,
+   "voz_s": [],
+   "transicao_entrada": "corte",
+   "fade_out": true,
+   "texto": "",
+   "motivo": "equipe e clientes brindando; fecha com fade",
+   "nota_escolha": "fixado do plano anterior",
+   "src": {
+    "w": 3840,
+    "h": 2160,
+    "fps": "30000/1001",
+    "dur": 19.5195
+   }
+  }
+ ]
+}
