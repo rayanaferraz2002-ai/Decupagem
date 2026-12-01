@@ -1,0 +1,19 @@
+{
+ "_doc": "Mosaico em grade (colunas x linhas). Cada quadro: clipe + entrada (início da ação: o burger subindo para a mordida) + x_centro (centro horizontal do recorte, 0-1). Todos rodam juntos; a duração é em batidas da música.",
+ "nome": "Mosaico mordidas embaixadores",
+ "fps": 25, "largura": 720, "altura": 1280, "colunas": 2, "linhas": 4,
+ "batidas": 18,
+ "musica": {"arquivo": "Chic & Sweet (Instrumental).mp4", "inicio_aprox": 32.76, "volume_db": -3, "fade_out_s": 1.0},
+ "fade_video_s": 0.4,
+ "quadros": [
+  {"clipe": "MVI_0334", "entrada": 1.0, "x_centro": 0.5, "motivo": "mordida aos 1,5 s, depois mastiga sorrindo"},
+  {"clipe": "MVI_0669", "entrada": 4.5, "x_centro": 0.5, "motivo": "mordida aos 5,0 s (sem o ketchup de antes), depois aprova com gestos"},
+  {"clipe": "MVI_0616", "entrada": 0.0, "x_centro": 0.5, "motivo": "já começa mordendo; mastiga e reage"},
+  {"clipe": "MVI_0672", "entrada": 0.7, "x_centro": 0.5, "motivo": "mordida grande aos 1,0 s"},
+  {"clipe": "MVI_0613", "entrada": 8.6, "x_centro": 0.5, "motivo": "mordida aos 9,0 s (sem o ketchup de antes)"},
+  {"clipe": "MVI_0724", "entrada": 1.9, "x_centro": 0.5, "motivo": "mordida aos 2,25 s e 'ok' com a mão no fim"},
+  {"clipe": "MVI_0670", "entrada": 0.8, "x_centro": 0.5, "motivo": "mordida aos 1,5 s"},
+  {"clipe": "MVI_0617", "entrada": 4.9, "x_centro": 0.5, "motivo": "mordida aos 5,5 s"}
+ ],
+ "descartados": {"MVI_0612": "só toma milkshake, não morde o hambúrguer", "MVI_0615": "não morde; fala e um braço passa na frente"}
+}

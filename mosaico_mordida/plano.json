@@ -1,0 +1,230 @@
+{
+ "sequencia": {
+  "nome": "Mosaico mordidas embaixadores",
+  "largura": 720,
+  "altura": 1280,
+  "fps": 25,
+  "duracao_f": 175,
+  "duracao_s": 7.0,
+  "grade": [
+   2,
+   4
+  ],
+  "fonte": "referência (720x1280, 25 fps); grade 2x4 definida com a usuária"
+ },
+ "musica": {
+  "arquivo": "Chic & Sweet (Instrumental).mp4",
+  "in_s": 32.763,
+  "volume_db": -3,
+  "fade_out_s": 1.0,
+  "batidas": 18,
+  "bpm": 156.12
+ },
+ "fade_video_s": 0.4,
+ "quadros": [
+  {
+   "n": 1,
+   "clipe": "MVI_0334",
+   "arquivo": "MVI_0334.MP4",
+   "coluna": 0,
+   "linha": 0,
+   "x": 0,
+   "y": 0,
+   "w": 360,
+   "h": 320,
+   "in_s": 1.0,
+   "out_s": 8.0,
+   "escala": 0.296296,
+   "recorte_x0": 352.5,
+   "recorte_w": 1215.0,
+   "crop_esq_pct": 18.359,
+   "crop_dir_pct": 18.359,
+   "motivo": "mordida aos 1,5 s, depois mastiga sorrindo",
+   "src": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "24000/1001",
+    "duracao": 9.134125
+   }
+  },
+  {
+   "n": 2,
+   "clipe": "MVI_0669",
+   "arquivo": "MVI_0669.MP4",
+   "coluna": 1,
+   "linha": 0,
+   "x": 360,
+   "y": 0,
+   "w": 360,
+   "h": 320,
+   "in_s": 4.5,
+   "out_s": 11.5,
+   "escala": 0.296296,
+   "recorte_x0": 352.5,
+   "recorte_w": 1215.0,
+   "crop_esq_pct": 18.359,
+   "crop_dir_pct": 18.359,
+   "motivo": "mordida aos 5,0 s (sem o ketchup de antes), depois aprova com gestos",
+   "src": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "24000/1001",
+    "duracao": 17.017
+   }
+  },
+  {
+   "n": 3,
+   "clipe": "MVI_0616",
+   "arquivo": "MVI_0616.MP4",
+   "coluna": 0,
+   "linha": 1,
+   "x": 0,
+   "y": 320,
+   "w": 360,
+   "h": 320,
+   "in_s": 0.0,
+   "out_s": 7.0,
+   "escala": 0.296296,
+   "recorte_x0": 352.5,
+   "recorte_w": 1215.0,
+   "crop_esq_pct": 18.359,
+   "crop_dir_pct": 18.359,
+   "motivo": "já começa mordendo; mastiga e reage",
+   "src": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "24000/1001",
+    "duracao": 18.935583
+   }
+  },
+  {
+   "n": 4,
+   "clipe": "MVI_0672",
+   "arquivo": "MVI_0672.MP4",
+   "coluna": 1,
+   "linha": 1,
+   "x": 360,
+   "y": 320,
+   "w": 360,
+   "h": 320,
+   "in_s": 0.7,
+   "out_s": 7.7,
+   "escala": 0.296296,
+   "recorte_x0": 352.5,
+   "recorte_w": 1215.0,
+   "crop_esq_pct": 18.359,
+   "crop_dir_pct": 18.359,
+   "motivo": "mordida grande aos 1,0 s",
+   "src": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "24000/1001",
+    "duracao": 9.5095
+   }
+  },
+  {
+   "n": 5,
+   "clipe": "MVI_0613",
+   "arquivo": "MVI_0613.MP4",
+   "coluna": 0,
+   "linha": 2,
+   "x": 0,
+   "y": 640,
+   "w": 360,
+   "h": 320,
+   "in_s": 8.6,
+   "out_s": 15.6,
+   "escala": 0.296296,
+   "recorte_x0": 352.5,
+   "recorte_w": 1215.0,
+   "crop_esq_pct": 18.359,
+   "crop_dir_pct": 18.359,
+   "motivo": "mordida aos 9,0 s (sem o ketchup de antes)",
+   "src": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "24000/1001",
+    "duracao": 19.26925
+   }
+  },
+  {
+   "n": 6,
+   "clipe": "MVI_0724",
+   "arquivo": "MVI_0724.MP4",
+   "coluna": 1,
+   "linha": 2,
+   "x": 360,
+   "y": 640,
+   "w": 360,
+   "h": 320,
+   "in_s": 1.9,
+   "out_s": 8.9,
+   "escala": 0.296296,
+   "recorte_x0": 352.5,
+   "recorte_w": 1215.0,
+   "crop_esq_pct": 18.359,
+   "crop_dir_pct": 18.359,
+   "motivo": "mordida aos 2,25 s e 'ok' com a mão no fim",
+   "src": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "24000/1001",
+    "duracao": 10.844167
+   }
+  },
+  {
+   "n": 7,
+   "clipe": "MVI_0670",
+   "arquivo": "MVI_0670.MP4",
+   "coluna": 0,
+   "linha": 3,
+   "x": 0,
+   "y": 960,
+   "w": 360,
+   "h": 320,
+   "in_s": 0.8,
+   "out_s": 7.8,
+   "escala": 0.296296,
+   "recorte_x0": 352.5,
+   "recorte_w": 1215.0,
+   "crop_esq_pct": 18.359,
+   "crop_dir_pct": 18.359,
+   "motivo": "mordida aos 1,5 s",
+   "src": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "24000/1001",
+    "duracao": 7.924583
+   }
+  },
+  {
+   "n": 8,
+   "clipe": "MVI_0617",
+   "arquivo": "MVI_0617.MP4",
+   "coluna": 1,
+   "linha": 3,
+   "x": 360,
+   "y": 960,
+   "w": 360,
+   "h": 320,
+   "in_s": 4.9,
+   "out_s": 11.9,
+   "escala": 0.296296,
+   "recorte_x0": 352.5,
+   "recorte_w": 1215.0,
+   "crop_esq_pct": 18.359,
+   "crop_dir_pct": 18.359,
+   "motivo": "mordida aos 5,5 s",
+   "src": {
+    "w": 1920,
+    "h": 1080,
+    "fps": "24000/1001",
+    "duracao": 14.973292
+   }
+  }
+ ],
+ "descartados": {
+  "MVI_0612": "só toma milkshake, não morde o hambúrguer",
+  "MVI_0615": "não morde; fala e um braço passa na frente"
+ }
+}
