@@ -35,21 +35,26 @@ def efeito(ci, nome, eid, params):
             sub(pr, "valuemin", mn); sub(pr, "valuemax", mx); sub(pr, "value", round(val, 4))
 
 
-x = ET.Element("xmeml", version="4"); seq = sub(x, "sequence", id="sequence-1"); sub(seq, "name", S["nome"])
+import uuid
+x = ET.Element("xmeml", version="4"); seq = sub(x, "sequence", id="sequence-1")
+sub(seq, "uuid", str(uuid.uuid5(uuid.NAMESPACE_URL, S["nome"]))); sub(seq, "name", S["nome"])
 sub(seq, "duration", DUR); rate(seq, FPS)
 tc = sub(seq, "timecode"); rate(tc, FPS); sub(tc, "string", "00:00:00:00"); sub(tc, "frame", 0); sub(tc, "displayformat", "NDF")
 med = sub(seq, "media"); vid = sub(med, "video"); sc = sub(sub(vid, "format"), "samplecharacteristics")
 rate(sc, FPS); sub(sc, "width", W); sub(sc, "height", H); sub(sc, "anamorphic", "FALSE"); sub(sc, "pixelaspectratio", "square"); sub(sc, "fielddominance", "none")
 for q in P["quadros"]:
     t = sub(vid, "track"); s = q["src"]; num, den = map(int, s["fps"].split("/"))
-    ci = sub(t, "clipitem", id=f"clipitem-{q['n']}"); sub(ci, "name", q["arquivo"]); sub(ci, "enabled", "TRUE")
+    ci = sub(t, "clipitem", id=f"clipitem-{q['n']}"); sub(ci, "masterclipid", f"masterclip-{q['n']}")
+    sub(ci, "name", q["arquivo"]); sub(ci, "enabled", "TRUE")
     sub(ci, "duration", round(s["duracao"] * FPS)); rate(ci, FPS); sub(ci, "start", 0); sub(ci, "end", DUR)
     i0 = round(q["in_s"] * FPS); sub(ci, "in", i0); sub(ci, "out", i0 + DUR)
+    sub(ci, "alphatype", "none"); sub(ci, "pixelaspectratio", "square"); sub(ci, "anamorphic", "FALSE")
     f = sub(ci, "file", id=f"file-{q['n']}"); sub(f, "name", q["arquivo"]); sub(f, "pathurl", url(q["arquivo"]))
     rate(f, round(num / den), den == 1001); sub(f, "duration", round(s["duracao"] * num / den))
+    ft = sub(f, "timecode"); rate(ft, round(num / den), den == 1001); sub(ft, "string", "00:00:00:00"); sub(ft, "frame", 0); sub(ft, "displayformat", "NDF")
     fm = sub(f, "media"); fs = sub(sub(fm, "video"), "samplecharacteristics"); rate(fs, round(num / den), den == 1001)
     sub(fs, "width", s["w"]); sub(fs, "height", s["h"]); sub(fs, "anamorphic", "FALSE"); sub(fs, "pixelaspectratio", "square"); sub(fs, "fielddominance", "none")
-    fa = sub(fm, "audio"); sub(fa, "channelcount", 2)
+    fa = sub(fm, "audio"); fas = sub(fa, "samplecharacteristics"); sub(fas, "depth", 16); sub(fas, "samplerate", 48000); sub(fa, "channelcount", 2)
     cx = (q["x"] + q["w"] / 2 - W / 2) / W; cy = (q["y"] + q["h"] / 2 - H / 2) / H
     efeito(ci, "Basic Motion", "basic", [("scale", 100 * q["escala"], 0, 1000), ("center", (cx, cy), 0, 0), ("rotation", 0, -8640, 8640)])
     efeito(ci, "Crop", "crop", [("left", q["crop_esq_pct"], 0, 100), ("right", q["crop_dir_pct"], 0, 100), ("top", 0, 0, 100), ("bottom", 0, 0, 100)])
@@ -62,7 +67,7 @@ for q in P["quadros"]:
 M = P["musica"]; md = float(json.loads(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "json", musica],
                                                      capture_output=True, text=True).stdout)["format"]["duration"])
 aud = sub(med, "audio"); asc = sub(sub(aud, "format"), "samplecharacteristics"); sub(asc, "depth", 16); sub(asc, "samplerate", 48000)
-at = sub(aud, "track"); mn = os.path.basename(musica); ci = sub(at, "clipitem", id="clipitem-musica")
+at = sub(aud, "track"); mn = os.path.basename(musica); ci = sub(at, "clipitem", id="clipitem-musica"); sub(ci, "masterclipid", "masterclip-musica")
 sub(ci, "name", mn); sub(ci, "enabled", "TRUE"); sub(ci, "duration", round(md * FPS)); rate(ci, FPS); sub(ci, "start", 0); sub(ci, "end", DUR)
 mi = round(M["in_s"] * FPS); sub(ci, "in", mi); sub(ci, "out", mi + DUR)
 f = sub(ci, "file", id="file-musica"); sub(f, "name", mn); sub(f, "pathurl", url(mn)); rate(f, FPS); sub(f, "duration", round(md * FPS))
