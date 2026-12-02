@@ -1,4 +1,12 @@
-# Relatório — Reel sensorial Boteco Adonias
+# Relatório — Reel sensorial Boteco Adonias (v2)
+
+## O que mudou na v2 (pedido após a v1)
+- **Letreiro no começo:** abre com o letreiro "Boteco Adonias" (início da Cópia de MVI_1412), depois a moça com o cardápio.
+- **Mais takes:** de 15 para **22 takes** (cortes de 2 a 4 batidas, ~0,9 a 1,8 s), mesma ordem do direcional.
+- **Mais boteco raiz:** entraram latinha + fritas + garrafa (1566), chopeiras e letreiro da Heineken (1412), salão lotado sob o toldo (1549, 1550), mesas rindo (1552, 1562, 1555) e rapazes conversando (1554).
+- **Música nova:** o samba que você mandou (`meckavieira-samba2`), no lugar de "Wiloso Y Leslita". Copiei como `samba2_meckavieira.mp3` (nome seguro para o XML).
+- **Futebol:** a camisa listrada não foi destacada (você respondeu "Não"). Não há outro elemento de futebol no material.
+- A v1 fica guardada em `dados/escolhas_v1_wiloso.json`.
 
 ## Material e como interpretei
 | Local no Drive | Arquivo | Interpretação |
@@ -6,7 +14,7 @@
 | raiz | `MVI_1547, 1549, 1550, 1552, 1554, 1555, 1558, 1562, 1565, 1566` + `Cópia de MVI_1412.MP4` (1920×1080, 23,976 fps) | **clipes/**: salão, garçons, comida, clientes. O **MVI_1565 é um take de DJ**, mesmo estando na raiz, e o tratei como DJ. |
 | `dj/` | `MVI_1541, 1543, 1544, 1545, 1546` | **DJ**. O pedido citava "MVI_1541 a MVI_1546", mas **não existe MVI_1542**: são 5 arquivos. |
 | raiz | `LOGO 1.png` (515×307, fundo transparente, logo **creme/clara**) | logo "Boteco Adonias" |
-| raiz | `Wiloso Y Leslita.mp4` (só áudio AAC, **194 s**, ou seja, mais de 30 s) | **música**: extraí o áudio com ffmpeg, sem recompressão, para `Wiloso_Y_Leslita_audio.m4a` |
+| raiz | `Wiloso Y Leslita.mp4` (só áudio AAC, **194 s**, ou seja, mais de 30 s) | música da v1 (áudio extraído para `Wiloso_Y_Leslita_audio.m4a`). **Na v2 foi trocada pelo samba que você mandou.** |
 | raiz | `.DS_Store` | ignorado (arquivo de sistema) |
 | — | `referencia/` | **não existe**; usei o link do Pinterest do pedido (ver Passo 2) |
 
@@ -35,52 +43,64 @@
 ## Passo 2 — Referência
 O link `https://pin.it/qmtzq4cfv` **não abriu**: o domínio `pin.it` não resolve nesta sessão (rede restrita). Por isso não analisei duração, ritmo nem transições da referência. Como o direcional já define ordem, formato, duração e final, o ritmo seguiu a música: cortes a cada 3 batidas (~1,7 s), planos de 4–5 batidas na abertura, no cara da cerveja e no último DJ.
 
-## Passo 3 — Música (`dados/mapa_batidas_musica.json`)
-- **Andamento:** 106,5 BPM (batida a cada 0,563 s; o librosa estimou 107,7 no global).
-- **Seções:** baixo 0:01–0:17 · alto 0:17–0:30 · baixo 0:30–0:44 · subida 0:44–1:07 · **clímax 1:06,6–1:15,8** · …
-- **Trecho usado:** 0:46,16 → 1:16,16 (30 s). O **clímax (1:06,57) cai na volta do DJ** (etapa 7, 20,4 s da edição).
-- **Cortes:** todos caem na batida (erro máximo de 16 ms).
-- **Fim do último take:** fica em 27,0 s, 0,19 s antes da batida, para a logo durar exatamente 3 s (é um fade, não um corte).
+
+## Passo 3 — Música (`dados/mapa_batidas_samba2.json`)
+- **Faixa:** `samba2_meckavieira.mp3`, 2:42,9. Parece ser do Pixabay: **confirme a licença** antes de publicar.
+- **Andamento:** ~132 BPM (batida a cada 0,454 s; o librosa estimou 129 no global). Um compasso tem ~1,83 s.
+- **Seções:** clímax 0:15–0:31 · subida 0:31–0:48 · respiro 0:48–0:55 · subida 0:55–1:08 · **clímax 1:08,4–1:21,1** · …
+- **Trecho usado:** 0:51,99 → 1:21,99 (30 s). Abre no fim do respiro (letreiro e cardápio com o som mais baixo). **A música "entra" (0:55,7) no 1º take do DJ** (3,7 s da edição). O **clímax (1:08,4) começa na comida** (16,4 s) e segue até o fim, cobrindo cerveja e DJ.
+- **Cortes:** todos caem na batida. O fim do último take fica em 27,0 s, para a logo durar exatamente 3 s.
 
 ## Passo 4 — Escolha dos trechos
-- **Janelas:** escolhi a janela de cada plano olhando quadros com tempo exato. Dentro dela, o script pega o trecho mais nítido, estável e bem exposto.
-- **Cara da cerveja (MVI_1554):** antecipei a janela para 9,2–11,8 s, porque depois disso um rapaz de branco entra na frente.
-- **MVI_1555:** usado em dois momentos distintos: garçom pondo o prato (0,6 s) e clientes comendo (6,9 s).
+- **Janelas:** defini a janela de cada plano. Dentro dela, o script pega o trecho mais nítido, estável e bem exposto.
+- **Clipes usados duas vezes, em momentos diferentes:**
+  - 1412: letreiro 0 s e garçom/Heineken 6,9 s;
+  - 1552: cardápio 0,3 s e mesa conversando 5,4 s;
+  - 1566: mesa lotada 6,6 s e fritas/latinha 0,3 s;
+  - 1554: conversa 3,8 s e cerveja 9,2 s;
+  - 1555: garçom 1,2 s, comendo 6,9 s e rindo 9,9 s.
+- **Cara da cerveja (MVI_1554):** começa em 9,2 s, antes de o rapaz de branco entrar na frente.
 
 ## Cena → clipe escolhido
 | # | Etapa do direcional | Timeline | Dur. | Batidas | Arquivo original | Entrada → saída no original | Rotação | Motivo |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 1 moça com o cardápio | 00:00:00:00 | 2.87s | 5 | MVI_1552.MP4 | 5.17s → 8.04s (00:05:04 → 00:08:01) | 90° horário | abre com a cliente lendo o cardápio |
-| 2 | 2 DJ (1ª parte) | 00:00:02:26 | 1.67s | 3 | MVI_1543.MP4 | 0.95s → 2.62s (00:00:23 → 00:02:15) | 90° anti-horário | DJ de fone, sorrindo atrás das pick-ups |
-| 3 | 2 DJ (1ª parte) | 00:00:04:16 | 1.70s | 3 | MVI_1544.MP4 | 4.33s → 6.03s (00:04:08 → 00:06:00) | 90° anti-horário | mão no vinil (close) |
-| 4 | 3 pessoal conversando | 00:00:06:07 | 1.70s | 3 | MVI_1547.MP4 | 4.67s → 6.38s (00:04:16 → 00:06:09) | 90° anti-horário | salão cheio; cliente com camisa listrada vermelho e preto (única referência de futebol no material) |
-| 5 | 3 pessoal conversando | 00:00:07:28 | 1.70s | 3 | MVI_1566.MP4 | 6.12s → 7.83s (00:06:03 → 00:07:20) | 90° horário | mesa comprida cheia, conversa |
-| 6 | 3 pessoal conversando | 00:00:09:19 | 1.67s | 3 | MVI_1562.MP4 | 8.12s → 9.79s (00:08:03 → 00:09:19) | 90° anti-horário | clientes conversando à mesa |
-| 7 | 4 garçons entregando | 00:00:11:09 | 1.90s | 3 | MVI_1555.MP4 | 0.62s → 2.52s (00:00:15 → 00:02:13) | 90° horário | garçom colocando o prato na mesa |
-| 8 | 4 garçons entregando | 00:00:13:06 | 1.70s | 3 | Cópia de MVI_1412.MP4 | 6.60s → 8.30s (00:06:14 → 00:08:07) | 90° anti-horário | garçom atendendo a mesa |
-| 9 | 5 comida e petisco | 00:00:14:27 | 1.67s | 3 | MVI_1558.MP4 | 0.00s → 1.67s (00:00:00 → 00:01:16) | 90° horário | mãos pegando os petiscos no prato |
-| 10 | 5 comida e petisco | 00:00:16:17 | 1.57s | 3 | MVI_1555.MP4 | 6.92s → 8.49s (00:06:22 → 00:08:12) | 90° horário | clientes comendo e petiscando |
-| 11 | 6 cara tomando cerveja | 00:00:18:04 | 2.27s | 4 | MVI_1554.MP4 | 9.20s → 11.47s (00:09:05 → 00:11:11) | 90° anti-horário | cliente tomando cerveja, rosto visível (antes de o rapaz de branco entrar na frente) |
-| 12 | 7 resto do DJ | 00:00:20:12 | 1.70s | 3 | MVI_1546.MP4 | 2.08s → 3.77s (00:02:02 → 00:03:19) | 90° anti-horário | DJ mixando (entra com o clímax da música) |
-| 13 | 7 resto do DJ | 00:00:22:03 | 1.13s | 2 | MVI_1541.MP4 | 5.12s → 6.26s (00:05:03 → 00:06:06) | 90° anti-horário | DJ na cabine |
-| 14 | 7 resto do DJ | 00:00:23:07 | 1.70s | 3 | MVI_1545.MP4 | 2.45s → 4.15s (00:02:11 → 00:04:04) | 90° anti-horário | toca-discos e mãos (vista de cima) |
-| 15 | 7 resto do DJ + fim | 00:00:24:28 | 2.07s | 4 | MVI_1565.MP4 | 4.83s → 6.89s (00:04:20 → 00:06:21) | 90° anti-horário | mãos do DJ no vinil; último take, escurece para preto (fade para preto) |
+| 1 | 0 letreiro (abertura) | 00:00:00:00 | 1.87s | 4 | Cópia de MVI_1412.MP4 | 0.00s → 1.87s (00:00:00 → 00:01:21) | 90° anti-horário | letreiro 'Boteco Adonias' com a caricatura (pedido: abrir com o letreiro) |
+| 2 | 1 moça com o cardápio | 00:00:01:26 | 1.83s | 4 | MVI_1552.MP4 | 0.30s → 2.13s (00:00:07 → 00:02:03) | 90° horário | cliente lendo o cardápio |
+| 3 | 2 DJ (1ª parte) | 00:00:03:21 | 0.93s | 2 | MVI_1543.MP4 | 1.70s → 2.63s (00:01:17 → 00:02:15) | 90° anti-horário | DJ de fone sorrindo (entra no 'drop' do samba) |
+| 4 | 2 DJ (1ª parte) | 00:00:04:19 | 0.90s | 2 | MVI_1544.MP4 | 4.70s → 5.60s (00:04:17 → 00:05:14) | 90° anti-horário | mão no vinil |
+| 5 | 3 pessoal conversando | 00:00:05:16 | 0.93s | 2 | MVI_1547.MP4 | 0.00s → 0.93s (00:00:00 → 00:00:22) | 90° anti-horário | salão cheio sob o toldo vermelho |
+| 6 | 3 pessoal conversando | 00:00:06:14 | 0.87s | 2 | MVI_1566.MP4 | 6.62s → 7.49s (00:06:15 → 00:07:12) | 90° horário | mesa comprida lotada |
+| 7 | 3 pessoal conversando | 00:00:07:10 | 0.93s | 2 | MVI_1562.MP4 | 8.78s → 9.71s (00:08:18 → 00:09:17) | 90° anti-horário | clientes rindo à mesa |
+| 8 | 3 pessoal conversando | 00:00:08:08 | 0.87s | 2 | MVI_1552.MP4 | 5.40s → 6.27s (00:05:09 → 00:06:06) | 90° horário | mesa conversando e rindo (outro momento do 1552) |
+| 9 | 3 pessoal conversando | 00:00:09:04 | 0.93s | 2 | MVI_1554.MP4 | 3.80s → 4.73s (00:03:19 → 00:04:17) | 90° anti-horário | rapazes trocando ideia |
+| 10 | 3 pessoal conversando | 00:00:10:02 | 0.93s | 2 | MVI_1549.MP4 | 1.00s → 1.93s (00:01:00 → 00:01:22) | 90° anti-horário | salão cheio, mesas |
+| 11 | 3 pessoal conversando | 00:00:11:00 | 0.90s | 2 | MVI_1550.MP4 | 1.25s → 2.15s (00:01:06 → 00:02:04) | 90° horário | vista do salão lotado |
+| 12 | 4 garçons entregando | 00:00:11:27 | 1.37s | 3 | MVI_1555.MP4 | 1.18s → 2.54s (00:01:04 → 00:02:13) | 90° horário | garçom pondo o prato na mesa |
+| 13 | 4 garçons entregando | 00:00:13:08 | 1.37s | 3 | Cópia de MVI_1412.MP4 | 6.85s → 8.22s (00:06:20 → 00:08:05) | 90° anti-horário | garçom atendendo, letreiro da Heineken e chopeiras ao fundo |
+| 14 | 5 comida e petisco | 00:00:14:19 | 0.90s | 2 | MVI_1566.MP4 | 0.25s → 1.15s (00:00:06 → 00:01:04) | 90° horário | mesa com fritas, latinha e garrafa |
+| 15 | 5 comida e petisco | 00:00:15:16 | 1.37s | 3 | MVI_1558.MP4 | 0.00s → 1.37s (00:00:00 → 00:01:09) | 90° horário | mãos pegando os petiscos |
+| 16 | 5 comida e petisco | 00:00:16:27 | 1.37s | 3 | MVI_1555.MP4 | 6.92s → 8.29s (00:06:22 → 00:08:07) | 90° horário | clientes comendo |
+| 17 | 5 comida e petisco | 00:00:18:08 | 0.90s | 2 | MVI_1555.MP4 | 9.90s → 10.80s (00:09:21 → 00:10:19) | 90° horário | cliente rindo à mesa |
+| 18 | 6 cara tomando cerveja | 00:00:19:05 | 1.83s | 4 | MVI_1554.MP4 | 9.20s → 11.03s (00:09:05 → 00:11:01) | 90° anti-horário | cliente tomando cerveja |
+| 19 | 7 resto do DJ | 00:00:21:00 | 1.37s | 3 | MVI_1546.MP4 | 2.33s → 3.69s (00:02:08 → 00:03:17) | 90° anti-horário | DJ mixando (pico da música) |
+| 20 | 7 resto do DJ | 00:00:22:11 | 0.90s | 2 | MVI_1541.MP4 | 5.25s → 6.15s (00:05:06 → 00:06:03) | 90° anti-horário | DJ na cabine |
+| 21 | 7 resto do DJ | 00:00:23:08 | 1.33s | 3 | MVI_1545.MP4 | 2.70s → 4.03s (00:02:17 → 00:04:01) | 90° anti-horário | toca-discos (vista de cima) |
+| 22 | 7 resto do DJ + fim | 00:00:24:18 | 2.40s | 5 | MVI_1565.MP4 | 4.83s → 7.22s (00:04:20 → 00:07:05) | 90° anti-horário | mãos do DJ no vinil; último take, escurece para preto (fade para preto) |
 | — | 8 logo | 00:00:27:00 | 3.00s | — | LOGO 1.png | imagem | — | logo centralizada sobre o preto, fade in de 0.8 s |
 
 (Entrada/saída em segundos do original; entre parênteses, mm:ss:qq a 23,976 fps.)
 
 ## Descartados (motivo)
-- **MVI_1549 e MVI_1550 (salão cheio, vista ampla):** são parecidos com o MVI_1547, que foi escolhido por ter a camisa listrada. São alternativas para "pessoal conversando".
-- **Começo do Cópia de MVI_1412 (0–3 s), letreiro "Boteco Adonias" iluminado na parede:** não está na ordem do direcional, mas é uma ótima alternativa se quiser mostrar a marca antes do final.
-- **Os outros trechos de 1552, 1554 e 1562:** foram cortados para caber em 27 s.
+- **Camisa listrada (MVI_1547, 2,6–6 s):** não destaquei, a seu pedido. O 1547 entra só como plano geral do salão (0–0,9 s).
+- **Os outros trechos dos clipes:** ficaram de fora por tempo (27 s de conteúdo).
 
 ## Premissas
-1. **DJ:** 2 takes na etapa 2 (o direcional pede no máximo 2 ou 3) e os 4 restantes na etapa 7, incluindo o MVI_1565 da raiz.
-2. **Áudio:** só música (−4 dB). O áudio de câmera não entra.
-3. **Logo:** Scale 100% (tamanho original, 515 px de largura, ~48% da tela), sem reescalar para não perder nitidez.
-4. **Último take:** escurece em 0,6 s; a logo entra em 0,8 s.
+1. **DJ:** 2 takes na etapa 2 (o direcional pede no máximo 2 ou 3) e os outros 4 na etapa 7.
+2. **Áudio:** só música (−3 dB). O áudio de câmera não entra.
+3. **Logo:** Scale 100%, clara sobre preto, com fade in de 0,8 s. O último take escurece em 0,6 s.
+4. **Início mais baixo:** a música começa no respiro, para o letreiro "respirar" e a entrada do samba cair no DJ. Se preferir que comece forte, mude `musica.inicio_aprox` em `dados/escolhas.json` (ex.: 15,07 = outro clímax) e rode o pipeline com `FIXAR=1`.
 
 ## Validação do XML
-- **Checagem estrutural** (`scripts/validar_xml.py`): XML bem formado (xmllint), 1080×1920@30, V1 contígua de 0 a 27 s com 15 takes, logo na V2 de 27 a 30 s, música cobrindo os 30 s, in/out dentro de cada mídia, arquivos existem pelo nome e nenhum nome com & ou parênteses.
-- **Leitura independente** (OpenTimelineIO): 16 clipes de vídeo, 1 de áudio, 900 quadros.
-- **Não testei no Premiere.** Os pontos a conferir são o sinal da rotação e a importação da imagem PNG com o fade (ver checklist).
+- **Checagem estrutural** (`scripts/validar_xml.py`): XML bem formado, 1080×1920@30, V1 contígua de 0 a 27 s com 22 takes, logo na V2 de 27 a 30 s, música cobrindo os 30 s, in/out dentro de cada mídia e nomes sem caracteres proibidos.
+- **Leitura independente** (OpenTimelineIO): 23 clipes de vídeo, 1 de áudio, 900 quadros.
+- **Não testei no Premiere.** Os pontos a conferir são o sinal da rotação e o fade da logo (ver checklist).

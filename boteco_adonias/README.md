@@ -1,6 +1,6 @@
 # Reel sensorial — Boteco Adonias
 
-Entregas: `preview.mp4` · `sequencia.xml` (FCP7 XML: V1 takes, V2 logo, A1 música) · `Wiloso_Y_Leslita_audio.m4a` (música extraída) · `checklist_premiere.md` · `relatorio.md` · `plano.json` · `tabela_planos.md`
+Entregas: `preview.mp4` · `sequencia.xml` (FCP7 XML: V1 takes, V2 logo, A1 música) · `samba2_meckavieira.mp3` (música v2) · `checklist_premiere.md` · `relatorio.md` · `plano.json` · `tabela_planos.md`
 
 Rodar: `scripts/pipeline.sh`.
 - `SKIP_DOWNLOAD=1`: não baixa de novo.

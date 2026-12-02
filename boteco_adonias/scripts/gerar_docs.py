@@ -40,7 +40,7 @@ Sequência **{S['largura']}×{S['altura']} (vertical), {FPS} fps, {S['duracao_s'
 Trilhas: **V1** takes · **V2** logo · **A1** música (áudio da câmera não entra).
 
 ## 1. Importar
-- [ ] Copie para a pasta dos vídeos o arquivo **`{M['arquivo_xml'] if 'arquivo_xml' in M else 'Wiloso_Y_Leslita_audio.m4a'}`** (entregue junto: é o áudio extraído de `Wiloso Y Leslita.mp4` com ffmpeg, sem recompressão).
+- [ ] Copie para a pasta dos vídeos a música **`{M['arquivo']}`** (entregue junto; é o `samba2` que você mandou, renomeado).
 """ + "".join(f"- [ ] Renomeie (uma cópia, se preferir) `{o}` → **`{s}`** (o Premiere recusa alguns caracteres no XML).\n" for o, s in ren) + f"""- [ ] Arquivo → Importar → `sequencia.xml`. No "Link Media", aponte a pasta com tudo (os vídeos da raiz e os da pasta `dj/` precisam estar acessíveis; *Align by: File Name*).
 
 ## 2. Rotação (os originais foram gravados em pé e estão deitados)
@@ -59,9 +59,9 @@ if L:
 """
 C += f"""
 ## 4. Música
-- [ ] A1: `{'Wiloso_Y_Leslita_audio.m4a'}` a partir de {M['in_s']:.3f} s da faixa (XML: quadro {round(M['in_s'] * FPS)} = {round(M['in_s'] * FPS) / FPS:.3f} s), volume {M['volume_livre_db']} dB, até o fim (inclusive sob a logo).
+- [ ] A1: `{M['arquivo']}` a partir de {M['in_s']:.3f} s da faixa (XML: quadro {round(M['in_s'] * FPS)} = {round(M['in_s'] * FPS) / FPS:.3f} s), volume {M['volume_livre_db']} dB, até o fim (inclusive sob a logo).
 - [ ] Fade-out da música: {tc(DUR - fo)} → {tc(DUR)}. Se não vier, keyframes de volume.
-- Cortes nas batidas (106,5 BPM). O fim do último take ({tc(CF)}) fica 0,19 s antes da batida, para a logo ter exatamente 3 s (ali é um fade, não um corte seco).
+- Cortes nas batidas (samba ~132 BPM, batida a cada 0,454 s). O fim do último take ({tc(CF)}) é ajustado para a logo ter exatamente 3 s (ali é um fade, não um corte seco).
 
 ## 5. Textos / velocidade
 - Sem texto na tela (você aplica no Premiere), por isso não há .srt. Sem alteração de velocidade.
