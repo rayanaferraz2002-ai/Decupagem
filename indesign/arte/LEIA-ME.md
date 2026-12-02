@@ -1,6 +1,12 @@
 # Caderno de Arte: rascunho no InDesign
 
-## Abrir
+## Abrir (jeito fácil — IDML)
+1. Instale as fontes (abaixo) e mantenha a pasta `links/` ao lado do `.idml`.
+2. Dê dois cliques em **`Melchior_arte_rascunho.idml`** (ou InDesign > Arquivo > Abrir).
+3. Salve como `.indd` (Arquivo > Salvar como) e edite à vontade.
+Se a textura aparecer como vínculo perdido: painel Vínculos > Revincular > `links/papel.jpg`.
+
+## Abrir (alternativa — script)
 0. Rode `indesign/00-teste.jsx`: ele confere fontes, perfil FOGRA39 e a textura, sem alterar nada.
 1. Fontes: ative a **Gladly Mailed** (títulos) no Adobe Fonts. Instale a **Alegreya** (texto) e a **Work Sans** (legendas e folio); os arquivos estão em `fontes/`.
 2. No InDesign, abra o painel Scripts (Janela > Utilitários > Scripts). Clique com o botão direito em "Usuário" e escolha "Mostrar no Finder/Explorer".

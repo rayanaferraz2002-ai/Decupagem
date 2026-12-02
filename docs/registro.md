@@ -47,3 +47,9 @@
   Figurino pp. 170–173. Páginas ajustadas para caber (plano: 44 pp, 142–185). Gerador avisa se sobrar texto.
 - Pastas do Drive "melchior" (personagem), "produção de arte" (ambiente) e "cartela de cores": vazias para o conector.
 - Textura de concreto: Rayana pediu para deixar sem por enquanto.
+
+## 2026-12-02 — IDML (abre sem script)
+- Rayana não conseguiu usar o script → `indesign/gerar_idml.py` gera `Melchior_arte_rascunho.idml` com os mesmos dados
+  (mestres, cores, estilos, camadas, quadros de imagem, textos encadeados, folio automático, textura vinculada).
+- Verificado aqui: 179 XML bem formados; geometria redesenhada a partir do próprio IDML confere com a prévia.
+  NÃO testado em InDesign (não disponível aqui).
