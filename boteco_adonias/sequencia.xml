@@ -42,9 +42,9 @@
               <ntsc>FALSE</ntsc>
             </rate>
             <start>0</start>
-            <end>56</end>
+            <end>54</end>
             <in>0</in>
-            <out>56</out>
+            <out>54</out>
             <file id="file-Copia_de_MVI_1412">
               <name>Copia_de_MVI_1412.MP4</name>
               <pathurl>file://localhost/MIDIA/Copia_de_MVI_1412.MP4</pathurl>
@@ -116,10 +116,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>56</start>
-            <end>111</end>
+            <start>54</start>
+            <end>94</end>
             <in>9</in>
-            <out>64</out>
+            <out>49</out>
             <file id="file-MVI_1552">
               <name>MVI_1552.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1552.MP4</pathurl>
@@ -191,10 +191,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>111</start>
-            <end>139</end>
+            <start>94</start>
+            <end>121</end>
             <in>51</in>
-            <out>79</out>
+            <out>78</out>
             <file id="file-MVI_1543">
               <name>MVI_1543.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1543.MP4</pathurl>
@@ -266,8 +266,8 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>139</start>
-            <end>166</end>
+            <start>121</start>
+            <end>148</end>
             <in>141</in>
             <out>168</out>
             <file id="file-MVI_1544">
@@ -341,10 +341,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>166</start>
-            <end>194</end>
+            <start>148</start>
+            <end>201</end>
             <in>0</in>
-            <out>28</out>
+            <out>53</out>
             <file id="file-MVI_1547">
               <name>MVI_1547.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1547.MP4</pathurl>
@@ -416,10 +416,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>194</start>
-            <end>220</end>
-            <in>199</in>
-            <out>225</out>
+            <start>201</start>
+            <end>255</end>
+            <in>182</in>
+            <out>236</out>
             <file id="file-MVI_1566">
               <name>MVI_1566.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1566.MP4</pathurl>
@@ -484,6 +484,231 @@
             </filter>
           </clipitem>
           <clipitem id="clipitem-v7">
+            <name>MVI_1554.MP4</name>
+            <enabled>TRUE</enabled>
+            <duration>447</duration>
+            <rate>
+              <timebase>30</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>255</start>
+            <end>309</end>
+            <in>86</in>
+            <out>140</out>
+            <file id="file-MVI_1554">
+              <name>MVI_1554.MP4</name>
+              <pathurl>file://localhost/MIDIA/MVI_1554.MP4</pathurl>
+              <rate>
+                <timebase>24</timebase>
+                <ntsc>TRUE</ntsc>
+              </rate>
+              <duration>357</duration>
+              <media>
+                <video>
+                  <samplecharacteristics>
+                    <rate>
+                      <timebase>24</timebase>
+                      <ntsc>TRUE</ntsc>
+                    </rate>
+                    <width>1920</width>
+                    <height>1080</height>
+                    <anamorphic>FALSE</anamorphic>
+                    <pixelaspectratio>square</pixelaspectratio>
+                    <fielddominance>none</fielddominance>
+                  </samplecharacteristics>
+                </video>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>16</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>2</channelcount>
+                </audio>
+              </media>
+            </file>
+            <filter>
+              <effect>
+                <name>Basic Motion</name>
+                <effectid>basic</effectid>
+                <effectcategory>motion</effectcategory>
+                <effecttype>motion</effecttype>
+                <mediatype>video</mediatype>
+                <parameter>
+                  <parameterid>scale</parameterid>
+                  <name>Scale</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>1000</valuemax>
+                  <value>100.0</value>
+                </parameter>
+                <parameter>
+                  <parameterid>rotation</parameterid>
+                  <name>Rotation</name>
+                  <valuemin>-8640</valuemin>
+                  <valuemax>8640</valuemax>
+                  <value>-90</value>
+                </parameter>
+                <parameter>
+                  <parameterid>center</parameterid>
+                  <name>Center</name>
+                  <value>
+                    <horiz>0</horiz>
+                    <vert>0</vert>
+                  </value>
+                </parameter>
+              </effect>
+            </filter>
+          </clipitem>
+          <clipitem id="clipitem-v8">
+            <name>MVI_1552.MP4</name>
+            <enabled>TRUE</enabled>
+            <duration>257</duration>
+            <rate>
+              <timebase>30</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>309</start>
+            <end>335</end>
+            <in>160</in>
+            <out>186</out>
+            <file id="file-MVI_1552">
+              <name>MVI_1552.MP4</name>
+              <pathurl>file://localhost/MIDIA/MVI_1552.MP4</pathurl>
+              <rate>
+                <timebase>24</timebase>
+                <ntsc>TRUE</ntsc>
+              </rate>
+              <duration>205</duration>
+              <media>
+                <video>
+                  <samplecharacteristics>
+                    <rate>
+                      <timebase>24</timebase>
+                      <ntsc>TRUE</ntsc>
+                    </rate>
+                    <width>1920</width>
+                    <height>1080</height>
+                    <anamorphic>FALSE</anamorphic>
+                    <pixelaspectratio>square</pixelaspectratio>
+                    <fielddominance>none</fielddominance>
+                  </samplecharacteristics>
+                </video>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>16</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>2</channelcount>
+                </audio>
+              </media>
+            </file>
+            <filter>
+              <effect>
+                <name>Basic Motion</name>
+                <effectid>basic</effectid>
+                <effectcategory>motion</effectcategory>
+                <effecttype>motion</effecttype>
+                <mediatype>video</mediatype>
+                <parameter>
+                  <parameterid>scale</parameterid>
+                  <name>Scale</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>1000</valuemax>
+                  <value>100.0</value>
+                </parameter>
+                <parameter>
+                  <parameterid>rotation</parameterid>
+                  <name>Rotation</name>
+                  <valuemin>-8640</valuemin>
+                  <valuemax>8640</valuemax>
+                  <value>90</value>
+                </parameter>
+                <parameter>
+                  <parameterid>center</parameterid>
+                  <name>Center</name>
+                  <value>
+                    <horiz>0</horiz>
+                    <vert>0</vert>
+                  </value>
+                </parameter>
+              </effect>
+            </filter>
+          </clipitem>
+          <clipitem id="clipitem-v9">
+            <name>MVI_1550.MP4</name>
+            <enabled>TRUE</enabled>
+            <duration>140</duration>
+            <rate>
+              <timebase>30</timebase>
+              <ntsc>FALSE</ntsc>
+            </rate>
+            <start>335</start>
+            <end>375</end>
+            <in>69</in>
+            <out>109</out>
+            <file id="file-MVI_1550">
+              <name>MVI_1550.MP4</name>
+              <pathurl>file://localhost/MIDIA/MVI_1550.MP4</pathurl>
+              <rate>
+                <timebase>24</timebase>
+                <ntsc>TRUE</ntsc>
+              </rate>
+              <duration>112</duration>
+              <media>
+                <video>
+                  <samplecharacteristics>
+                    <rate>
+                      <timebase>24</timebase>
+                      <ntsc>TRUE</ntsc>
+                    </rate>
+                    <width>1920</width>
+                    <height>1080</height>
+                    <anamorphic>FALSE</anamorphic>
+                    <pixelaspectratio>square</pixelaspectratio>
+                    <fielddominance>none</fielddominance>
+                  </samplecharacteristics>
+                </video>
+                <audio>
+                  <samplecharacteristics>
+                    <depth>16</depth>
+                    <samplerate>48000</samplerate>
+                  </samplecharacteristics>
+                  <channelcount>2</channelcount>
+                </audio>
+              </media>
+            </file>
+            <filter>
+              <effect>
+                <name>Basic Motion</name>
+                <effectid>basic</effectid>
+                <effectcategory>motion</effectcategory>
+                <effecttype>motion</effecttype>
+                <mediatype>video</mediatype>
+                <parameter>
+                  <parameterid>scale</parameterid>
+                  <name>Scale</name>
+                  <valuemin>0</valuemin>
+                  <valuemax>1000</valuemax>
+                  <value>100.0</value>
+                </parameter>
+                <parameter>
+                  <parameterid>rotation</parameterid>
+                  <name>Rotation</name>
+                  <valuemin>-8640</valuemin>
+                  <valuemax>8640</valuemax>
+                  <value>90</value>
+                </parameter>
+                <parameter>
+                  <parameterid>center</parameterid>
+                  <name>Center</name>
+                  <value>
+                    <horiz>0</horiz>
+                    <vert>0</vert>
+                  </value>
+                </parameter>
+              </effect>
+            </filter>
+          </clipitem>
+          <clipitem id="clipitem-v10">
             <name>MVI_1562.MP4</name>
             <enabled>TRUE</enabled>
             <duration>298</duration>
@@ -491,8 +716,8 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>220</start>
-            <end>248</end>
+            <start>375</start>
+            <end>403</end>
             <in>263</in>
             <out>291</out>
             <file id="file-MVI_1562">
@@ -558,82 +783,7 @@
               </effect>
             </filter>
           </clipitem>
-          <clipitem id="clipitem-v8">
-            <name>MVI_1552.MP4</name>
-            <enabled>TRUE</enabled>
-            <duration>257</duration>
-            <rate>
-              <timebase>30</timebase>
-              <ntsc>FALSE</ntsc>
-            </rate>
-            <start>248</start>
-            <end>274</end>
-            <in>162</in>
-            <out>188</out>
-            <file id="file-MVI_1552">
-              <name>MVI_1552.MP4</name>
-              <pathurl>file://localhost/MIDIA/MVI_1552.MP4</pathurl>
-              <rate>
-                <timebase>24</timebase>
-                <ntsc>TRUE</ntsc>
-              </rate>
-              <duration>205</duration>
-              <media>
-                <video>
-                  <samplecharacteristics>
-                    <rate>
-                      <timebase>24</timebase>
-                      <ntsc>TRUE</ntsc>
-                    </rate>
-                    <width>1920</width>
-                    <height>1080</height>
-                    <anamorphic>FALSE</anamorphic>
-                    <pixelaspectratio>square</pixelaspectratio>
-                    <fielddominance>none</fielddominance>
-                  </samplecharacteristics>
-                </video>
-                <audio>
-                  <samplecharacteristics>
-                    <depth>16</depth>
-                    <samplerate>48000</samplerate>
-                  </samplecharacteristics>
-                  <channelcount>2</channelcount>
-                </audio>
-              </media>
-            </file>
-            <filter>
-              <effect>
-                <name>Basic Motion</name>
-                <effectid>basic</effectid>
-                <effectcategory>motion</effectcategory>
-                <effecttype>motion</effecttype>
-                <mediatype>video</mediatype>
-                <parameter>
-                  <parameterid>scale</parameterid>
-                  <name>Scale</name>
-                  <valuemin>0</valuemin>
-                  <valuemax>1000</valuemax>
-                  <value>100.0</value>
-                </parameter>
-                <parameter>
-                  <parameterid>rotation</parameterid>
-                  <name>Rotation</name>
-                  <valuemin>-8640</valuemin>
-                  <valuemax>8640</valuemax>
-                  <value>90</value>
-                </parameter>
-                <parameter>
-                  <parameterid>center</parameterid>
-                  <name>Center</name>
-                  <value>
-                    <horiz>0</horiz>
-                    <vert>0</vert>
-                  </value>
-                </parameter>
-              </effect>
-            </filter>
-          </clipitem>
-          <clipitem id="clipitem-v9">
+          <clipitem id="clipitem-v11">
             <name>MVI_1554.MP4</name>
             <enabled>TRUE</enabled>
             <duration>447</duration>
@@ -641,10 +791,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>274</start>
-            <end>302</end>
-            <in>114</in>
-            <out>142</out>
+            <start>403</start>
+            <end>429</end>
+            <in>238</in>
+            <out>264</out>
             <file id="file-MVI_1554">
               <name>MVI_1554.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1554.MP4</pathurl>
@@ -708,156 +858,6 @@
               </effect>
             </filter>
           </clipitem>
-          <clipitem id="clipitem-v10">
-            <name>MVI_1549.MP4</name>
-            <enabled>TRUE</enabled>
-            <duration>145</duration>
-            <rate>
-              <timebase>30</timebase>
-              <ntsc>FALSE</ntsc>
-            </rate>
-            <start>302</start>
-            <end>330</end>
-            <in>30</in>
-            <out>58</out>
-            <file id="file-MVI_1549">
-              <name>MVI_1549.MP4</name>
-              <pathurl>file://localhost/MIDIA/MVI_1549.MP4</pathurl>
-              <rate>
-                <timebase>24</timebase>
-                <ntsc>TRUE</ntsc>
-              </rate>
-              <duration>116</duration>
-              <media>
-                <video>
-                  <samplecharacteristics>
-                    <rate>
-                      <timebase>24</timebase>
-                      <ntsc>TRUE</ntsc>
-                    </rate>
-                    <width>1920</width>
-                    <height>1080</height>
-                    <anamorphic>FALSE</anamorphic>
-                    <pixelaspectratio>square</pixelaspectratio>
-                    <fielddominance>none</fielddominance>
-                  </samplecharacteristics>
-                </video>
-                <audio>
-                  <samplecharacteristics>
-                    <depth>16</depth>
-                    <samplerate>48000</samplerate>
-                  </samplecharacteristics>
-                  <channelcount>2</channelcount>
-                </audio>
-              </media>
-            </file>
-            <filter>
-              <effect>
-                <name>Basic Motion</name>
-                <effectid>basic</effectid>
-                <effectcategory>motion</effectcategory>
-                <effecttype>motion</effecttype>
-                <mediatype>video</mediatype>
-                <parameter>
-                  <parameterid>scale</parameterid>
-                  <name>Scale</name>
-                  <valuemin>0</valuemin>
-                  <valuemax>1000</valuemax>
-                  <value>100.0</value>
-                </parameter>
-                <parameter>
-                  <parameterid>rotation</parameterid>
-                  <name>Rotation</name>
-                  <valuemin>-8640</valuemin>
-                  <valuemax>8640</valuemax>
-                  <value>-90</value>
-                </parameter>
-                <parameter>
-                  <parameterid>center</parameterid>
-                  <name>Center</name>
-                  <value>
-                    <horiz>0</horiz>
-                    <vert>0</vert>
-                  </value>
-                </parameter>
-              </effect>
-            </filter>
-          </clipitem>
-          <clipitem id="clipitem-v11">
-            <name>MVI_1550.MP4</name>
-            <enabled>TRUE</enabled>
-            <duration>140</duration>
-            <rate>
-              <timebase>30</timebase>
-              <ntsc>FALSE</ntsc>
-            </rate>
-            <start>330</start>
-            <end>357</end>
-            <in>38</in>
-            <out>65</out>
-            <file id="file-MVI_1550">
-              <name>MVI_1550.MP4</name>
-              <pathurl>file://localhost/MIDIA/MVI_1550.MP4</pathurl>
-              <rate>
-                <timebase>24</timebase>
-                <ntsc>TRUE</ntsc>
-              </rate>
-              <duration>112</duration>
-              <media>
-                <video>
-                  <samplecharacteristics>
-                    <rate>
-                      <timebase>24</timebase>
-                      <ntsc>TRUE</ntsc>
-                    </rate>
-                    <width>1920</width>
-                    <height>1080</height>
-                    <anamorphic>FALSE</anamorphic>
-                    <pixelaspectratio>square</pixelaspectratio>
-                    <fielddominance>none</fielddominance>
-                  </samplecharacteristics>
-                </video>
-                <audio>
-                  <samplecharacteristics>
-                    <depth>16</depth>
-                    <samplerate>48000</samplerate>
-                  </samplecharacteristics>
-                  <channelcount>2</channelcount>
-                </audio>
-              </media>
-            </file>
-            <filter>
-              <effect>
-                <name>Basic Motion</name>
-                <effectid>basic</effectid>
-                <effectcategory>motion</effectcategory>
-                <effecttype>motion</effecttype>
-                <mediatype>video</mediatype>
-                <parameter>
-                  <parameterid>scale</parameterid>
-                  <name>Scale</name>
-                  <valuemin>0</valuemin>
-                  <valuemax>1000</valuemax>
-                  <value>100.0</value>
-                </parameter>
-                <parameter>
-                  <parameterid>rotation</parameterid>
-                  <name>Rotation</name>
-                  <valuemin>-8640</valuemin>
-                  <valuemax>8640</valuemax>
-                  <value>90</value>
-                </parameter>
-                <parameter>
-                  <parameterid>center</parameterid>
-                  <name>Center</name>
-                  <value>
-                    <horiz>0</horiz>
-                    <vert>0</vert>
-                  </value>
-                </parameter>
-              </effect>
-            </filter>
-          </clipitem>
           <clipitem id="clipitem-v12">
             <name>MVI_1555.MP4</name>
             <enabled>TRUE</enabled>
@@ -866,10 +866,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>357</start>
-            <end>398</end>
-            <in>35</in>
-            <out>76</out>
+            <start>429</start>
+            <end>456</end>
+            <in>50</in>
+            <out>77</out>
             <file id="file-MVI_1555">
               <name>MVI_1555.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1555.MP4</pathurl>
@@ -941,9 +941,9 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>398</start>
-            <end>439</end>
-            <in>206</in>
+            <start>456</start>
+            <end>483</end>
+            <in>220</in>
             <out>247</out>
             <file id="file-Copia_de_MVI_1412">
               <name>Copia_de_MVI_1412.MP4</name>
@@ -1016,10 +1016,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>439</start>
-            <end>466</end>
+            <start>483</start>
+            <end>511</end>
             <in>8</in>
-            <out>35</out>
+            <out>36</out>
             <file id="file-MVI_1566">
               <name>MVI_1566.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1566.MP4</pathurl>
@@ -1091,10 +1091,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>466</start>
-            <end>507</end>
+            <start>511</start>
+            <end>537</end>
             <in>0</in>
-            <out>41</out>
+            <out>26</out>
             <file id="file-MVI_1558">
               <name>MVI_1558.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1558.MP4</pathurl>
@@ -1166,10 +1166,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>507</start>
-            <end>548</end>
-            <in>208</in>
-            <out>249</out>
+            <start>537</start>
+            <end>577</end>
+            <in>278</in>
+            <out>318</out>
             <file id="file-MVI_1555">
               <name>MVI_1555.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1555.MP4</pathurl>
@@ -1234,81 +1234,6 @@
             </filter>
           </clipitem>
           <clipitem id="clipitem-v17">
-            <name>MVI_1555.MP4</name>
-            <enabled>TRUE</enabled>
-            <duration>327</duration>
-            <rate>
-              <timebase>30</timebase>
-              <ntsc>FALSE</ntsc>
-            </rate>
-            <start>548</start>
-            <end>575</end>
-            <in>297</in>
-            <out>324</out>
-            <file id="file-MVI_1555">
-              <name>MVI_1555.MP4</name>
-              <pathurl>file://localhost/MIDIA/MVI_1555.MP4</pathurl>
-              <rate>
-                <timebase>24</timebase>
-                <ntsc>TRUE</ntsc>
-              </rate>
-              <duration>261</duration>
-              <media>
-                <video>
-                  <samplecharacteristics>
-                    <rate>
-                      <timebase>24</timebase>
-                      <ntsc>TRUE</ntsc>
-                    </rate>
-                    <width>1920</width>
-                    <height>1080</height>
-                    <anamorphic>FALSE</anamorphic>
-                    <pixelaspectratio>square</pixelaspectratio>
-                    <fielddominance>none</fielddominance>
-                  </samplecharacteristics>
-                </video>
-                <audio>
-                  <samplecharacteristics>
-                    <depth>16</depth>
-                    <samplerate>48000</samplerate>
-                  </samplecharacteristics>
-                  <channelcount>2</channelcount>
-                </audio>
-              </media>
-            </file>
-            <filter>
-              <effect>
-                <name>Basic Motion</name>
-                <effectid>basic</effectid>
-                <effectcategory>motion</effectcategory>
-                <effecttype>motion</effecttype>
-                <mediatype>video</mediatype>
-                <parameter>
-                  <parameterid>scale</parameterid>
-                  <name>Scale</name>
-                  <valuemin>0</valuemin>
-                  <valuemax>1000</valuemax>
-                  <value>100.0</value>
-                </parameter>
-                <parameter>
-                  <parameterid>rotation</parameterid>
-                  <name>Rotation</name>
-                  <valuemin>-8640</valuemin>
-                  <valuemax>8640</valuemax>
-                  <value>90</value>
-                </parameter>
-                <parameter>
-                  <parameterid>center</parameterid>
-                  <name>Center</name>
-                  <value>
-                    <horiz>0</horiz>
-                    <vert>0</vert>
-                  </value>
-                </parameter>
-              </effect>
-            </filter>
-          </clipitem>
-          <clipitem id="clipitem-v18">
             <name>MVI_1554.MP4</name>
             <enabled>TRUE</enabled>
             <duration>447</duration>
@@ -1316,10 +1241,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>575</start>
-            <end>630</end>
+            <start>577</start>
+            <end>631</end>
             <in>276</in>
-            <out>331</out>
+            <out>330</out>
             <file id="file-MVI_1554">
               <name>MVI_1554.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1554.MP4</pathurl>
@@ -1383,7 +1308,7 @@
               </effect>
             </filter>
           </clipitem>
-          <clipitem id="clipitem-v19">
+          <clipitem id="clipitem-v18">
             <name>MVI_1546.MP4</name>
             <enabled>TRUE</enabled>
             <duration>161</duration>
@@ -1391,10 +1316,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>630</start>
+            <start>631</start>
             <end>671</end>
             <in>70</in>
-            <out>111</out>
+            <out>110</out>
             <file id="file-MVI_1546">
               <name>MVI_1546.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1546.MP4</pathurl>
@@ -1458,7 +1383,7 @@
               </effect>
             </filter>
           </clipitem>
-          <clipitem id="clipitem-v20">
+          <clipitem id="clipitem-v19">
             <name>MVI_1541.MP4</name>
             <enabled>TRUE</enabled>
             <duration>218</duration>
@@ -1467,9 +1392,9 @@
               <ntsc>FALSE</ntsc>
             </rate>
             <start>671</start>
-            <end>698</end>
+            <end>697</end>
             <in>158</in>
-            <out>185</out>
+            <out>184</out>
             <file id="file-MVI_1541">
               <name>MVI_1541.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1541.MP4</pathurl>
@@ -1533,7 +1458,7 @@
               </effect>
             </filter>
           </clipitem>
-          <clipitem id="clipitem-v21">
+          <clipitem id="clipitem-v20">
             <name>MVI_1545.MP4</name>
             <enabled>TRUE</enabled>
             <duration>253</duration>
@@ -1541,10 +1466,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>698</start>
-            <end>738</end>
+            <start>697</start>
+            <end>724</end>
             <in>81</in>
-            <out>121</out>
+            <out>108</out>
             <file id="file-MVI_1545">
               <name>MVI_1545.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1545.MP4</pathurl>
@@ -1608,7 +1533,7 @@
               </effect>
             </filter>
           </clipitem>
-          <clipitem id="clipitem-v22">
+          <clipitem id="clipitem-v21">
             <name>MVI_1565.MP4</name>
             <enabled>TRUE</enabled>
             <duration>313</duration>
@@ -1616,10 +1541,10 @@
               <timebase>30</timebase>
               <ntsc>FALSE</ntsc>
             </rate>
-            <start>738</start>
+            <start>724</start>
             <end>810</end>
             <in>145</in>
-            <out>217</out>
+            <out>231</out>
             <file id="file-MVI_1565">
               <name>MVI_1565.MP4</name>
               <pathurl>file://localhost/MIDIA/MVI_1565.MP4</pathurl>
@@ -1805,8 +1730,8 @@
             </rate>
             <start>0</start>
             <end>900</end>
-            <in>1560</in>
-            <out>2460</out>
+            <in>3946</in>
+            <out>4846</out>
             <file id="file-musica">
               <name>samba2_meckavieira.mp3</name>
               <pathurl>file://localhost/MIDIA/samba2_meckavieira.mp3</pathurl>

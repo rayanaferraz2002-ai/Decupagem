@@ -15,11 +15,11 @@
  },
  "musica": {
   "arquivo": "samba2_meckavieira.mp3",
-  "inicio_aprox": 51.99,
+  "inicio_aprox": 131.54,
   "volume_fala_db": -3,
   "volume_livre_db": -3,
   "fade_out_s": 1.5,
-  "_doc": "versão 2: samba enviado pela usuária (meckavieira-samba2-488493.mp3) no lugar de 'Wiloso Y Leslita'"
+  "_doc": "v3: samba da usuária começando no clímax de 2:11,5 (pedido: começar mais forte)"
  },
  "fade_video_s": 0.6,
  "nota_texto": "Sem texto na tela (pedido do direcional: o texto será aplicado no Premiere), por isso não há .srt.",
@@ -32,7 +32,7 @@
     2.6
    ],
    "batidas": 4,
-   "motivo": "letreiro 'Boteco Adonias' com a caricatura (pedido: abrir com o letreiro)"
+   "motivo": "letreiro 'Boteco Adonias' com a caricatura"
   },
   {
    "cena": "1 moça com o cardápio",
@@ -41,7 +41,7 @@
     0.3,
     4.6
    ],
-   "batidas": 4,
+   "batidas": 3,
    "motivo": "cliente lendo o cardápio"
   },
   {
@@ -52,7 +52,7 @@
     5.9
    ],
    "batidas": 2,
-   "motivo": "DJ de fone sorrindo (entra no 'drop' do samba)"
+   "motivo": "DJ de fone sorrindo"
   },
   {
    "cena": "2 DJ (1ª parte)",
@@ -69,70 +69,70 @@
    "clipe": "MVI_1547",
    "janela": [
     0.0,
-    6.4
+    2.3
    ],
-   "batidas": 2,
-   "motivo": "salão cheio sob o toldo vermelho"
+   "batidas": 4,
+   "motivo": "plano aberto: salão cheio, mesas conversando"
   },
   {
    "cena": "3 pessoal conversando",
    "clipe": "MVI_1566",
    "janela": [
-    3.5,
-    9.9
+    4.8,
+    7.9
+   ],
+   "batidas": 4,
+   "motivo": "plano aberto: mesa comprida rindo e gesticulando"
+  },
+  {
+   "cena": "3 pessoal conversando",
+   "clipe": "MVI_1554",
+   "janela": [
+    2.0,
+    5.0
+   ],
+   "batidas": 4,
+   "motivo": "amigo em pé contando história, gesticulando para a mesa"
+  },
+  {
+   "cena": "3 pessoal conversando",
+   "clipe": "MVI_1552",
+   "janela": [
+    4.7,
+    8.0
    ],
    "batidas": 2,
-   "motivo": "mesa comprida lotada"
+   "motivo": "mesa conversando, moça de vermelho gesticulando"
+  },
+  {
+   "cena": "3 pessoal conversando",
+   "clipe": "MVI_1550",
+   "janela": [
+    2.3,
+    4.6
+   ],
+   "batidas": 3,
+   "motivo": "plano aberto do salão lotado sob o toldo"
   },
   {
    "cena": "3 pessoal conversando",
    "clipe": "MVI_1562",
    "janela": [
     7.9,
-    9.75
+    9.8
    ],
    "batidas": 2,
-   "motivo": "clientes rindo à mesa"
-  },
-  {
-   "cena": "3 pessoal conversando",
-   "clipe": "MVI_1552",
-   "janela": [
-    4.9,
-    8.4
-   ],
-   "batidas": 2,
-   "motivo": "mesa conversando e rindo (outro momento do 1552)"
+   "motivo": "casal rindo à mesa"
   },
   {
    "cena": "3 pessoal conversando",
    "clipe": "MVI_1554",
    "janela": [
-    1.8,
-    5.6
+    6.3,
+    8.8
    ],
    "batidas": 2,
-   "motivo": "rapazes trocando ideia"
-  },
-  {
-   "cena": "3 pessoal conversando",
-   "clipe": "MVI_1549",
-   "janela": [
-    0.0,
-    4.8
-   ],
-   "batidas": 2,
-   "motivo": "salão cheio, mesas"
-  },
-  {
-   "cena": "3 pessoal conversando",
-   "clipe": "MVI_1550",
-   "janela": [
-    0.0,
-    4.6
-   ],
-   "batidas": 2,
-   "motivo": "vista do salão lotado"
+   "motivo": "rapaz falando e rindo com a mesa"
   },
   {
    "cena": "4 garçons entregando",
@@ -141,18 +141,18 @@
     0.3,
     2.6
    ],
-   "batidas": 3,
+   "batidas": 2,
    "motivo": "garçom pondo o prato na mesa"
   },
   {
    "cena": "4 garçons entregando",
    "clipe": "Copia_de_MVI_1412",
    "janela": [
-    5.6,
+    6.2,
     8.3
    ],
-   "batidas": 3,
-   "motivo": "garçom atendendo, letreiro da Heineken e chopeiras ao fundo"
+   "batidas": 2,
+   "motivo": "garçons no balcão, chopeiras e Heineken ao fundo"
   },
   {
    "cena": "5 comida e petisco",
@@ -171,28 +171,18 @@
     0.0,
     2.4
    ],
-   "batidas": 3,
+   "batidas": 2,
    "motivo": "mãos pegando os petiscos"
   },
   {
    "cena": "5 comida e petisco",
    "clipe": "MVI_1555",
    "janela": [
-    3.8,
-    8.4
+    8.0,
+    10.6
    ],
    "batidas": 3,
-   "motivo": "clientes comendo"
-  },
-  {
-   "cena": "5 comida e petisco",
-   "clipe": "MVI_1555",
-   "janela": [
-    8.4,
-    10.8
-   ],
-   "batidas": 2,
-   "motivo": "cliente rindo à mesa"
+   "motivo": "moça falando e rapaz rindo à mesa"
   },
   {
    "cena": "6 cara tomando cerveja",
@@ -212,7 +202,7 @@
     5.3
    ],
    "batidas": 3,
-   "motivo": "DJ mixando (pico da música)"
+   "motivo": "DJ mixando"
   },
   {
    "cena": "7 resto do DJ",
@@ -231,7 +221,7 @@
     0.2,
     8.3
    ],
-   "batidas": 3,
+   "batidas": 2,
    "motivo": "toca-discos (vista de cima)"
   },
   {
@@ -241,7 +231,7 @@
     0.2,
     10.4
    ],
-   "batidas": 5,
+   "batidas": 6,
    "motivo": "mãos do DJ no vinil; último take, escurece para preto",
    "fade_out": true
   }
