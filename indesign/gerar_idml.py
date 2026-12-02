@@ -277,8 +277,9 @@ def preferences():
 
 
 def designmap(mestres_arq, spreads_arq, n_pag):
-    camadas = [("uLf", "Fundo", "true", "LightBlue"), ("uLc", "Conteúdo", "true", "Red"),
-               ("uLd", "Direcionais", "false", "Magenta")]
+    # no IDML a 1ª camada listada é a de CIMA: Direcionais > Conteúdo > Fundo
+    camadas = [("uLd", "Direcionais", "false", "Magenta"), ("uLc", "Conteúdo", "true", "Red"),
+               ("uLf", "Fundo", "true", "LightBlue")]
     lay = "".join(f'<Layer Self="{i}" Name="{n}" Visible="true" Locked="false" IgnoreWrap="false" ShowGuides="true" '
                   f'LockGuides="false" UI="true" Expendable="true" Printable="{p}"><Properties>'
                   f'<LayerColor type="enumeration">{c}</LayerColor></Properties></Layer>' for i, n, p, c in camadas)
