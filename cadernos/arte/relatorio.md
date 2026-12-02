@@ -2,7 +2,7 @@
 
 Gerado em 02/12/2026 por `verificar.py`. Estado: **rascunho**.
 
-- Páginas: 44 (142–185)
+- Páginas: 43 (142–184)
 - Resultado: 8 OK · 2 avisos · 0 falhas
 
 | | Verificação | Detalhe |
@@ -16,7 +16,7 @@ Gerado em 02/12/2026 por `verificar.py`. Estado: **rascunho**.
 | AVISO | Fonte Gladly Mailed | Adobe Fonts: ativar no Creative Cloud; não vai no pacote; prévia usa substituta |
 | OK | Fonte Work Sans | arquivo em fontes/ |
 | AVISO | Textura papel.jpg (A-Claro) | 1333×2000 px → 157 ppi efetivos (mín. 300) |
-| OK | Prévia tem todas as páginas | 44 de 44 |
+| OK | Prévia tem todas as páginas | 43 de 43 |
 
 ## Ainda não verificável aqui
 - PDF/X-4 final (sai do InDesign com `exportar-pdfx4.jsx`; conferir no Acrobat > Preflight).
@@ -34,5 +34,4 @@ Gerado em 02/12/2026 por `verificar.py`. Estado: **rascunho**.
 - Entrelinha do texto em Alegreya: 12/25 (TdS) ou 12/18 (amostra em saida/)
 - Folio e equipe: manter Work Sans ou passar para Alegreya
 - Texturas em alta (≥ 2598×3626 px); hoje ~157 ppi
-- `00-teste.jsx` → `montar-caderno.jsx` rodam no InDesign
 - `Melchior_base.idml` abre (se ainda for útil)

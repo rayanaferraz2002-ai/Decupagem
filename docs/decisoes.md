@@ -33,3 +33,5 @@ Leitura do moodboard (referência visual; não são valores de modelo, nada entr
   os modelos (caixa_texto, moodboard, personagem, elemento, equipe). Quadros de imagem já eram sem contorno.
 - Área das tabelas: contorno passou para a camada Direcionais (não imprime).
 - Mantido: fundo branco atrás do título do desenho de produção (do TdS) — confirmar se também sai.
+
+- 02/12 — Capas de subcapítulo sempre verdes, no modelo caixa_texto (mockup da Rayana). Texto corrido 12/14 (antes 12/25, "muito distante").

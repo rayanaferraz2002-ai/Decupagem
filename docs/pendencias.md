@@ -26,3 +26,7 @@
 - [x] Modelos virão em .idml · link do Drive recebido
 - [x] Legendas em Alegreya Italic, tamanho mantido 9/10,8 (02/12)
 - [x] Estética: diário · fonte de títulos Gladly Mailed · texto Alegreya · textura de papel
+
+- Verde Mundo-Cor medido em print de baixa resolução: confirmar CMYK/hex. Textura do verde (o mockup tem) — fica sem até a Rayana mandar.
+- "Concept dos Personagens" (par de páginas com foto) — vira capa verde também?
+- Capa "Figurino" seguida da capa "Conceito de Figurino": duas páginas verdes seguidas — manter ou unir?

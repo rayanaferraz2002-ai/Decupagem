@@ -27,7 +27,7 @@ folio:                   # MEDIDO TdS: Work Sans 14 pt, K100, a 15 mm da borda e
   largura: 45
 
 cores:                   # o "mundo" de cada caderno é um swatch: trocar aqui troca o livro inteiro
-  Mundo-Cor:   {rgb: [173, 26, 23], origem: "TdS vermelho (0.68,0.10,0.09) — PROVISÓRIO até definir a cor do Melchior"}
+  Mundo-Cor:   {rgb: [78, 88, 54],   origem: "verde MEDIDO no mockup da Rayana (02/12, print baixa res., mediana da textura) — confirmar CMYK"}
   Mundo-Texto: {rgb: [13, 71, 107],  origem: "TdS azul do texto (0.05,0.278,0.42) — PROVISÓRIO"}
   Fundo-Claro: {rgb: [236, 234, 230], origem: "SEM MEDIDA: no TdS o fundo é a imagem 'areia'; cor só de marcação"}
   Direcional:  {rgb: [230, 0, 126],  origem: "marcação de rascunho, camada que não imprime"}
@@ -48,8 +48,8 @@ estilos:                 # corpo/entrelinha em pt — MEDIDOS no TdS
   Titulo-Fino-Sobre: {fonte: Gladly Mailed, estilo: Regular, corpo: 30, entrelinha: 30, cor: Mundo-Texto}
   Titulo-Abertura:   {fonte: Gladly Mailed, estilo: Regular, corpo: 60, entrelinha: 60, cor: Paper}
   Subtitulo:         {fonte: Work Sans,  estilo: Regular, corpo: 20, entrelinha: 24, cor: Paper}
-  Texto:             {fonte: Alegreya,  estilo: Regular, corpo: 12, entrelinha: 25, cor: Mundo-Texto, alinhamento: justificado}
-  Texto-Branco:      {fonte: Alegreya,  estilo: Regular, corpo: 12, entrelinha: 25, cor: Paper, alinhamento: justificado}
+  Texto:             {fonte: Alegreya,  estilo: Regular, corpo: 12, entrelinha: 14, cor: Mundo-Texto, alinhamento: justificado}
+  Texto-Branco:      {fonte: Alegreya,  estilo: Regular, corpo: 12, entrelinha: 14, cor: Paper, alinhamento: justificado}
   Legenda:           {fonte: Alegreya,  estilo: Italic,  corpo: 9,  entrelinha: 10.8, cor: Mundo-Texto}
   Legenda-Branca:    {fonte: Alegreya,  estilo: Italic,  corpo: 9,  entrelinha: 10.8, cor: Paper}
   Equipe-Funcao:     {fonte: Work Sans,  estilo: Regular, corpo: 20, entrelinha: 24, cor: Paper, alinhamento: centro}
@@ -81,11 +81,11 @@ modelos:
       - {tipo: imagem, box: [-5, -5, 210, 302], d: "{d} — página esquerda: 1.png"}
       - {tipo: imagem, box: [210, -5, 425, 302], d: "{d} — página direita: 2.png"}
 
-  caixa_texto:           # TdS 156 "Conceito de Arte"
+  caixa_texto:           # capa de subcapítulo — MEDIDO no mockup da Rayana (02/12): fundo verde, título centrado em 2 linhas, texto em coluna estreita
     mestre: B-Mundo
     elementos:
-      - {tipo: texto,  box: [35.9, 100.9, 184.4, 122.0], estilo: Titulo-Caixa, alinhamento: centro, conteudo: "{titulo}"}
-      - {tipo: texto,  box: [46.7, 128.4, 177.5, 203.2], estilo: Texto-Branco, conteudo: "{d}", corpo: true}
+      - {tipo: texto,  box: [35.9, 78.0, 184.4, 140.0], estilo: Titulo-Caixa, alinhamento: centro, conteudo: "{titulo}"}
+      - {tipo: texto,  box: [56.4, 150.0, 147.1, 270.0], estilo: Texto-Branco, conteudo: "{d}", corpo: true}
 
   texto:                 # TdS 157 — página inteira de texto
     mestre: A-Claro

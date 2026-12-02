@@ -56,3 +56,8 @@
 - IDML: ordem das camadas estava CERTA (1ª listada = de baixo; confirmado pela Rayana); mudança desfeita. Conteúdo não aparece: em diagnóstico. Textura precisou ser revinculada à mão (link relativo não resolve).
 - IDML abriu e funciona no InDesign da Rayana (conteúdo aparece). Ela está montando a capa no arquivo.
 - Abertura: 2 quadros (um por página, até a lombada), pois a capa vem em 1.png + 2.png.
+
+## 02/12 — direcional de design (capa do caderno + mockup "Conceito de Arte")
+- Recebido: print da capa (já no arquivo) e mockup da capa de subcapítulo verde.
+- Medido no mockup (print baixa res.): verde RGB 78/88/54 → Mundo-Cor; entrelinha do texto ≈ 14 pt → Texto/Texto-Branco 12/14; título centrado em 2 linhas, texto em coluna 56,4–147,1 mm a partir de 150 mm → modelo caixa_texto.
+- Plano: capas Produção de Arte e Figurino passam a caixa_texto verde; títulos em caixa alta/baixa; páginas de texto reacomodadas (43 pp, 142–184).

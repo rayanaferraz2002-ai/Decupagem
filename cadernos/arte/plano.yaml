@@ -6,9 +6,9 @@ caderno: arte
 primeira_pagina: 142        # pp. 142–226 no PDF antigo; par → abre em página esquerda
 paginas:
   - {modelo: abertura, d: "CAPA DO CADERNO DE ARTE (crédito: por Mariana Pastore e Rosa Albergaria)"}
-  - {modelo: caixa_texto, titulo: "CONCEITO DE ARTE", texto: conceito_arte, paragrafos: "1"}
+  - {modelo: caixa_texto, titulo: "Conceito\rde Arte", texto: conceito_arte, paragrafos: "1"}
   - {modelo: texto, texto: conceito_arte, paragrafos: "2-"}
-  - {modelo: texto, texto: conceito_arte, paragrafos: "2-"}
+  - {modelo: texto_imagem, texto: conceito_arte, paragrafos: "2-"}   # texto cabe na p. anterior (entrelinha 14): página fica imagem + legenda
   - {modelo: texto_imagem, texto: conceito_arte, paragrafos: "2-"}
   - {modelo: moodboard, titulo: "MOODBOARD", sub: "[tema/ato]", d: "Moodboard"}
   - {modelo: moodboard, titulo: "MOODBOARD", sub: "[tema/ato]", d: "Moodboard"}
@@ -20,7 +20,7 @@ paginas:
   - {modelo: titulo_imagens_topo, titulo: "SIGNO PLÁSTICO", sobre: "", d: "Signo plástico"}
   - {modelo: elemento, titulo: "ELEMENTO ESPECÍFICO", sub: "[frase do original]", d: "Elemento específico"}
   - {modelo: personagem, titulo: "NOME", sub: "biotipo", d: "PERSONAGEM 2 — DUPLICAR o bloco Melchior (5 pp) para cada personagem"}
-  - {modelo: abertura_pagina, titulo: "PRODUÇÃO DE ARTE", d: "Foto sangrada de abertura"}
+  - {modelo: caixa_texto, titulo: "Produção\rde Arte", d: ""}   # capa de subcapítulo verde (Rayana 02/12)
   - {modelo: tabela, titulo: "ESPAÇOS E AMBIENTES", d: "[TABELA HTML] Tabela de espaços e ambientes — da planilha original"}
   # bloco do ambiente — duplicar para cada ambiente; o desenho abre em página esquerda
   - {modelo: desenho_producao, titulo: "AMBIENTE 1", d: "Desenho de produção — par de páginas"}
@@ -31,9 +31,8 @@ paginas:
   - {modelo: titulo_imagens, titulo: "DRESSING", sobre: "", d: "Dressing"}
   - {modelo: cartela, d: "[CORES] Amostras da cartela + código HEX (Work Sans 12)"}
   - {modelo: tabela, titulo: "MEMORIAL DESCRITIVO", d: "[TABELA HTML] Memorial descritivo do ambiente — da planilha"}
-  - {modelo: abertura_pagina, titulo: "FIGURINO", d: "Foto sangrada de abertura"}
-  - {modelo: caixa_texto, titulo: "CONCEITO DE FIGURINO", texto: figurino, paragrafos: "1"}
-  - {modelo: texto, texto: figurino, paragrafos: "2-"}
+  - {modelo: caixa_texto, titulo: "Figurino", d: ""}   # capa de subcapítulo verde (Rayana 02/12)
+  - {modelo: caixa_texto, titulo: "Conceito\rde Figurino", texto: figurino, paragrafos: "1"}
   - {modelo: texto, texto: figurino, paragrafos: "2-"}
   - {modelo: texto_imagem, texto: figurino, paragrafos: "2-"}
   - {modelo: moodboard, titulo: "MOODBOARD", sub: "figurino", d: "Drive: figurino/moodboard/Moodboards figurino - Melchior.pdf"}
