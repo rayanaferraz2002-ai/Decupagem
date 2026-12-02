@@ -4,3 +4,12 @@
 - Rayana: a estética do Melchior é de **diário**, como se fosse o diário do próprio Melchior.
 - Todos os Sons continua referência de **estrutura e specs** (ordem, folio, gráfica); o visual vem das referências de diário.
 - Fontes do Melchior virão da Rayana → substituem Bebas Neue / Poiret One / Work Sans nos estilos de `modelos.yaml`.
+
+## 2026-12-02 — Moodboard geral (`patterns/referencias/moodboard-geral.webp`)
+Leitura do moodboard (referência visual; não são valores de modelo, nada entra no `modelos.yaml` até a Rayana aprovar):
+- **Suporte:** papel envelhecido, creme e kraft, com dobras, manchas, aquarela e textura de impressão.
+- **Escrita:** letra cursiva fina feita à mão, letra de forma desenhada e texto datilografado em máquina de escrever, às vezes na vertical. Títulos escritos à mão por cima das fotos.
+- **Imagem:** fotos com aparência de cópia ou de foto antiga, desbotadas e granuladas, coladas como recorte com moldura. Muitos rabiscos, estrelas e ornamentos desenhados por cima.
+- **Cor:** verdes oliva e musgo, creme e um tom terroso, com pontos de vermelho e laranja.
+  Cores predominantes extraídas: #e0dbc6 · #cdc5ae · #fbf9f2 (papéis) · #7b8270 · #9b9763 · #a9ac77 (verdes) · #716556 · #363533.
+- **Para o sistema:** troca a dupla "vermelho e moldura" do Todos os Sons por "papel e colagem". O fundo claro vira uma textura de papel, e a moldura vira um recorte ou uma fita.
