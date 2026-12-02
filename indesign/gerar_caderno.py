@@ -255,8 +255,8 @@ JSX_CORPO = r'''
   if (estouro.length) alert("ATENÇÃO: texto sobrando (overset) em: " + estouro.join(", "));
   var f = File(File($.fileName).parent + "/Melchior_" + D.caderno + "_rascunho.indd");
   doc.save(f);
-  app.open(f);
-  doc.close(SaveOptions.NO);
+  doc.close(SaveOptions.NO);   // fecha a versão invisível...
+  app.open(f);                 // ...e abre o .indd salvo, visível
   alert("Pronto: " + f.fsName + "\n" + D.paginas.length + " páginas. Camada 'Direcionais' não imprime.");
 })();
 '''
