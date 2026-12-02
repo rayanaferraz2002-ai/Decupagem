@@ -4,13 +4,13 @@ unidade: mm
 pagina:
   largura: 210
   altura: 297
-  sangria: 5
+  sangria: 5             # MEDIDO em Todos os Sons (BleedBox − TrimBox = 14,17 pt)
   marcas_de_corte: true
-  espelhada: false        # páginas simples
+  espelhada: false        # PDF em páginas simples — MEDIDO em Todos os Sons (323/323 pp, TrimBox 210×297)
   margens_espelhadas: true
 saida:
   padrao: PDF/X-4
-  perfil: Coated FOGRA39
+  perfil: Coated FOGRA39 (ISO 12647-2:2004)   # MEDIDO: OutputIntent de Todos os Sons
   imagem_ppi_min: 300
 margens: {topo: null, base: null, interna: null, externa: null}
 folio: null
