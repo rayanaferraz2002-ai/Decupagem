@@ -225,7 +225,8 @@
      146.3,
      110.9
     ],
-    "d": "Biotipo (Drive: concept dos personagens/melchior) 1"
+    "d": "Biotipo 1",
+    "arquivo": "imagens/148_biotipo_1_acervo.jpg"
    },
    {
     "tipo": "imagem",
@@ -235,7 +236,8 @@
      146.7,
      179.5
     ],
-    "d": "Biotipo (Drive: concept dos personagens/melchior) 2"
+    "d": "Biotipo 2",
+    "arquivo": "imagens/148_biotipo_2_teenage_smokers.jpg"
    },
    {
     "tipo": "imagem",
@@ -245,7 +247,8 @@
      146.3,
      254.8
     ],
-    "d": "Biotipo (Drive: concept dos personagens/melchior) 3"
+    "d": "Biotipo 3",
+    "arquivo": "imagens/148_biotipo_3_boxers.jpg"
    },
    {
     "tipo": "texto",
@@ -256,10 +259,10 @@
      271.4
     ],
     "estilo": "Legenda-Branca",
-    "conteudo": "(1) (2) (3) Créditos das imagens",
+    "conteudo": "(1) Acervo pessoal (2) Teenage smokers (1994), de Ed Templeton (3) Boxers (2001), de Nicolai Howalt",
     "paragrafos": [
      [
-      "(1) (2) (3) Créditos das imagens",
+      "(1) Acervo pessoal (2) Teenage smokers (1994), de Ed Templeton (3) Boxers (2001), de Nicolai Howalt",
       "Legenda-Branca"
      ]
     ]
@@ -297,7 +300,8 @@
      107.9,
      144.3
     ],
-    "d": "Life style 1"
+    "d": "Life style 1",
+    "arquivo": "imagens/149_lifestyle_3_42nd_street.jpg"
    },
    {
     "tipo": "imagem",
@@ -307,7 +311,8 @@
      107.9,
      252.1
     ],
-    "d": "Life style 2"
+    "d": "Life style 2",
+    "arquivo": "imagens/149_lifestyle_1_teenager_asleep.jpg"
    },
    {
     "tipo": "imagem",
@@ -317,7 +322,8 @@
      195.0,
      190.7
     ],
-    "d": "Life style 3"
+    "d": "Life style 3",
+    "arquivo": "imagens/149_lifestyle_2_pinterest.jpg"
    },
    {
     "tipo": "imagem",
@@ -327,21 +333,22 @@
      195.0,
      276.9
     ],
-    "d": "Life style 4"
+    "d": "Life style 4",
+    "arquivo": "imagens/149_lifestyle_4_caio.jpg"
    },
    {
     "tipo": "texto",
     "box": [
      25.0,
      256.7,
-     94.2,
-     263.6
+     107.9,
+     276.9
     ],
     "estilo": "Legenda",
-    "conteudo": "(1–4) Créditos das imagens",
+    "conteudo": "(1) 42nd Street Series (1970-80), de Larry Clark (2) Teenager asleep (1976), de Larry Clark (3) Imagem retiradas do Pinterest (4) Caio (2024), dir. Clar Kowarick e Anita Monteiro",
     "paragrafos": [
      [
-      "(1–4) Créditos das imagens",
+      "(1) 42nd Street Series (1970-80), de Larry Clark (2) Teenager asleep (1976), de Larry Clark (3) Imagem retiradas do Pinterest (4) Caio (2024), dir. Clar Kowarick e Anita Monteiro",
       "Legenda"
      ]
     ]
@@ -380,7 +387,8 @@
      167.9,
      152.1
     ],
-    "d": "Body language 1"
+    "d": "Body language 1",
+    "arquivo": "imagens/150_body_1_billy_mann.jpg"
    },
    {
     "tipo": "imagem",
@@ -390,7 +398,8 @@
      167.9,
      230.4
     ],
-    "d": "Body language 2"
+    "d": "Body language 2",
+    "arquivo": "imagens/150_body_2_taste_of_tea.jpg"
    },
    {
     "tipo": "texto",
@@ -401,10 +410,10 @@
      241.0
     ],
     "estilo": "Legenda",
-    "conteudo": "(1–2) Créditos das imagens",
+    "conteudo": "(1) Billy Mann (1963), de Larry Clark (2) The taste of tea (2004), dir. Katsuhito Ishii",
     "paragrafos": [
      [
-      "(1–2) Créditos das imagens",
+      "(1) Billy Mann (1963), de Larry Clark (2) The taste of tea (2004), dir. Katsuhito Ishii",
       "Legenda"
      ]
     ]
@@ -443,7 +452,8 @@
      178.1,
      152.1
     ],
-    "d": "Signo plástico 1"
+    "d": "Signo plástico 1",
+    "arquivo": "imagens/151_signo_1.jpg"
    },
    {
     "tipo": "imagem",
@@ -453,7 +463,8 @@
      177.9,
      230.4
     ],
-    "d": "Signo plástico 2"
+    "d": "Signo plástico 2",
+    "arquivo": "imagens/151_signo_2.jpg"
    },
    {
     "tipo": "texto",
@@ -464,13 +475,8 @@
      241.0
     ],
     "estilo": "Legenda",
-    "conteudo": "(1–2) Créditos das imagens",
-    "paragrafos": [
-     [
-      "(1–2) Créditos das imagens",
-      "Legenda"
-     ]
-    ]
+    "conteudo": "",
+    "paragrafos": []
    }
   ]
  },
@@ -1031,8 +1037,8 @@
     "box": [
      25.0,
      256.7,
-     94.2,
-     263.6
+     107.9,
+     276.9
     ],
     "estilo": "Legenda",
     "conteudo": "(1–4) Créditos das imagens",
@@ -1111,10 +1117,10 @@
    {
     "tipo": "texto",
     "box": [
-     115.8,
+     102.1,
      256.7,
      185.0,
-     263.6
+     276.9
     ],
     "estilo": "Legenda",
     "conteudo": "(1–4) Créditos das imagens",

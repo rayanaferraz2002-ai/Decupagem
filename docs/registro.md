@@ -73,3 +73,9 @@
 - Recebido: colagem pronta do moodboard (1414×2000 px, A4 → ~171 ppi) → `indesign/arte/links/imagens/148_moodboard.jpg`. Rayana: "só vamos ter um".
 - Plano: 2 moodboards → 1 página inteira (modelo abertura_pagina, sem título), p. 147; uma página texto_imagem do Conceito saiu para manter a paridade. Caderno: 41 pp (142–182).
 - 02/12 — Conceito de Arte sem imagens (Rayana). Concept dos Personagens vira capa verde de 1 p. Caderno: 39 pp (142–180).
+
+## 02/12 — prancha do Melchior (Drive: melchior/Melchior.pdf, 5 pp, 8,4 MB) → refs/drive/melchior/
+- Imagens extraídas (pdfimages; ~115–290 ppi nativos) → `indesign/arte/links/imagens/148–151_*.jpg`; Body language recortado como na prancha (render 300 dpi).
+- Créditos copiados literalmente da prancha para as legendas. Frases da prancha ("Rosto de criança, atividades de adulto", "Doçura e dureza que coexistem", "Introspecção contemplativa", "Dinâmicas de amizade adolescente", "Corpo aflito, um pouco deprimido", "Se movimenta de forma ansiosa e jovial") ainda SEM lugar nos modelos.
+- Sobraram (modelos têm menos quadros): biotipo 4, lifestyle 2, body language 4, signo plástico/aplicação 6 (5 recortes com transparência).
+- Modelo titulo_imagens: legenda ganhou altura até a base da imagem 4 (créditos longos). Legendas viraram parâmetro `{legenda|padrão}`.

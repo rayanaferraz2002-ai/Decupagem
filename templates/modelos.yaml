@@ -136,7 +136,7 @@ modelos:
       - {tipo: imagem, box: [63.7, 45.3, 190.1, 110.9], d: "{d} 1"}
       - {tipo: imagem, box: [63.3, 114.3, 190.5, 179.5], d: "{d} 2"}
       - {tipo: imagem, box: [63.7, 183.6, 190.1, 254.8], d: "{d} 3"}
-      - {tipo: texto,  box: [64.3, 258.3, 190.1, 271.4], estilo: Legenda-Branca, conteudo: "(1) (2) (3) Créditos das imagens"}
+      - {tipo: texto,  box: [64.3, 258.3, 190.1, 271.4], estilo: Legenda-Branca, conteudo: "{legenda|(1) (2) (3) Créditos das imagens}"}
 
   titulo_imagens:        # TdS 166 "Life Style" / 264 "Desenho de figurino" — fundo claro, 4 imagens
     mestre: A-Claro
@@ -147,7 +147,7 @@ modelos:
       - {tipo: imagem, box: [25.0, 148.5, 107.9, 252.1], d: "{d} 2"}
       - {tipo: imagem, box: [112.0, 66.3, 195.0, 190.7], d: "{d} 3"}
       - {tipo: imagem, box: [112.1, 194.0, 195.0, 276.9], d: "{d} 4"}
-      - {tipo: texto,  box: [25.0, 256.7, 94.2, 263.6], estilo: Legenda, conteudo: "(1–4) Créditos das imagens"}
+      - {tipo: texto,  box: [25.0, 256.7, 107.9, 276.9], estilo: Legenda, conteudo: "{legenda|(1–4) Créditos das imagens}"}   # altura até a base da imagem 4 (créditos reais são longos)
 
   titulo_imagens_topo:   # TdS 300 "Tabela geral" — título centrado (para títulos longos) + 2 imagens
     mestre: A-Claro
@@ -155,7 +155,7 @@ modelos:
       - {tipo: texto,  box: [15.0, 20.0, 195.0, 70.6], vertical: base, alinhamento: centro, estilos: [Titulo-Fino-Sobre, Titulo-Fino-50], conteudo: "{sobre}\r{titulo}"}
       - {tipo: imagem, box: [42.1, 73.5, 178.1, 152.1], d: "{d} 1"}
       - {tipo: imagem, box: [42.1, 155.6, 177.9, 230.4], d: "{d} 2"}
-      - {tipo: texto,  box: [42.1, 234.0, 178.1, 241.0], estilo: Legenda, conteudo: "(1–2) Créditos das imagens"}
+      - {tipo: texto,  box: [42.1, 234.0, 178.1, 241.0], estilo: Legenda, conteudo: "{legenda|(1–2) Créditos das imagens}"}
 
   elemento:              # TdS 172 "Elemento específico" — cor, título, frase, 2 imagens em moldura
     mestre: B-Mundo      # no TdS a moldura atravessa o par de páginas; aqui fechada na página

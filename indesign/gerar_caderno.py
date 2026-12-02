@@ -26,7 +26,8 @@ W, H = M["pagina"]["largura"], M["pagina"]["altura"]
 
 # ---------------------------------------------------------------- páginas resolvidas
 def preencher(s, params):
-    return re.sub(r"\{(\w+)\}", lambda m: str(params.get(m.group(1), "")), s)
+    # {nome} ou {nome|padrão}: o padrão entra quando o plano não traz o parâmetro
+    return re.sub(r"\{(\w+)(?:\|([^}]*))?\}", lambda m: str(params.get(m.group(1), m.group(2) or "")), s)
 
 
 def espelhar(box):

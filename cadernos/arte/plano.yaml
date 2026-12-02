@@ -11,10 +11,10 @@ paginas:
   - {modelo: abertura_pagina, titulo: "", d: "Moodboard geral", imagens: ["imagens/148_moodboard.jpg"]}   # Rayana 02/12: um só moodboard, colagem pronta (página A4 inteira)
   - {modelo: caixa_texto, titulo: "Concept dos\rPersonagens", d: ""}   # capa de subcapítulo verde (Rayana 02/12); era par de páginas com foto
   # bloco do personagem — duplicar para cada personagem
-  - {modelo: personagem, titulo: "Melchior", sub: "biotipo", d: "Biotipo (Drive: concept dos personagens/melchior)"}
-  - {modelo: titulo_imagens, titulo: "Life Style", sobre: "", d: "Life style"}
-  - {modelo: titulo_imagens_topo, titulo: "Body Language", sobre: "", d: "Body language"}
-  - {modelo: titulo_imagens_topo, titulo: "Signo Plástico", sobre: "", d: "Signo plástico"}
+  - {modelo: personagem, titulo: "Melchior", sub: "biotipo", d: "Biotipo", imagens: ["imagens/148_biotipo_1_acervo.jpg", "imagens/148_biotipo_2_teenage_smokers.jpg", "imagens/148_biotipo_3_boxers.jpg"], legenda: "(1) Acervo pessoal (2) Teenage smokers (1994), de Ed Templeton (3) Boxers (2001), de Nicolai Howalt"}   # Drive: melchior/Melchior.pdf p.2
+  - {modelo: titulo_imagens, titulo: "Life Style", sobre: "", d: "Life style", imagens: ["imagens/149_lifestyle_3_42nd_street.jpg", "imagens/149_lifestyle_1_teenager_asleep.jpg", "imagens/149_lifestyle_2_pinterest.jpg", "imagens/149_lifestyle_4_caio.jpg"], legenda: "(1) 42nd Street Series (1970-80), de Larry Clark (2) Teenager asleep (1976), de Larry Clark (3) Imagem retiradas do Pinterest (4) Caio (2024), dir. Clar Kowarick e Anita Monteiro"}   # Melchior.pdf p.3
+  - {modelo: titulo_imagens_topo, titulo: "Body Language", sobre: "", d: "Body language", imagens: ["imagens/150_body_1_billy_mann.jpg", "imagens/150_body_2_taste_of_tea.jpg"], legenda: "(1) Billy Mann (1963), de Larry Clark (2) The taste of tea (2004), dir. Katsuhito Ishii"}   # Melchior.pdf p.4 (recortes da prancha)
+  - {modelo: titulo_imagens_topo, titulo: "Signo Plástico", sobre: "", d: "Signo plástico", imagens: ["imagens/151_signo_1.jpg", "imagens/151_signo_2.jpg"], legenda: ""}   # Melchior.pdf p.5 — prancha sem créditos
   - {modelo: elemento, titulo: "Elemento Específico", sub: "[frase do original]", d: "Elemento específico"}
   - {modelo: personagem, titulo: "Nome", sub: "biotipo", d: "PERSONAGEM 2 — DUPLICAR o bloco Melchior (5 pp) para cada personagem"}
   - {modelo: caixa_texto, titulo: "Produção\rde Arte", d: ""}   # capa de subcapítulo verde (Rayana 02/12)
