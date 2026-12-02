@@ -98,7 +98,7 @@ def quadro_texto(r, camada, sid, vertical="TopAlign", primeira="CapHeight", prev
             'InsetSpacing="0 0 0 0"/></TextFrame>')
 
 
-def imagem_textura(r, arq):
+def imagem_textura(r, arq, mesclagem=None):
     """Quadro com a textura ligada (links/<arq>), preenchendo proporcionalmente."""
     from PIL import Image
     im = Image.open(G.RAIZ / "indesign" / CAD / "links" / arq)
@@ -111,6 +111,8 @@ def imagem_textura(r, arq):
            f'<Properties><GraphicBounds Left="0" Top="0" Right="{f(gw)}" Bottom="{f(gh)}"/></Properties>'
            f'<Link Self="{novo("lk")}" LinkResourceURI="file:links/{arq}" LinkResourceFormat="$ID/JPEG" '
            'StoredState="Normal" LinkClassID="35906" LinkClientID="257"/></Image>')
+    if mesclagem:
+        img = (f'<TransparencySetting><BlendingSetting BlendMode="{mesclagem}"/></TransparencySetting>') + img
     return retangulo(r, "fundo", grafico=True, filho=img)
 
 
@@ -139,7 +141,7 @@ def mestres():
                 itens.append(retangulo(r, "fundo", fill=f"Color/{fundo}"))
             tx = M.get("texturas_mestre", {}).get(nome)
             if tx:
-                itens.append(imagem_textura(r, tx))
+                itens.append(imagem_textura(r, tx, M.get("texturas_mesclagem", {}).get(nome)))
             fo = M["folio"]
             fb = [fo["x_externo"], fo["y_topo_maiuscula"], fo["x_externo"] + fo["largura"], fo["y_topo_maiuscula"] + 8]
             if lado == "direita":

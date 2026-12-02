@@ -13,7 +13,7 @@
      210,
      302
     ],
-    "d": "CAPA DO CADERNO DE ARTE (crédito: por Mariana Pastore e Rosa Albergaria) — página esquerda: 1.png",
+    "d": "CAPA DO CADERNO DE ARTE (crédito: por Maria Pastore e Rosa Albergaria) — página esquerda: 1.png",
     "spread": true
    },
    {
@@ -24,7 +24,7 @@
      425,
      302
     ],
-    "d": "CAPA DO CADERNO DE ARTE (crédito: por Mariana Pastore e Rosa Albergaria) — página direita: 2.png",
+    "d": "CAPA DO CADERNO DE ARTE (crédito: por Maria Pastore e Rosa Albergaria) — página direita: 2.png",
     "spread": true
    }
   ]
@@ -2328,10 +2328,10 @@
     ],
     "estilo": "Titulo-Caixa",
     "alinhamento": "centro",
-    "conteudo": "EQUIPE DE ARTE",
+    "conteudo": "Equipe de Arte",
     "paragrafos": [
      [
-      "EQUIPE DE ARTE",
+      "Equipe de Arte",
       "Titulo-Caixa"
      ]
     ]
@@ -2345,19 +2345,39 @@
      216.3
     ],
     "estilo": "Equipe-Funcao",
-    "conteudo": "[EQUIPE] Função (Work Sans 20)\rNome (Work Sans 12)\r— Drive: equipe de arte",
+    "conteudo": "Direção de arte\rMaria Pastore e Rosa Albergaria\rFigurino\rMaria Pastore e Rosa Albergaria\rAssistente de arte\rGuilherme Fonseca\rMaquiagem\rDuda Pellegrino",
     "paragrafos": [
      [
-      "[EQUIPE] Função (Work Sans 20)",
+      "Direção de arte",
       "Equipe-Funcao"
      ],
      [
-      "Nome (Work Sans 12)",
+      "Maria Pastore e Rosa Albergaria",
+      "Equipe-Nome"
+     ],
+     [
+      "Figurino",
       "Equipe-Funcao"
      ],
      [
-      "— Drive: equipe de arte",
+      "Maria Pastore e Rosa Albergaria",
+      "Equipe-Nome"
+     ],
+     [
+      "Assistente de arte",
       "Equipe-Funcao"
+     ],
+     [
+      "Guilherme Fonseca",
+      "Equipe-Nome"
+     ],
+     [
+      "Maquiagem",
+      "Equipe-Funcao"
+     ],
+     [
+      "Duda Pellegrino",
+      "Equipe-Nome"
      ]
     ]
    }

@@ -3,7 +3,7 @@
 Gerado em 02/12/2026 por `verificar.py`. Estado: **rascunho**.
 
 - Páginas: 43 (142–184)
-- Resultado: 8 OK · 2 avisos · 0 falhas
+- Resultado: 8 OK · 3 avisos · 0 falhas
 
 | | Verificação | Detalhe |
 |---|---|---|
@@ -15,6 +15,7 @@ Gerado em 02/12/2026 por `verificar.py`. Estado: **rascunho**.
 | OK | Fonte Alegreya | arquivo em fontes/ |
 | AVISO | Fonte Gladly Mailed | Adobe Fonts: ativar no Creative Cloud; não vai no pacote; prévia usa substituta |
 | OK | Fonte Work Sans | arquivo em fontes/ |
+| AVISO | Textura concreto.jpg (B-Mundo) | 1019×1500 px → 120 ppi efetivos (mín. 300) |
 | AVISO | Textura papel.jpg (A-Claro) | 1333×2000 px → 157 ppi efetivos (mín. 300) |
 | OK | Prévia tem todas as páginas | 43 de 43 |
 

@@ -61,3 +61,7 @@
 - Recebido: print da capa (já no arquivo) e mockup da capa de subcapítulo verde.
 - Medido no mockup (print baixa res.): verde RGB 78/88/54 → Mundo-Cor; entrelinha do texto ≈ 14 pt → Texto/Texto-Branco 12/14; título centrado em 2 linhas, texto em coluna 56,4–147,1 mm a partir de 150 mm → modelo caixa_texto.
 - Plano: capas Produção de Arte e Figurino passam a caixa_texto verde; títulos em caixa alta/baixa; páginas de texto reacomodadas (43 pp, 142–184).
+
+## 02/12 — textura do verde + equipe
+- Recebido: textura de concreto/líquen (1500×1019 px) → `indesign/arte/links/concreto.jpg` (girada 90° p/ retrato). Mestre B-Mundo, modo **Multiply** (pedido da Rayana). ~120 ppi: pedir versão em alta.
+- Drive: "equipe de arte/Documento sem título" → página Equipe de Arte (texto literal). Moodboards figurino PDF (11,7 MB) não baixa pelo conector (limite 10 MB). Pastas melchior / ambiente / produção de arte seguem vazias para o conector.

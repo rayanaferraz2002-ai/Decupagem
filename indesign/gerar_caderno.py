@@ -76,7 +76,9 @@ def resolver():
                                             "estilo": e["estilo"]})
                     e["conteudo"] = ""
                 if e["tipo"] == "texto":  # parágrafos (texto, estilo); parâmetro vazio = parágrafo some
-                    ests = e.pop("estilos", None) or [e.get("estilo")] * len(e["conteudo"].split("\r"))
+                    alt = e.pop("estilos_alternados", None)
+                    n_par = len(e["conteudo"].split("\r"))
+                    ests = e.pop("estilos", None) or ([alt[i % len(alt)] for i in range(n_par)] if alt else [e.get("estilo")] * n_par)
                     e["paragrafos"] = [[t, s] for t, s in zip(e["conteudo"].split("\r"), ests) if t.strip()]
             paginas.append({"numero": n, "lado": "esquerda" if esquerda else "direita",
                             "modelo": item["modelo"], "mestre": mestres[k], "elementos": els})
@@ -91,7 +93,7 @@ PAGS = resolver()
 def jsx():
     estilos = M["estilos"]
     cores = {k: v["rgb"] for k, v in M["cores"].items()}
-    dados = {"paginas": PAGS, "estilos": estilos, "cores": cores, "mestres": M["paginas_mestre"], "texturas": M.get("texturas_mestre", {}),
+    dados = {"paginas": PAGS, "estilos": estilos, "cores": cores, "mestres": M["paginas_mestre"], "texturas": M.get("texturas_mestre", {}), "mesclagem": M.get("texturas_mesclagem", {}),
              "folio": M["folio"], "traco": M["caixa_traco_pt"], "W": W, "H": H,
              "sangria": M["pagina"]["sangria"], "primeira": P["primeira_pagina"], "caderno": CAD, "historias": HIST}
     return "// Gerado por indesign/gerar_caderno.py — NÃO editar à mão; edite modelos.yaml / plano.yaml.\n" \
@@ -162,7 +164,8 @@ JSX_CORPO = r'''
         var bt = esq ? [-D.sangria, -D.sangria, D.H + D.sangria, D.W] : [-D.sangria, ox, D.H + D.sangria, ox + D.W + D.sangria];
         var arq = File(File($.fileName).parent + "/links/" + tx);
         var rt = pg.rectangles.add({geometricBounds: bt, strokeWeight: 0, itemLayer: lFundo});
-        if (arq.exists) { rt.place(arq); rt.fit(FitOptions.FILL_PROPORTIONALLY); rt.fit(FitOptions.CENTER_CONTENT); }
+        if (arq.exists) { rt.place(arq); rt.fit(FitOptions.FILL_PROPORTIONALLY); rt.fit(FitOptions.CENTER_CONTENT);
+          if (D.mesclagem[nomes[i]] == "Multiply") rt.transparencySettings.blendingSettings.blendMode = BlendMode.MULTIPLY; }
         else alert("Textura não encontrada: " + arq.fsName);
       }
       var fx = esq ? [D.folio.x_externo, D.folio.x_externo + D.folio.largura]
@@ -272,6 +275,23 @@ for nome, arq in M.get("previa_substituta", {}).items():
     pdfmetrics.registerFont(TTFont(nome, str(F / arq)))
 RGB = {k: tuple(c / 255 for c in v["rgb"]) for k, v in M["cores"].items()}
 RGB.update({"Paper": (1, 1, 1), "Black": (0, 0, 0)})
+
+
+_TX = {}
+
+
+def textura_previa(tx, fundo, modo):
+    """Prévia: aplica a mesclagem (Multiply) sobre a cor do mestre, como no InDesign."""
+    arq = str(RAIZ / "indesign" / CAD / "links" / tx)
+    if modo != "Multiply" or not fundo:
+        return arq
+    if (tx, fundo) not in _TX:
+        from PIL import Image, ImageChops
+        from reportlab.lib.utils import ImageReader
+        im = Image.open(arq).convert("RGB")
+        cor = Image.new("RGB", im.size, tuple(int(round(v * 255)) for v in RGB[fundo]))
+        _TX[(tx, fundo)] = ImageReader(ImageChops.multiply(im, cor))
+    return _TX[(tx, fundo)]
 
 
 def quebra(txt, fonte, corpo, larg):
@@ -388,7 +408,8 @@ def previa(destino):
             rect(c, [0, 0, W, H], fill=RGB[fundo])
         tx = M.get("texturas_mestre", {}).get(pg["mestre"])
         if tx:
-            c.drawImage(str(RAIZ / "indesign" / CAD / "links" / tx), 0, 0, W * mm, H * mm, preserveAspectRatio=False)
+            c.drawImage(textura_previa(tx, fundo, M.get("texturas_mesclagem", {}).get(pg["mestre"])), 0, 0, W * mm, H * mm,
+                        preserveAspectRatio=False)
         for e in [e for e in els if e["tipo"] == "imagem"] + [e for e in els if e["tipo"] != "imagem"]:
             b = e["box"]
             if e["tipo"] == "imagem":

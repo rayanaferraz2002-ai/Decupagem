@@ -5,7 +5,7 @@
 caderno: arte
 primeira_pagina: 142        # pp. 142–226 no PDF antigo; par → abre em página esquerda
 paginas:
-  - {modelo: abertura, d: "CAPA DO CADERNO DE ARTE (crédito: por Mariana Pastore e Rosa Albergaria)"}
+  - {modelo: abertura, d: "CAPA DO CADERNO DE ARTE (crédito: por Maria Pastore e Rosa Albergaria)"}
   - {modelo: caixa_texto, titulo: "Conceito\rde Arte", texto: conceito_arte, paragrafos: "1"}
   - {modelo: texto, texto: conceito_arte, paragrafos: "2-"}
   - {modelo: texto_imagem, texto: conceito_arte, paragrafos: "2-"}   # texto cabe na p. anterior (entrelinha 14): página fica imagem + legenda
@@ -47,4 +47,5 @@ paginas:
   - {modelo: tabela, titulo: "TABELA GERAL", d: "[TABELA HTML] Tabela geral — da planilha"}
   - {modelo: tabela, titulo: "MAPA DA ARTE", d: "[TABELA HTML] Mapa da arte — da planilha"}
   - {modelo: tabela, titulo: "ORÇAMENTO DE ARTE E FIGURINO", d: "[TABELA HTML] Orçamento — da planilha"}
-  - {modelo: equipe, titulo: "EQUIPE DE ARTE", d: "[EQUIPE] Função (Work Sans 20)\rNome (Work Sans 12)\r— Drive: equipe de arte"}
+  # equipe — Drive: equipe de arte/"Documento sem título" (texto literal; "Função: Nome" vira função / nome)
+  - {modelo: equipe, titulo: "Equipe de Arte", equipe: "Direção de arte\rMaria Pastore e Rosa Albergaria\rFigurino\rMaria Pastore e Rosa Albergaria\rAssistente de arte\rGuilherme Fonseca\rMaquiagem\rDuda Pellegrino"}

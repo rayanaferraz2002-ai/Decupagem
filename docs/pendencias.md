@@ -30,3 +30,6 @@
 - Verde Mundo-Cor medido em print de baixa resolução: confirmar CMYK/hex. Textura do verde (o mockup tem) — fica sem até a Rayana mandar.
 - "Concept dos Personagens" (par de páginas com foto) — vira capa verde também?
 - Capa "Figurino" seguida da capa "Conceito de Figurino": duas páginas verdes seguidas — manter ou unir?
+- Textura do verde em alta (≥ 2598×3626 px); hoje ~120 ppi.
+- Moodboards figurino - Melchior.pdf: passa do limite de 10 MB do conector — mandar aqui no chat ou em partes.
+- Imagens dos personagens, ambientes, desenhos de produção, cartelas e planilhas: pastas vazias para o conector.

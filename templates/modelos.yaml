@@ -64,7 +64,10 @@ paginas_mestre:          # fundo de cada mestre (o folio entra em todas)
   B-Mundo: Mundo-Cor
   C-Livre: null          # foto ou desenho sangrado por cima
 texturas_mestre:         # imagem sangrada sobre o fundo do mestre (arquivos em indesign/<caderno>/links/)
+  B-Mundo: concreto.jpg  # Rayana 02/12: textura do fundo verde (1500×1019 px, girada 90° p/ retrato → ~118 ppi: ABAIXO de 300)
   A-Claro: papel.jpg     # Rayana: textura de papel amassado (2000×1333 px → ~155–165 ppi em A4+sangria: ABAIXO de 300)
+texturas_mesclagem:      # modo de mesclagem da textura sobre a cor do mestre (sem entrada = Normal)
+  B-Mundo: Multiply      # a textura tinge-se do verde, como no mockup da Rayana
 
 # Modelos. box = [x0, y0, x1, y1] (página direita). Elementos:
 #   caixa (moldura branca) · imagem (quadro vazio + direcional) · texto (estilo + conteúdo)
@@ -186,4 +189,4 @@ modelos:
     mestre: B-Mundo
     elementos:
       - {tipo: texto,  box: [36.2, 75.2, 184.1, 96.3], estilo: Titulo-Caixa, alinhamento: centro, conteudo: "{titulo}"}
-      - {tipo: texto,  box: [46.0, 102.6, 174.0, 216.3], estilo: Equipe-Funcao, conteudo: "{d}"}
+      - {tipo: texto,  box: [46.0, 102.6, 174.0, 216.3], estilo: Equipe-Funcao, estilos_alternados: [Equipe-Funcao, Equipe-Nome], conteudo: "{equipe}"}
