@@ -72,3 +72,4 @@
 ## 02/12 — moodboard geral
 - Recebido: colagem pronta do moodboard (1414×2000 px, A4 → ~171 ppi) → `indesign/arte/links/imagens/148_moodboard.jpg`. Rayana: "só vamos ter um".
 - Plano: 2 moodboards → 1 página inteira (modelo abertura_pagina, sem título), p. 147; uma página texto_imagem do Conceito saiu para manter a paridade. Caderno: 41 pp (142–182).
+- 02/12 — Conceito de Arte sem imagens (Rayana). Concept dos Personagens vira capa verde de 1 p. Caderno: 39 pp (142–180).
