@@ -68,3 +68,7 @@
 
 ## 02/12 — textura não aparecia no IDML
 - Causa: vínculo relativo `file:links/…` não resolve no InDesign. Correção: imagens (texturas e as que a Rayana mandar) passam a ir EMBUTIDAS no IDML (base64). Plano aceita `imagens: [arquivo, …]` por página, na ordem dos quadros (arquivos em `indesign/arte/links/`).
+
+## 02/12 — moodboard geral
+- Recebido: colagem pronta do moodboard (1414×2000 px, A4 → ~171 ppi) → `indesign/arte/links/imagens/148_moodboard.jpg`. Rayana: "só vamos ter um".
+- Plano: 2 moodboards → 1 página inteira (modelo abertura_pagina, sem título), p. 147; uma página texto_imagem do Conceito saiu para manter a paridade. Caderno: 41 pp (142–182).

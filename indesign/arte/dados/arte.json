@@ -154,258 +154,36 @@
  {
   "numero": 147,
   "lado": "direita",
-  "modelo": "texto_imagem",
-  "mestre": "A-Claro",
+  "modelo": "abertura_pagina",
+  "mestre": "C-Livre",
   "elementos": [
-   {
-    "tipo": "texto",
-    "box": [
-     46.8,
-     62.5,
-     195.0,
-     146.1
-    ],
-    "estilo": "Texto",
-    "conteudo": "",
-    "corpo": true,
-    "historia": "conceito_arte:2-",
-    "paragrafos": []
-   },
    {
     "tipo": "imagem",
     "box": [
-     46.8,
-     152.0,
-     195.0,
-     250.0
+     0,
+     -5,
+     215,
+     302
     ],
-    "d": "Imagem de referência"
+    "d": "Moodboard geral",
+    "arquivo": "imagens/148_moodboard.jpg"
    },
    {
     "tipo": "texto",
     "box": [
-     46.8,
-     256.0,
+     15.0,
+     197.1,
      195.0,
-     262.0
+     218.3
     ],
-    "estilo": "Legenda",
-    "conteudo": "(1) Legenda — autor/obra (ano)",
-    "paragrafos": [
-     [
-      "(1) Legenda — autor/obra (ano)",
-      "Legenda"
-     ]
-    ]
+    "estilo": "Titulo-Caixa",
+    "conteudo": "",
+    "paragrafos": []
    }
   ]
  },
  {
   "numero": 148,
-  "lado": "esquerda",
-  "modelo": "moodboard",
-  "mestre": "B-Mundo",
-  "elementos": [
-   {
-    "tipo": "texto",
-    "box": [
-     15.0,
-     29.9,
-     97.9,
-     51.0
-    ],
-    "estilo": "Titulo-Caixa",
-    "conteudo": "Moodboard",
-    "paragrafos": [
-     [
-      "Moodboard",
-      "Titulo-Caixa"
-     ]
-    ]
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     15.0,
-     51.1,
-     97.9,
-     58.1
-    ],
-    "estilo": "Subtitulo",
-    "conteudo": "[tema/ato]",
-    "paragrafos": [
-     [
-      "[tema/ato]",
-      "Subtitulo"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     101.8,
-     31.1,
-     185.5,
-     149.7
-    ],
-    "d": "Moodboard 1"
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     15.400000000000006,
-     62.0,
-     97.9,
-     122.1
-    ],
-    "d": "Moodboard 2"
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     14.900000000000006,
-     126.1,
-     97.9,
-     150.1
-    ],
-    "d": "Moodboard 3"
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     102.1,
-     154.2,
-     185.0,
-     211.0
-    ],
-    "d": "Moodboard 4"
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     15.300000000000011,
-     157.3,
-     98.3,
-     211.4
-    ],
-    "d": "Moodboard 5"
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     102.1,
-     216.6,
-     184.9,
-     268.4
-    ],
-    "d": "Moodboard 6"
-   }
-  ]
- },
- {
-  "numero": 149,
-  "lado": "direita",
-  "modelo": "moodboard",
-  "mestre": "B-Mundo",
-  "elementos": [
-   {
-    "tipo": "texto",
-    "box": [
-     112.1,
-     29.9,
-     195.0,
-     51.0
-    ],
-    "estilo": "Titulo-Caixa",
-    "conteudo": "Moodboard",
-    "paragrafos": [
-     [
-      "Moodboard",
-      "Titulo-Caixa"
-     ]
-    ]
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     112.1,
-     51.1,
-     195.0,
-     58.1
-    ],
-    "estilo": "Subtitulo",
-    "conteudo": "[tema/ato]",
-    "paragrafos": [
-     [
-      "[tema/ato]",
-      "Subtitulo"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     24.5,
-     31.1,
-     108.2,
-     149.7
-    ],
-    "d": "Moodboard 1"
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     112.1,
-     62.0,
-     194.6,
-     122.1
-    ],
-    "d": "Moodboard 2"
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     112.1,
-     126.1,
-     195.1,
-     150.1
-    ],
-    "d": "Moodboard 3"
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     25.0,
-     154.2,
-     107.9,
-     211.0
-    ],
-    "d": "Moodboard 4"
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     111.7,
-     157.3,
-     194.7,
-     211.4
-    ],
-    "d": "Moodboard 5"
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     25.1,
-     216.6,
-     107.9,
-     268.4
-    ],
-    "d": "Moodboard 6"
-   }
-  ]
- },
- {
-  "numero": 150,
   "lado": "esquerda",
   "modelo": "abertura_secao",
   "mestre": "C-Livre",
@@ -460,14 +238,14 @@
   ]
  },
  {
-  "numero": 151,
+  "numero": 149,
   "lado": "direita",
   "modelo": "abertura_secao",
   "mestre": "C-Livre",
   "elementos": []
  },
  {
-  "numero": 152,
+  "numero": 150,
   "lado": "esquerda",
   "modelo": "personagem",
   "mestre": "B-Mundo",
@@ -557,7 +335,7 @@
   ]
  },
  {
-  "numero": 153,
+  "numero": 151,
   "lado": "direita",
   "modelo": "titulo_imagens",
   "mestre": "A-Claro",
@@ -639,7 +417,7 @@
   ]
  },
  {
-  "numero": 154,
+  "numero": 152,
   "lado": "esquerda",
   "modelo": "titulo_imagens_topo",
   "mestre": "A-Claro",
@@ -702,7 +480,7 @@
   ]
  },
  {
-  "numero": 155,
+  "numero": 153,
   "lado": "direita",
   "modelo": "titulo_imagens_topo",
   "mestre": "A-Claro",
@@ -765,7 +543,7 @@
   ]
  },
  {
-  "numero": 156,
+  "numero": 154,
   "lado": "esquerda",
   "modelo": "elemento",
   "mestre": "B-Mundo",
@@ -827,7 +605,7 @@
   ]
  },
  {
-  "numero": 157,
+  "numero": 155,
   "lado": "direita",
   "modelo": "personagem",
   "mestre": "B-Mundo",
@@ -917,7 +695,7 @@
   ]
  },
  {
-  "numero": 158,
+  "numero": 156,
   "lado": "esquerda",
   "modelo": "caixa_texto",
   "mestre": "B-Mundo",
@@ -960,7 +738,7 @@
   ]
  },
  {
-  "numero": 159,
+  "numero": 157,
   "lado": "direita",
   "modelo": "tabela",
   "mestre": "A-Claro",
@@ -996,7 +774,7 @@
   ]
  },
  {
-  "numero": 160,
+  "numero": 158,
   "lado": "esquerda",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
@@ -1060,14 +838,14 @@
   ]
  },
  {
-  "numero": 161,
+  "numero": 159,
   "lado": "direita",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
   "elementos": []
  },
  {
-  "numero": 162,
+  "numero": 160,
   "lado": "esquerda",
   "modelo": "elemento",
   "mestre": "B-Mundo",
@@ -1129,7 +907,7 @@
   ]
  },
  {
-  "numero": 163,
+  "numero": 161,
   "lado": "direita",
   "modelo": "elemento",
   "mestre": "B-Mundo",
@@ -1191,7 +969,7 @@
   ]
  },
  {
-  "numero": 164,
+  "numero": 162,
   "lado": "esquerda",
   "modelo": "titulo_imagens_topo",
   "mestre": "A-Claro",
@@ -1254,7 +1032,7 @@
   ]
  },
  {
-  "numero": 165,
+  "numero": 163,
   "lado": "direita",
   "modelo": "titulo_imagens",
   "mestre": "A-Claro",
@@ -1336,7 +1114,7 @@
   ]
  },
  {
-  "numero": 166,
+  "numero": 164,
   "lado": "esquerda",
   "modelo": "titulo_imagens",
   "mestre": "A-Claro",
@@ -1418,7 +1196,7 @@
   ]
  },
  {
-  "numero": 167,
+  "numero": 165,
   "lado": "direita",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -1454,7 +1232,7 @@
   ]
  },
  {
-  "numero": 168,
+  "numero": 166,
   "lado": "esquerda",
   "modelo": "tabela",
   "mestre": "A-Claro",
@@ -1490,7 +1268,7 @@
   ]
  },
  {
-  "numero": 169,
+  "numero": 167,
   "lado": "direita",
   "modelo": "caixa_texto",
   "mestre": "B-Mundo",
@@ -1529,7 +1307,7 @@
   ]
  },
  {
-  "numero": 170,
+  "numero": 168,
   "lado": "esquerda",
   "modelo": "caixa_texto",
   "mestre": "B-Mundo",
@@ -1573,7 +1351,7 @@
   ]
  },
  {
-  "numero": 171,
+  "numero": 169,
   "lado": "direita",
   "modelo": "texto",
   "mestre": "A-Claro",
@@ -1595,7 +1373,7 @@
   ]
  },
  {
-  "numero": 172,
+  "numero": 170,
   "lado": "esquerda",
   "modelo": "texto_imagem",
   "mestre": "A-Claro",
@@ -1644,7 +1422,7 @@
   ]
  },
  {
-  "numero": 173,
+  "numero": 171,
   "lado": "direita",
   "modelo": "moodboard",
   "mestre": "B-Mundo",
@@ -1746,7 +1524,7 @@
   ]
  },
  {
-  "numero": 174,
+  "numero": 172,
   "lado": "esquerda",
   "modelo": "titulo_imagens_topo",
   "mestre": "A-Claro",
@@ -1813,7 +1591,7 @@
   ]
  },
  {
-  "numero": 175,
+  "numero": 173,
   "lado": "direita",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -1849,7 +1627,7 @@
   ]
  },
  {
-  "numero": 176,
+  "numero": 174,
   "lado": "esquerda",
   "modelo": "moodboard",
   "mestre": "B-Mundo",
@@ -1946,7 +1724,7 @@
   ]
  },
  {
-  "numero": 177,
+  "numero": 175,
   "lado": "direita",
   "modelo": "moodboard",
   "mestre": "B-Mundo",
@@ -2043,7 +1821,7 @@
   ]
  },
  {
-  "numero": 178,
+  "numero": 176,
   "lado": "esquerda",
   "modelo": "titulo_imagens_topo",
   "mestre": "A-Claro",
@@ -2106,7 +1884,7 @@
   ]
  },
  {
-  "numero": 179,
+  "numero": 177,
   "lado": "direita",
   "modelo": "titulo_imagens_topo",
   "mestre": "A-Claro",
@@ -2169,7 +1947,7 @@
   ]
  },
  {
-  "numero": 180,
+  "numero": 178,
   "lado": "esquerda",
   "modelo": "tabela",
   "mestre": "A-Claro",
@@ -2205,7 +1983,7 @@
   ]
  },
  {
-  "numero": 181,
+  "numero": 179,
   "lado": "direita",
   "modelo": "tabela",
   "mestre": "A-Claro",
@@ -2241,7 +2019,7 @@
   ]
  },
  {
-  "numero": 182,
+  "numero": 180,
   "lado": "esquerda",
   "modelo": "tabela",
   "mestre": "A-Claro",
@@ -2277,7 +2055,7 @@
   ]
  },
  {
-  "numero": 183,
+  "numero": 181,
   "lado": "direita",
   "modelo": "tabela",
   "mestre": "A-Claro",
@@ -2313,7 +2091,7 @@
   ]
  },
  {
-  "numero": 184,
+  "numero": 182,
   "lado": "esquerda",
   "modelo": "equipe",
   "mestre": "B-Mundo",

@@ -8,10 +8,8 @@ paginas:
   - {modelo: abertura, d: "CAPA DO CADERNO DE ARTE (crédito: por Maria Pastore e Rosa Albergaria)"}
   - {modelo: caixa_texto, titulo: "Conceito\rde Arte", texto: conceito_arte, paragrafos: "1"}
   - {modelo: texto, texto: conceito_arte, paragrafos: "2-"}
-  - {modelo: texto_imagem, texto: conceito_arte, paragrafos: "2-"}   # texto cabe na p. anterior (entrelinha 14): página fica imagem + legenda
   - {modelo: texto_imagem, texto: conceito_arte, paragrafos: "2-"}
-  - {modelo: moodboard, titulo: "Moodboard", sub: "[tema/ato]", d: "Moodboard"}
-  - {modelo: moodboard, titulo: "Moodboard", sub: "[tema/ato]", d: "Moodboard"}
+  - {modelo: abertura_pagina, titulo: "", d: "Moodboard geral", imagens: ["imagens/148_moodboard.jpg"]}   # Rayana 02/12: um só moodboard, colagem pronta (página A4 inteira)
   - {modelo: abertura_secao, titulo: "Concept dos", sub: "Personagens", d: "Foto/still de abertura — par de páginas"}
   # bloco do personagem — duplicar para cada personagem
   - {modelo: personagem, titulo: "Melchior", sub: "biotipo", d: "Biotipo (Drive: concept dos personagens/melchior)"}
