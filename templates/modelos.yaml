@@ -69,6 +69,9 @@ texturas_mestre:         # imagem sangrada sobre o fundo do mestre (arquivos em 
 # Modelos. box = [x0, y0, x1, y1] (página direita). Elementos:
 #   caixa (moldura branca) · imagem (quadro vazio + direcional) · texto (estilo + conteúdo)
 #   tabela (área reservada para a tabela HTML vinda da planilha)
+# corpo: true = quadro de texto corrido. Se a página do plano tiver `texto: <arquivo>` + `paragrafos: "1" | "2-"`,
+#   o texto original (cadernos/<caderno>/textos/<arquivo>.md, intocado) corre por todos os quadros com a mesma
+#   chave, na ordem das páginas — quadros encadeados no InDesign.
 # {titulo}, {sub}, {d} = parâmetros da página no plano do caderno.
 modelos:
   abertura:              # par de páginas; TdS 154–155 (a imagem traz o título)
@@ -82,17 +85,17 @@ modelos:
     elementos:
       - {tipo: caixa,  box: [35.9, 91.3, 184.4, 212.8]}
       - {tipo: texto,  box: [35.9, 100.9, 184.4, 122.0], estilo: Titulo-Caixa, alinhamento: centro, conteudo: "{titulo}"}
-      - {tipo: texto,  box: [46.7, 128.4, 177.5, 203.2], estilo: Texto-Branco, conteudo: "{d}"}
+      - {tipo: texto,  box: [46.7, 128.4, 177.5, 203.2], estilo: Texto-Branco, conteudo: "{d}", corpo: true}
 
   texto:                 # TdS 157 — página inteira de texto
     mestre: A-Claro
     elementos:
-      - {tipo: texto,  box: [24.9, 21.1, 195.0, 274.2], estilo: Texto, conteudo: "{d}"}
+      - {tipo: texto,  box: [24.9, 21.1, 195.0, 274.2], estilo: Texto, conteudo: "{d}", corpo: true}
 
   texto_imagem:          # TdS 158/159 — texto + imagem + legenda
     mestre: A-Claro
     elementos:
-      - {tipo: texto,  box: [46.8, 62.5, 195.0, 146.1], estilo: Texto, conteudo: "{d}"}
+      - {tipo: texto,  box: [46.8, 62.5, 195.0, 146.1], estilo: Texto, conteudo: "{d}", corpo: true}
       - {tipo: imagem, box: [46.8, 152.0, 195.0, 250.0], d: "Imagem de referência"}
       - {tipo: texto,  box: [46.8, 256.0, 195.0, 262.0], estilo: Legenda, conteudo: "(1) Legenda — autor/obra (ano)"}
 

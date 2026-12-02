@@ -67,13 +67,10 @@
      203.2
     ],
     "estilo": "Texto-Branco",
-    "conteudo": "[TEXTO] Abertura do Conceito de Arte — colar do original",
-    "paragrafos": [
-     [
-      "[TEXTO] Abertura do Conceito de Arte — colar do original",
-      "Texto-Branco"
-     ]
-    ]
+    "conteudo": "",
+    "corpo": true,
+    "historia": "conceito_arte:1",
+    "paragrafos": []
    }
   ]
  },
@@ -92,65 +89,32 @@
      274.2
     ],
     "estilo": "Texto",
-    "conteudo": "[TEXTO] Conceito de Arte (continuação) — colar do original",
-    "paragrafos": [
-     [
-      "[TEXTO] Conceito de Arte (continuação) — colar do original",
-      "Texto"
-     ]
-    ]
+    "conteudo": "",
+    "corpo": true,
+    "historia": "conceito_arte:2-",
+    "paragrafos": []
    }
   ]
  },
  {
   "numero": 146,
   "lado": "esquerda",
-  "modelo": "texto_imagem",
+  "modelo": "texto",
   "mestre": "A-Claro",
   "elementos": [
    {
     "tipo": "texto",
     "box": [
      15.0,
-     62.5,
-     163.2,
-     146.1
+     21.1,
+     185.1,
+     274.2
     ],
     "estilo": "Texto",
-    "conteudo": "[TEXTO] Conceito de Arte (continuação)",
-    "paragrafos": [
-     [
-      "[TEXTO] Conceito de Arte (continuação)",
-      "Texto"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     15.0,
-     152.0,
-     163.2,
-     250.0
-    ],
-    "d": "Imagem de referência"
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     15.0,
-     256.0,
-     163.2,
-     262.0
-    ],
-    "estilo": "Legenda",
-    "conteudo": "(1) Legenda — autor/obra (ano)",
-    "paragrafos": [
-     [
-      "(1) Legenda — autor/obra (ano)",
-      "Legenda"
-     ]
-    ]
+    "conteudo": "",
+    "corpo": true,
+    "historia": "conceito_arte:2-",
+    "paragrafos": []
    }
   ]
  },
@@ -169,13 +133,10 @@
      146.1
     ],
     "estilo": "Texto",
-    "conteudo": "[TEXTO] Conceito de Arte (fim)",
-    "paragrafos": [
-     [
-      "[TEXTO] Conceito de Arte (fim)",
-      "Texto"
-     ]
-    ]
+    "conteudo": "",
+    "corpo": true,
+    "historia": "conceito_arte:2-",
+    "paragrafos": []
    },
    {
     "tipo": "imagem",
@@ -1627,13 +1588,10 @@
      203.2
     ],
     "estilo": "Texto-Branco",
-    "conteudo": "[TEXTO] Conceito de figurino e maquiagem — colar do original",
-    "paragrafos": [
-     [
-      "[TEXTO] Conceito de figurino e maquiagem — colar do original",
-      "Texto-Branco"
-     ]
-    ]
+    "conteudo": "",
+    "corpo": true,
+    "historia": "figurino:1",
+    "paragrafos": []
    }
   ]
  },
@@ -1652,18 +1610,86 @@
      274.2
     ],
     "estilo": "Texto",
-    "conteudo": "[TEXTO] Conceito de figurino e maquiagem (continuação)",
+    "conteudo": "",
+    "corpo": true,
+    "historia": "figurino:2-",
+    "paragrafos": []
+   }
+  ]
+ },
+ {
+  "numero": 172,
+  "lado": "esquerda",
+  "modelo": "texto",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "texto",
+    "box": [
+     15.0,
+     21.1,
+     185.1,
+     274.2
+    ],
+    "estilo": "Texto",
+    "conteudo": "",
+    "corpo": true,
+    "historia": "figurino:2-",
+    "paragrafos": []
+   }
+  ]
+ },
+ {
+  "numero": 173,
+  "lado": "direita",
+  "modelo": "texto_imagem",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "texto",
+    "box": [
+     46.8,
+     62.5,
+     195.0,
+     146.1
+    ],
+    "estilo": "Texto",
+    "conteudo": "",
+    "corpo": true,
+    "historia": "figurino:2-",
+    "paragrafos": []
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     46.8,
+     152.0,
+     195.0,
+     250.0
+    ],
+    "d": "Imagem de referência"
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     46.8,
+     256.0,
+     195.0,
+     262.0
+    ],
+    "estilo": "Legenda",
+    "conteudo": "(1) Legenda — autor/obra (ano)",
     "paragrafos": [
      [
-      "[TEXTO] Conceito de figurino e maquiagem (continuação)",
-      "Texto"
+      "(1) Legenda — autor/obra (ano)",
+      "Legenda"
      ]
     ]
    }
   ]
  },
  {
-  "numero": 172,
+  "numero": 174,
   "lado": "esquerda",
   "modelo": "moodboard",
   "mestre": "B-Mundo",
@@ -1774,7 +1800,7 @@
   ]
  },
  {
-  "numero": 173,
+  "numero": 175,
   "lado": "direita",
   "modelo": "titulo_imagens_topo",
   "mestre": "A-Claro",
@@ -1841,7 +1867,7 @@
   ]
  },
  {
-  "numero": 174,
+  "numero": 176,
   "lado": "esquerda",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -1877,7 +1903,7 @@
   ]
  },
  {
-  "numero": 175,
+  "numero": 177,
   "lado": "direita",
   "modelo": "moodboard",
   "mestre": "B-Mundo",
@@ -1983,7 +2009,7 @@
   ]
  },
  {
-  "numero": 176,
+  "numero": 178,
   "lado": "esquerda",
   "modelo": "moodboard",
   "mestre": "B-Mundo",
@@ -2089,7 +2115,7 @@
   ]
  },
  {
-  "numero": 177,
+  "numero": 179,
   "lado": "direita",
   "modelo": "titulo_imagens_topo",
   "mestre": "A-Claro",
@@ -2152,7 +2178,7 @@
   ]
  },
  {
-  "numero": 178,
+  "numero": 180,
   "lado": "esquerda",
   "modelo": "titulo_imagens_topo",
   "mestre": "A-Claro",
@@ -2215,7 +2241,7 @@
   ]
  },
  {
-  "numero": 179,
+  "numero": 181,
   "lado": "direita",
   "modelo": "tabela",
   "mestre": "A-Claro",
@@ -2251,7 +2277,7 @@
   ]
  },
  {
-  "numero": 180,
+  "numero": 182,
   "lado": "esquerda",
   "modelo": "tabela",
   "mestre": "A-Claro",
@@ -2287,7 +2313,7 @@
   ]
  },
  {
-  "numero": 181,
+  "numero": 183,
   "lado": "direita",
   "modelo": "tabela",
   "mestre": "A-Claro",
@@ -2323,7 +2349,7 @@
   ]
  },
  {
-  "numero": 182,
+  "numero": 184,
   "lado": "esquerda",
   "modelo": "tabela",
   "mestre": "A-Claro",
@@ -2359,7 +2385,7 @@
   ]
  },
  {
-  "numero": 183,
+  "numero": 185,
   "lado": "direita",
   "modelo": "equipe",
   "mestre": "B-Mundo",

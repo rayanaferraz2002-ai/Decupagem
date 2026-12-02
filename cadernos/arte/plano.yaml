@@ -6,10 +6,10 @@ caderno: arte
 primeira_pagina: 142        # pp. 142–226 no PDF antigo; par → abre em página esquerda
 paginas:
   - {modelo: abertura, d: "CAPA DO CADERNO DE ARTE — par de páginas pronto (1.png + 2.png). Crédito: por Mariana Pastore e Rosa Albergaria"}
-  - {modelo: caixa_texto, titulo: "CONCEITO DE ARTE", d: "[TEXTO] Abertura do Conceito de Arte — colar do original"}
-  - {modelo: texto, d: "[TEXTO] Conceito de Arte (continuação) — colar do original"}
-  - {modelo: texto_imagem, d: "[TEXTO] Conceito de Arte (continuação)"}
-  - {modelo: texto_imagem, d: "[TEXTO] Conceito de Arte (fim)"}
+  - {modelo: caixa_texto, titulo: "CONCEITO DE ARTE", texto: conceito_arte, paragrafos: "1"}
+  - {modelo: texto, texto: conceito_arte, paragrafos: "2-"}
+  - {modelo: texto, texto: conceito_arte, paragrafos: "2-"}
+  - {modelo: texto_imagem, texto: conceito_arte, paragrafos: "2-"}
   - {modelo: moodboard, titulo: "MOODBOARD", sub: "[tema/ato]", d: "Moodboard"}
   - {modelo: moodboard, titulo: "MOODBOARD", sub: "[tema/ato]", d: "Moodboard"}
   - {modelo: abertura_secao, titulo: "CONCEPT DOS", sub: "PERSONAGENS", d: "Foto/still de abertura — par de páginas"}
@@ -32,8 +32,10 @@ paginas:
   - {modelo: cartela, d: "[CORES] Amostras da cartela + código HEX (Work Sans 12)"}
   - {modelo: tabela, titulo: "MEMORIAL DESCRITIVO", d: "[TABELA HTML] Memorial descritivo do ambiente — da planilha"}
   - {modelo: abertura_pagina, titulo: "FIGURINO", d: "Foto sangrada de abertura"}
-  - {modelo: caixa_texto, titulo: "CONCEITO DE FIGURINO", d: "[TEXTO] Conceito de figurino e maquiagem — colar do original"}
-  - {modelo: texto, d: "[TEXTO] Conceito de figurino e maquiagem (continuação)"}
+  - {modelo: caixa_texto, titulo: "CONCEITO DE FIGURINO", texto: figurino, paragrafos: "1"}
+  - {modelo: texto, texto: figurino, paragrafos: "2-"}
+  - {modelo: texto, texto: figurino, paragrafos: "2-"}
+  - {modelo: texto_imagem, texto: figurino, paragrafos: "2-"}
   - {modelo: moodboard, titulo: "MOODBOARD", sub: "figurino", d: "Drive: figurino/moodboard/Moodboards figurino - Melchior.pdf"}
   # bloco de figurino — duplicar para cada personagem
   - {modelo: titulo_imagens_topo, sobre: "DESENHO DE FIGURINO", titulo: "MELCHIOR", d: "Desenho de figurino"}

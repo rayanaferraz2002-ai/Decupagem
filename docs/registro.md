@@ -38,3 +38,12 @@
 - `patterns/texturas/textura-papel-amassado.jpg` → fundo do mestre A-Claro (`links/papel.jpg`, girada para retrato).
 - `patterns/texturas/textura-imagem-concreto.jpg` → "textura na imagem toda": uso a confirmar (sobreposição nas fotos? modo de mesclagem?).
 - Ambas 2000×1333 px → ~155–165 ppi em A4+sangria: **abaixo dos 300 ppi** da gráfica. Pedir versões maiores.
+
+## 2026-12-02 — Textos do Caderno de Arte (Google Doc "CONCEITO DE FIGURINO")
+- Exportado verbatim → `cadernos/arte/textos/_original_doc.md`; separado em `conceito_arte.md` (6 parágrafos, 725 palavras)
+  e `figurino.md` (10 parágrafos, 835 palavras). Conferido: texto idêntico ao original (só quebras de bloco).
+- `*itálico*` do Doc (títulos de obras) vira Italic no InDesign (GREP), sem alterar o texto.
+- Diagramação: 1º parágrafo na caixa de cor; demais correm em quadros encadeados. Conceito de Arte pp. 144–147,
+  Figurino pp. 172–175. Páginas ajustadas para caber (plano: 44 pp, 142–185). Gerador avisa se sobrar texto.
+- Pastas do Drive "melchior" (personagem), "produção de arte" (ambiente) e "cartela de cores": vazias para o conector.
+- Textura de concreto: Rayana pediu para deixar sem por enquanto.

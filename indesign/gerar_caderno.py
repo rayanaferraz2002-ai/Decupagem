@@ -34,6 +34,17 @@ def espelhar(box):
     return [W - x1, y0, W - x0, y1]
 
 
+HIST = {}  # chave -> {"paras": [...], "estilo": ...}  (texto original, intocado)
+
+
+def paragrafos_do_texto(nome, faixa):
+    ps = [p.strip() for p in (RAIZ / f"cadernos/{CAD}/textos/{nome}.md").read_text(encoding="utf-8").split("\n\n") if p.strip()]
+    a, _, b = str(faixa).partition("-")
+    ini = int(a) - 1
+    fim = (int(b) if b else len(ps)) if "-" in str(faixa) else ini + 1
+    return ps[ini:fim]
+
+
 def resolver():
     paginas, n = [], P["primeira_pagina"]
     for item in P["paginas"]:
@@ -58,6 +69,12 @@ def resolver():
                 for c in ("conteudo", "d"):
                     if c in e:
                         e[c] = preencher(e[c], item)
+                if e["tipo"] == "texto" and e.get("corpo") and item.get("texto"):
+                    chave = f"{item['texto']}:{item.get('paragrafos', '1-')}"
+                    e["historia"] = chave
+                    HIST.setdefault(chave, {"paras": paragrafos_do_texto(item["texto"], item.get("paragrafos", "1-")),
+                                            "estilo": e["estilo"]})
+                    e["conteudo"] = ""
                 if e["tipo"] == "texto":  # parágrafos (texto, estilo); parâmetro vazio = parágrafo some
                     ests = e.pop("estilos", None) or [e.get("estilo")] * len(e["conteudo"].split("\r"))
                     e["paragrafos"] = [[t, s] for t, s in zip(e["conteudo"].split("\r"), ests) if t.strip()]
@@ -76,7 +93,7 @@ def jsx():
     cores = {k: v["rgb"] for k, v in M["cores"].items()}
     dados = {"paginas": PAGS, "estilos": estilos, "cores": cores, "mestres": M["paginas_mestre"], "texturas": M.get("texturas_mestre", {}),
              "folio": M["folio"], "traco": M["caixa_traco_pt"], "W": W, "H": H,
-             "sangria": M["pagina"]["sangria"], "primeira": P["primeira_pagina"], "caderno": CAD}
+             "sangria": M["pagina"]["sangria"], "primeira": P["primeira_pagina"], "caderno": CAD, "historias": HIST}
     return "// Gerado por indesign/gerar_caderno.py — NÃO editar à mão; edite modelos.yaml / plano.yaml.\n" \
         "// Uso: InDesign > Janela > Utilitários > Scripts > clique duplo. Salva o .indd ao lado deste arquivo.\n" \
         "#target indesign\n" \
@@ -177,6 +194,7 @@ JSX_CORPO = r'''
     t.textFramePreferences.verticalJustification = VerticalJustification.CENTER_ALIGN;
     t.textFramePreferences.firstBaselineOffset = FirstBaseline.ASCENT_OFFSET;
   }
+  var QUADROS = {};
   for (var i = 0; i < D.paginas.length; i++) {
     var P = D.paginas[i], pg = doc.pages[i];
     pg.appliedMaster = doc.masterSpreads.itemByName(P.mestre);
@@ -196,6 +214,12 @@ JSX_CORPO = r'''
                                     strokeColor: cor("Mundo-Cor"), strokeWeight: "0.5pt"});
         r2.label = E.d;
         direcional(pg, E.box, ox, E.d);
+      } else if (E.tipo == "texto" && E.historia) {
+        var th = pg.textFrames.add({geometricBounds: gb(E.box, ox), itemLayer: lCont});
+        th.textFramePreferences.insetSpacing = [0, 0, 0, 0];
+        th.textFramePreferences.firstBaselineOffset = FirstBaseline.CAP_HEIGHT;
+        if (!QUADROS[E.historia]) QUADROS[E.historia] = [];
+        QUADROS[E.historia].push(th);
       } else if (E.tipo == "texto") {
         if (E.fundo) pg.rectangles.add({geometricBounds: gb(E.fundo_box, ox), itemLayer: lCont,
                                         fillColor: cor(E.fundo), strokeWeight: 0});
@@ -211,7 +235,24 @@ JSX_CORPO = r'''
       }
     }
   }
+  // textos originais: encadeia os quadros de cada história e aplica o estilo
+  var estouro = [];
+  for (var h in QUADROS) {
+    var qs = QUADROS[h];
+    for (var q = 1; q < qs.length; q++) qs[q - 1].nextTextFrame = qs[q];
+    qs[0].parentStory.contents = D.historias[h].paras.join("\r");
+    qs[0].parentStory.paragraphs.everyItem().appliedParagraphStyle = doc.paragraphStyles.itemByName(D.historias[h].estilo);
+    if (qs[qs.length - 1].overflows) estouro.push(h);
+  }
+  // *itálico* do original (títulos de obras) -> Italic, sem os asteriscos
+  app.findGrepPreferences = app.changeGrepPreferences = NothingEnum.NOTHING;
+  app.findGrepPreferences.findWhat = "\\*([^*\\r]+)\\*";
+  app.changeGrepPreferences.changeTo = "$1";
+  app.changeGrepPreferences.fontStyle = "Italic";
+  doc.changeGrep();
+  app.findGrepPreferences = app.changeGrepPreferences = NothingEnum.NOTHING;
   app.scriptPreferences.userInteractionLevel = UserInteractionLevels.INTERACT_WITH_ALL;
+  if (estouro.length) alert("ATENÇÃO: texto sobrando (overset) em: " + estouro.join(", "));
   var f = File(File($.fileName).parent + "/Melchior_" + D.caderno + "_rascunho.indd");
   doc.save(f);
   app.open(f);
@@ -290,7 +331,45 @@ def rect(c, box, fill=None, stroke=None, lw=0.5, dash=None):
     c.setDash()
 
 
+def fluxo():
+    """Distribui cada história pelos quadros encadeados (ordem das páginas). Devolve {(pág, idx): linhas}, sobras."""
+    quadros = {}
+    for pi, pg in enumerate(PAGS):
+        for ei, e in enumerate(pg["elementos"]):
+            if e.get("historia"):
+                quadros.setdefault(e["historia"], []).append((pi, ei, e["box"]))
+    saida, sobra = {}, {}
+    for h, qs in quadros.items():
+        st = M["estilos"][HIST[h]["estilo"]]
+        fonte, corpo, lead = f"{st['fonte']}/{st['estilo']}", st["corpo"], st["entrelinha"]
+        fila = []  # palavras com marca de fim de parágrafo
+        for p in HIST[h]["paras"]:
+            ws = p.replace("*", "").split()
+            fila += [(w, i == len(ws) - 1) for i, w in enumerate(ws)]
+        face = pdfmetrics.getFont(fonte).face
+        cap = (face.capHeight or face.ascent * 0.7) / 1000 * corpo
+        for pi, ei, (x0, y0, x1, y1) in qs:
+            cabe = int(((y1 - y0) * mm - cap) // lead) + 1
+            larg, linhas = (x1 - x0) * mm, []
+            while fila and len(linhas) < cabe:
+                atual = ""
+                while fila:
+                    w, fimp = fila[0]
+                    t = (atual + " " + w).strip()
+                    if atual and pdfmetrics.stringWidth(t, fonte, corpo) > larg:
+                        break
+                    atual = t
+                    fila.pop(0)
+                    if fimp:
+                        break
+                linhas.append(atual)
+            saida[(pi, ei)] = linhas
+        sobra[h] = len(fila)
+    return saida, sobra
+
+
 def previa(destino):
+    FLUXO, SOBRA = fluxo()
     c = canvas.Canvas(str(destino), pagesize=(W * mm, H * mm))
     c.setTitle(f"Melchior — Caderno de {CAD.title()} — RASCUNHO")
     spread_els = {}
@@ -324,6 +403,9 @@ def previa(destino):
             elif e["tipo"] == "tabela":
                 rect(c, b, stroke=RGB["Mundo-Cor"], lw=0.5, dash=[3, 2])
                 desenha_texto(c, b, e["d"], "Direcional", centro_v=True)
+            elif e["tipo"] == "texto" and e.get("historia"):
+                ei = pg["elementos"].index(next(x for x in pg["elementos"] if x.get("historia") == e["historia"] and x["box"] == e["box"]))
+                desenha_texto(c, b, None, None, paragrafos=[[li, HIST[e["historia"]]["estilo"]] for li in FLUXO.get((i, ei), [])])
             elif e["tipo"] == "texto":
                 if e.get("fundo"):
                     rect(c, e["fundo_box"], fill=RGB[e["fundo"]])
@@ -339,6 +421,7 @@ def previa(destino):
         c.drawString(4 * mm, (H - 4) * mm, f"RASCUNHO · {pg['modelo']} · mestre {pg['mestre']}")
         c.showPage()
     c.save()
+    return SOBRA
 
 
 if __name__ == "__main__":
@@ -347,5 +430,7 @@ if __name__ == "__main__":
     (out / "montar-caderno.jsx").write_text(jsx(), encoding="utf-8")
     (out / "dados" / f"{CAD}.json").write_text(json.dumps(PAGS, ensure_ascii=False, indent=1), encoding="utf-8")
     (RAIZ / "saida").mkdir(exist_ok=True)
-    previa(RAIZ / "saida" / f"{CAD}_rascunho.pdf")
+    sobra = previa(RAIZ / "saida" / f"{CAD}_rascunho.pdf")
+    for h, n in sobra.items():
+        print(f"texto {h}: " + ("cabe" if not n else f"SOBRAM {n} palavras"))
     print(f"{len(PAGS)} páginas ({PAGS[0]['numero']}–{PAGS[-1]['numero']})")

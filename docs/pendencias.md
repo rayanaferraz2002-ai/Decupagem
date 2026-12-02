@@ -1,8 +1,8 @@
 # Pendências (atualizado 02/12/2026)
 
 ## Bloqueiam a versão final do Caderno de Arte
-- [ ] Textos originais do Caderno de Arte (conceito de arte, figurino, elemento específico…)
-- [ ] Imagens: concepts dos personagens, referências, desenhos de produção, plantas, props (pastas do Drive vazias, só há o moodboard de figurino)
+- [ ] Textos que faltam: elemento específico, legendas/créditos, equipe (Conceito de Arte e Figurino ✓)
+- [ ] Imagens: pastas melchior / produção de arte / cartela de cores aparecem VAZIAS no conector → conferir compartilhamento ou anexar aqui
 - [ ] Planilhas Excel das tabelas (espaços e ambientes, memoriais, tabela geral, mapa da arte, orçamento)
 - [ ] Lista de personagens e ambientes → duplicar blocos no plano
 - [ ] Equipe de arte (nomes e funções)
@@ -13,7 +13,7 @@
 - [ ] Corpo dos títulos em Gladly Mailed (hoje = corpos do TdS; ajustar com a fonte real)
 - [ ] Entrelinha do texto em Alegreya: 12/25 (TdS) ou 12/18 (amostra em saida/)
 - [ ] Folio e equipe: manter Work Sans ou passar para Alegreya
-- [ ] Textura de concreto: onde entra (sobre as fotos? página toda?)
+- [x] Textura de concreto: sem por enquanto (02/12)
 - [ ] Texturas em alta (≥ 2598×3626 px); hoje ~157 ppi
 
 ## Testes no computador da Rayana
