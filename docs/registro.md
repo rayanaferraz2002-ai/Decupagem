@@ -79,3 +79,10 @@
 - Créditos copiados literalmente da prancha para as legendas. Frases da prancha ("Rosto de criança, atividades de adulto", "Doçura e dureza que coexistem", "Introspecção contemplativa", "Dinâmicas de amizade adolescente", "Corpo aflito, um pouco deprimido", "Se movimenta de forma ansiosa e jovial") ainda SEM lugar nos modelos.
 - Sobraram (modelos têm menos quadros): biotipo 4, lifestyle 2, body language 4, signo plástico/aplicação 6 (5 recortes com transparência).
 - Modelo titulo_imagens: legenda ganhou altura até a base da imagem 4 (créditos longos). Legendas viraram parâmetro `{legenda|padrão}`.
+
+## 02/12 — personagens Moritz e Mascarada (Drive: Moritz.pdf 7,6 MB, Mascarada.pdf 5,4 MB → refs/drive/)
+- Rayana: ok deixar fotos de fora; frases das pranchas entram "como rascunho"; Elemento Específico sai do livro.
+- Bloco do personagem = 4 pp (biotipo · life style · body language · signo plástico) × Melchior, Moritz, Mascarada (pp. 148–159).
+- Imagens recortadas como nas pranchas (render 300 dpi) ou extraídas cruas → `links/imagens/moritz_*`, `mascarada_*`. Créditos e frases copiados literalmente (inclusive grafias do original).
+- Novo estilo Anotacao/Anotacao-Branca (Gladly Mailed 20/22) — SEM MEDIDA, pendência. Campo `{notas}` em personagem, titulo_imagens, titulo_imagens_topo.
+- Caderno: 45 pp (142–186).

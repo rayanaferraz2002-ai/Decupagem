@@ -33,3 +33,4 @@
 - Textura do verde em alta (≥ 2598×3626 px); hoje ~120 ppi.
 - Moodboards figurino - Melchior.pdf: passa do limite de 10 MB do conector — mandar aqui no chat ou em partes.
 - Imagens dos personagens, ambientes, desenhos de produção, cartelas e planilhas: pastas vazias para o conector.
+- Estilo Anotacao (Gladly Mailed 20/22) para as frases-rascunho: corpo sem medida — confirmar.
