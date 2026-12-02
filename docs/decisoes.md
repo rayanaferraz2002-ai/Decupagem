@@ -27,3 +27,9 @@ Leitura do moodboard (referência visual; não são valores de modelo, nada entr
 
 ## 2026-12-02 — Legendas em Alegreya
 - Rayana: legendas também em Alegreya (Italic), mantendo o tamanho 9/10,8 pt.
+
+## 2026-12-02 — Sem molduras
+- Rayana: retirar os retângulos em volta dos textos e das imagens. Removidas as molduras brancas (`tipo: caixa`) de todos
+  os modelos (caixa_texto, moodboard, personagem, elemento, equipe). Quadros de imagem já eram sem contorno.
+- Área das tabelas: contorno passou para a camada Direcionais (não imprime).
+- Mantido: fundo branco atrás do título do desenho de produção (do TdS) — confirmar se também sai.

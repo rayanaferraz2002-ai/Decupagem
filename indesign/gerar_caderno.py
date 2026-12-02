@@ -210,7 +210,7 @@ JSX_CORPO = r'''
         r.label = E.d;
         direcional(pg, E.box, ox, "[IMAGEM] " + E.d);
       } else if (E.tipo == "tabela") {
-        var r2 = pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: lCont, fillColor: "None",
+        var r2 = pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: lDir, fillColor: "None",  // só marca a área; não imprime
                                     strokeColor: cor("Mundo-Cor"), strokeWeight: "0.5pt"});
         r2.label = E.d;
         direcional(pg, E.box, ox, E.d);
@@ -392,7 +392,7 @@ def previa(destino):
         for e in [e for e in els if e["tipo"] == "imagem"] + [e for e in els if e["tipo"] != "imagem"]:
             b = e["box"]
             if e["tipo"] == "imagem":
-                rect(c, b, fill=(0.80, 0.80, 0.80), stroke=(0.55, 0.55, 0.55), lw=0.4)
+                rect(c, b, fill=(0.80, 0.80, 0.80))
                 c.setStrokeColorRGB(0.6, 0.6, 0.6)
                 c.line(b[0] * mm, (H - b[1]) * mm, b[2] * mm, (H - b[3]) * mm)
                 c.line(b[0] * mm, (H - b[3]) * mm, b[2] * mm, (H - b[1]) * mm)

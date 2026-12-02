@@ -32,15 +32,6 @@
   "mestre": "B-Mundo",
   "elementos": [
    {
-    "tipo": "caixa",
-    "box": [
-     25.599999999999994,
-     91.3,
-     174.1,
-     212.8
-    ]
-   },
-   {
     "tipo": "texto",
     "box": [
      25.599999999999994,
@@ -174,15 +165,6 @@
   "mestre": "B-Mundo",
   "elementos": [
    {
-    "tipo": "caixa",
-    "box": [
-     9.699999999999989,
-     25.2,
-     190.3,
-     276.8
-    ]
-   },
-   {
     "tipo": "texto",
     "box": [
      15.0,
@@ -284,15 +266,6 @@
   "modelo": "moodboard",
   "mestre": "B-Mundo",
   "elementos": [
-   {
-    "tipo": "caixa",
-    "box": [
-     19.7,
-     25.2,
-     200.3,
-     276.8
-    ]
-   },
    {
     "tipo": "texto",
     "box": [
@@ -457,15 +430,6 @@
   "modelo": "personagem",
   "mestre": "B-Mundo",
   "elementos": [
-   {
-    "tipo": "caixa",
-    "box": [
-     15.199999999999989,
-     20.2,
-     150.8,
-     274.8
-    ]
-   },
    {
     "tipo": "texto",
     "box": [
@@ -799,15 +763,6 @@
     ]
    },
    {
-    "tipo": "caixa",
-    "box": [
-     15.0,
-     95.3,
-     194.8,
-     232.5
-    ]
-   },
-   {
     "tipo": "imagem",
     "box": [
      104.5,
@@ -835,15 +790,6 @@
   "modelo": "personagem",
   "mestre": "B-Mundo",
   "elementos": [
-   {
-    "tipo": "caixa",
-    "box": [
-     59.2,
-     20.2,
-     194.8,
-     274.8
-    ]
-   },
    {
     "tipo": "texto",
     "box": [
@@ -1111,15 +1057,6 @@
     ]
    },
    {
-    "tipo": "caixa",
-    "box": [
-     15.0,
-     95.3,
-     194.8,
-     232.5
-    ]
-   },
-   {
     "tipo": "imagem",
     "box": [
      104.5,
@@ -1179,15 +1116,6 @@
       "de locação",
       "Texto-Branco"
      ]
-    ]
-   },
-   {
-    "tipo": "caixa",
-    "box": [
-     15.2,
-     95.3,
-     195.0,
-     232.5
     ]
    },
    {
@@ -1553,15 +1481,6 @@
   "mestre": "B-Mundo",
   "elementos": [
    {
-    "tipo": "caixa",
-    "box": [
-     25.599999999999994,
-     91.3,
-     174.1,
-     212.8
-    ]
-   },
-   {
     "tipo": "texto",
     "box": [
      25.599999999999994,
@@ -1694,15 +1613,6 @@
   "modelo": "moodboard",
   "mestre": "B-Mundo",
   "elementos": [
-   {
-    "tipo": "caixa",
-    "box": [
-     9.699999999999989,
-     25.2,
-     190.3,
-     276.8
-    ]
-   },
    {
     "tipo": "texto",
     "box": [
@@ -1909,15 +1819,6 @@
   "mestre": "B-Mundo",
   "elementos": [
    {
-    "tipo": "caixa",
-    "box": [
-     19.7,
-     25.2,
-     200.3,
-     276.8
-    ]
-   },
-   {
     "tipo": "texto",
     "box": [
      112.1,
@@ -2014,15 +1915,6 @@
   "modelo": "moodboard",
   "mestre": "B-Mundo",
   "elementos": [
-   {
-    "tipo": "caixa",
-    "box": [
-     9.699999999999989,
-     25.2,
-     190.3,
-     276.8
-    ]
-   },
    {
     "tipo": "texto",
     "box": [
@@ -2390,15 +2282,6 @@
   "modelo": "equipe",
   "mestre": "B-Mundo",
   "elementos": [
-   {
-    "tipo": "caixa",
-    "box": [
-     36.2,
-     68.2,
-     184.1,
-     224.3
-    ]
-   },
    {
     "tipo": "texto",
     "box": [

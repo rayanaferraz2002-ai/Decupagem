@@ -57,7 +57,7 @@ estilos:                 # corpo/entrelinha em pt — MEDIDOS no TdS
   Folio:             {fonte: Work Sans,  estilo: Regular, corpo: 14, entrelinha: 14, cor: Black}
   Direcional:        {fonte: Work Sans,  estilo: Regular, corpo: 10, entrelinha: 12, cor: Direcional, alinhamento: centro}
 
-caixa_traco_pt: 1.08    # MEDIDO a 600 dpi: moldura branca das páginas de cor
+caixa_traco_pt: 1.08    # MEDIDO no TdS; molduras RETIRADAS do Melchior a pedido da Rayana (02/12) — sem uso nos modelos
 
 paginas_mestre:          # fundo de cada mestre (o folio entra em todas)
   A-Claro: Fundo-Claro
@@ -83,7 +83,6 @@ modelos:
   caixa_texto:           # TdS 156 "Conceito de Arte"
     mestre: B-Mundo
     elementos:
-      - {tipo: caixa,  box: [35.9, 91.3, 184.4, 212.8]}
       - {tipo: texto,  box: [35.9, 100.9, 184.4, 122.0], estilo: Titulo-Caixa, alinhamento: centro, conteudo: "{titulo}"}
       - {tipo: texto,  box: [46.7, 128.4, 177.5, 203.2], estilo: Texto-Branco, conteudo: "{d}", corpo: true}
 
@@ -102,7 +101,6 @@ modelos:
   moodboard:             # TdS 160 — página de cor, moldura, 6 imagens
     mestre: B-Mundo
     elementos:
-      - {tipo: caixa,  box: [19.7, 25.2, 200.3, 276.8]}
       - {tipo: texto,  box: [112.1, 29.9, 195.0, 51.0], estilo: Titulo-Caixa, conteudo: "{titulo}"}   # sobre a coluna que começa em 62 mm
       - {tipo: texto,  box: [112.1, 51.1, 195.0, 58.1], estilo: Subtitulo, conteudo: "{sub}"}
       - {tipo: imagem, box: [24.5, 31.1, 108.2, 149.7], d: "{d} 1"}
@@ -129,7 +127,6 @@ modelos:
   personagem:            # TdS 164 — personagem: nome, biotipo, 3 imagens, legendas
     mestre: B-Mundo
     elementos:
-      - {tipo: caixa,  box: [59.2, 20.2, 194.8, 274.8]}
       - {tipo: texto,  box: [64.1, 24.1, 189.7, 45.3], estilo: Titulo-Caixa, conteudo: "{titulo}"}
       - {tipo: texto,  box: [64.1, 37.4, 189.7, 44.4], estilo: Subtitulo, alinhamento: direita, conteudo: "{sub}"}
       - {tipo: imagem, box: [63.7, 45.3, 190.1, 110.9], d: "{d} 1"}
@@ -161,7 +158,6 @@ modelos:
     elementos:
       - {tipo: texto,  box: [15.0, 62.1, 195.0, 83.3], estilo: Titulo-Caixa, conteudo: "{titulo}"}
       - {tipo: texto,  box: [15.0, 86.1, 120.4, 92.0], estilo: Texto-Branco, conteudo: "{sub}"}
-      - {tipo: caixa,  box: [15.2, 95.3, 195.0, 232.5]}
       - {tipo: imagem, box: [21.2, 100.7, 105.5, 227.1], d: "{d} 1"}
       - {tipo: imagem, box: [111.7, 101.0, 189.0, 226.8], d: "{d} 2"}
 
@@ -188,6 +184,5 @@ modelos:
   equipe:                # TdS 306 "Equipe de Arte"
     mestre: B-Mundo
     elementos:
-      - {tipo: caixa,  box: [36.2, 68.2, 184.1, 224.3]}
       - {tipo: texto,  box: [36.2, 75.2, 184.1, 96.3], estilo: Titulo-Caixa, alinhamento: centro, conteudo: "{titulo}"}
       - {tipo: texto,  box: [46.0, 102.6, 174.0, 216.3], estilo: Equipe-Funcao, conteudo: "{d}"}
