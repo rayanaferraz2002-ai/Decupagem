@@ -13,3 +13,4 @@
 - [ ] Textos, imagens e planilhas do Caderno de Arte (pastas do Drive vazias, exceto moodboard de figurino)
 - [ ] Testar `montar-caderno.jsx` no InDesign da Rayana
 - [ ] Texturas em alta (≥ 2598×3626 px) e uso exato da textura de concreto
+- [ ] Corpo dos títulos em Gladly Mailed (medir na fonte real; hoje = corpos do TdS)

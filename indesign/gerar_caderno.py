@@ -226,6 +226,8 @@ F = RAIZ / "fontes"
 for nome, arq in [("Bebas Neue/Regular", "BebasNeue-Regular.ttf"), ("Poiret One/Regular", "PoiretOne-Regular.ttf"),
                   ("Work Sans/Regular", "WorkSans-VF.ttf"), ("Work Sans/Italic", "WorkSans-Italic-VF.ttf")]:
     pdfmetrics.registerFont(TTFont(nome, str(F / arq)))
+for nome, arq in M.get("previa_substituta", {}).items():
+    pdfmetrics.registerFont(TTFont(nome, str(F / arq)))
 RGB = {k: tuple(c / 255 for c in v["rgb"]) for k, v in M["cores"].items()}
 RGB.update({"Paper": (1, 1, 1), "Black": (0, 0, 0)})
 

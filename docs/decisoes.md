@@ -13,3 +13,8 @@ Leitura do moodboard (referência visual; não são valores de modelo, nada entr
 - **Cor:** verdes oliva e musgo, creme e um tom terroso, com pontos de vermelho e laranja.
   Cores predominantes extraídas: #e0dbc6 · #cdc5ae · #fbf9f2 (papéis) · #7b8270 · #9b9763 · #a9ac77 (verdes) · #716556 · #363533.
 - **Para o sistema:** troca a dupla "vermelho e moldura" do Todos os Sons por "papel e colagem". O fundo claro vira uma textura de papel, e a moldura vira um recorte ou uma fita.
+
+## 2026-12-02 — Fonte de títulos: Gladly Mailed Regular (Adobe Fonts)
+- Aplicada em todos os estilos de título (Titulo-Caixa*, Titulo-Fino*, Titulo-Abertura). Corpos ainda os do TdS (60/55/50/40/30).
+- Adobe Fonts não pode ser baixada aqui → prévia usa Caveat (OFL) como substituta; larguras reais podem diferir.
+- Na prévia alguns títulos quebram/estouram ("Conceito de Arte", "Moodboard"): definir corpo real com a fonte ativada.

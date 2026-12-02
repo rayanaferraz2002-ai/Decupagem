@@ -32,19 +32,20 @@ cores:                   # o "mundo" de cada caderno é um swatch: trocar aqui t
   Fundo-Claro: {rgb: [236, 234, 230], origem: "SEM MEDIDA: no TdS o fundo é a imagem 'areia'; cor só de marcação"}
   Direcional:  {rgb: [230, 0, 126],  origem: "marcação de rascunho, camada que não imprime"}
 
-fontes:                  # MEDIDO TdS (pdffonts + corpos por página)
-  titulo_caixa: Bebas Neue
-  titulo_fino: Poiret One
-  texto: Work Sans
+fontes:
+  titulos: Gladly Mailed     # Rayana 02/12: Adobe Fonts, Regular (ativar no Creative Cloud) — corpos ainda os do TdS
+  texto: Work Sans           # TdS — aguardando a fonte de texto do Melchior
+previa_substituta:           # só para a prévia em PDF (Adobe Fonts não pode ser baixada aqui)
+  Gladly Mailed/Regular: Caveat-VF.ttf
 
 estilos:                 # corpo/entrelinha em pt — MEDIDOS no TdS
-  Titulo-Caixa:      {fonte: Bebas Neue, estilo: Regular, corpo: 60, entrelinha: 60, cor: Paper}
-  Titulo-Caixa-Cor:  {fonte: Bebas Neue, estilo: Regular, corpo: 60, entrelinha: 60, cor: Mundo-Cor}
-  Titulo-Caixa-40:   {fonte: Bebas Neue, estilo: Regular, corpo: 40, entrelinha: 40, cor: Mundo-Cor}
-  Titulo-Fino:       {fonte: Poiret One, estilo: Regular, corpo: 55, entrelinha: 55, cor: Mundo-Texto}
-  Titulo-Fino-50:    {fonte: Poiret One, estilo: Regular, corpo: 50, entrelinha: 50, cor: Mundo-Texto}
-  Titulo-Fino-Sobre: {fonte: Poiret One, estilo: Regular, corpo: 30, entrelinha: 30, cor: Mundo-Texto}
-  Titulo-Abertura:   {fonte: Poiret One, estilo: Regular, corpo: 60, entrelinha: 60, cor: Paper}
+  Titulo-Caixa:      {fonte: Gladly Mailed, estilo: Regular, corpo: 60, entrelinha: 60, cor: Paper}
+  Titulo-Caixa-Cor:  {fonte: Gladly Mailed, estilo: Regular, corpo: 60, entrelinha: 60, cor: Mundo-Cor}
+  Titulo-Caixa-40:   {fonte: Gladly Mailed, estilo: Regular, corpo: 40, entrelinha: 40, cor: Mundo-Cor}
+  Titulo-Fino:       {fonte: Gladly Mailed, estilo: Regular, corpo: 55, entrelinha: 55, cor: Mundo-Texto}
+  Titulo-Fino-50:    {fonte: Gladly Mailed, estilo: Regular, corpo: 50, entrelinha: 50, cor: Mundo-Texto}
+  Titulo-Fino-Sobre: {fonte: Gladly Mailed, estilo: Regular, corpo: 30, entrelinha: 30, cor: Mundo-Texto}
+  Titulo-Abertura:   {fonte: Gladly Mailed, estilo: Regular, corpo: 60, entrelinha: 60, cor: Paper}
   Subtitulo:         {fonte: Work Sans,  estilo: Regular, corpo: 20, entrelinha: 24, cor: Paper}
   Texto:             {fonte: Work Sans,  estilo: Regular, corpo: 12, entrelinha: 25, cor: Mundo-Texto, alinhamento: justificado}
   Texto-Branco:      {fonte: Work Sans,  estilo: Regular, corpo: 12, entrelinha: 25, cor: Paper, alinhamento: justificado}
