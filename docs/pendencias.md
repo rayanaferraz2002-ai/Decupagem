@@ -1,16 +1,27 @@
-# Pendências (bloqueiam produção)
-- [ ] Modelos de página (capas, abertura de caderno, texto, imagem+legenda, tabela) → medir margens, folio, fontes, cores, corpo mínimo de tabela
-- [ ] Arquivos de fonte (licenças) usados nos modelos
-- [x] `Todos os Sons` recebido · [ ] `Melchior_V5.pdf`
-- [ ] Link do Google Drive com os originais (quando for a hora)
-- [ ] Escopo detalhado do Caderno de Arte
-- [ ] Formato dos modelos (InDesign .indd/.idml, PDF, imagem?)
+# Pendências (atualizado 02/12/2026)
+
+## Bloqueiam a versão final do Caderno de Arte
+- [ ] Textos originais do Caderno de Arte (conceito de arte, figurino, elemento específico…)
+- [ ] Imagens: concepts dos personagens, referências, desenhos de produção, plantas, props (pastas do Drive vazias, só há o moodboard de figurino)
+- [ ] Planilhas Excel das tabelas (espaços e ambientes, memoriais, tabela geral, mapa da arte, orçamento)
+- [ ] Lista de personagens e ambientes → duplicar blocos no plano
+- [ ] Equipe de arte (nomes e funções)
+- [ ] Capa em alta: 1.png e 2.png (Drive "Capa livro", ~47 MB cada) por upload aqui
+
+## Decisões de design em aberto
+- [ ] Cor do "mundo" Arte (hoje = vermelho do Todos os Sons, provisório)
+- [ ] Corpo dos títulos em Gladly Mailed (hoje = corpos do TdS; ajustar com a fonte real)
+- [ ] Entrelinha do texto em Alegreya: 12/25 (TdS) ou 12/18 (amostra em saida/)
+- [ ] Legendas, folio e equipe: manter Work Sans ou passar para Alegreya
+- [ ] Textura de concreto: onde entra (sobre as fotos? página toda?)
+- [ ] Texturas em alta (≥ 2598×3626 px); hoje ~157 ppi
+
+## Testes no computador da Rayana
+- [ ] `00-teste.jsx` → `montar-caderno.jsx` rodam no InDesign
+- [ ] `Melchior_base.idml` abre (se ainda for útil)
+
+## Resolvidas
 - [x] Páginas simples: confirmado pelo PDF final de Todos os Sons
-- [ ] Confirmar que `Melchior_base.idml` abre no InDesign da Rayana
-- [ ] Capa (1.png, 2.png): enviar por upload aqui no chat
-- [ ] Cor e fundo do "mundo" Melchior (hoje provisórios = Todos os Sons)
-- [ ] Personagens e ambientes do Melchior (quantos) → duplicar blocos no plano
-- [ ] Textos, imagens e planilhas do Caderno de Arte (pastas do Drive vazias, exceto moodboard de figurino)
-- [ ] Testar `montar-caderno.jsx` no InDesign da Rayana
-- [ ] Texturas em alta (≥ 2598×3626 px) e uso exato da textura de concreto
-- [ ] Corpo dos títulos em Gladly Mailed (medir na fonte real; hoje = corpos do TdS)
+- [x] Todos os Sons recebido e medido
+- [x] Modelos virão em .idml · link do Drive recebido
+- [x] Estética: diário · fonte de títulos Gladly Mailed · texto Alegreya · textura de papel
