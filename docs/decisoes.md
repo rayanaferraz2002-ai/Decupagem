@@ -35,3 +35,4 @@ Leitura do moodboard (referência visual; não são valores de modelo, nada entr
 - Mantido: fundo branco atrás do título do desenho de produção (do TdS) — confirmar se também sai.
 
 - 02/12 — Capas de subcapítulo sempre verdes, no modelo caixa_texto (mockup da Rayana). Texto corrido 12/14 (antes 12/25, "muito distante").
+- 02/12 — Títulos em caixa baixa com iniciais maiúsculas (preposições/artigos minúsculos), pedido da Rayana; subtítulos seguem minúsculos.

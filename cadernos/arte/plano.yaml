@@ -10,42 +10,42 @@ paginas:
   - {modelo: texto, texto: conceito_arte, paragrafos: "2-"}
   - {modelo: texto_imagem, texto: conceito_arte, paragrafos: "2-"}   # texto cabe na p. anterior (entrelinha 14): página fica imagem + legenda
   - {modelo: texto_imagem, texto: conceito_arte, paragrafos: "2-"}
-  - {modelo: moodboard, titulo: "MOODBOARD", sub: "[tema/ato]", d: "Moodboard"}
-  - {modelo: moodboard, titulo: "MOODBOARD", sub: "[tema/ato]", d: "Moodboard"}
-  - {modelo: abertura_secao, titulo: "CONCEPT DOS", sub: "PERSONAGENS", d: "Foto/still de abertura — par de páginas"}
+  - {modelo: moodboard, titulo: "Moodboard", sub: "[tema/ato]", d: "Moodboard"}
+  - {modelo: moodboard, titulo: "Moodboard", sub: "[tema/ato]", d: "Moodboard"}
+  - {modelo: abertura_secao, titulo: "Concept dos", sub: "Personagens", d: "Foto/still de abertura — par de páginas"}
   # bloco do personagem — duplicar para cada personagem
-  - {modelo: personagem, titulo: "MELCHIOR", sub: "biotipo", d: "Biotipo (Drive: concept dos personagens/melchior)"}
-  - {modelo: titulo_imagens, titulo: "LIFE STYLE", sobre: "", d: "Life style"}
-  - {modelo: titulo_imagens_topo, titulo: "BODY LANGUAGE", sobre: "", d: "Body language"}
-  - {modelo: titulo_imagens_topo, titulo: "SIGNO PLÁSTICO", sobre: "", d: "Signo plástico"}
-  - {modelo: elemento, titulo: "ELEMENTO ESPECÍFICO", sub: "[frase do original]", d: "Elemento específico"}
-  - {modelo: personagem, titulo: "NOME", sub: "biotipo", d: "PERSONAGEM 2 — DUPLICAR o bloco Melchior (5 pp) para cada personagem"}
+  - {modelo: personagem, titulo: "Melchior", sub: "biotipo", d: "Biotipo (Drive: concept dos personagens/melchior)"}
+  - {modelo: titulo_imagens, titulo: "Life Style", sobre: "", d: "Life style"}
+  - {modelo: titulo_imagens_topo, titulo: "Body Language", sobre: "", d: "Body language"}
+  - {modelo: titulo_imagens_topo, titulo: "Signo Plástico", sobre: "", d: "Signo plástico"}
+  - {modelo: elemento, titulo: "Elemento Específico", sub: "[frase do original]", d: "Elemento específico"}
+  - {modelo: personagem, titulo: "Nome", sub: "biotipo", d: "PERSONAGEM 2 — DUPLICAR o bloco Melchior (5 pp) para cada personagem"}
   - {modelo: caixa_texto, titulo: "Produção\rde Arte", d: ""}   # capa de subcapítulo verde (Rayana 02/12)
-  - {modelo: tabela, titulo: "ESPAÇOS E AMBIENTES", d: "[TABELA HTML] Tabela de espaços e ambientes — da planilha original"}
+  - {modelo: tabela, titulo: "Espaços e Ambientes", d: "[TABELA HTML] Tabela de espaços e ambientes — da planilha original"}
   # bloco do ambiente — duplicar para cada ambiente; o desenho abre em página esquerda
-  - {modelo: desenho_producao, titulo: "AMBIENTE 1", d: "Desenho de produção — par de páginas"}
-  - {modelo: elemento, titulo: "REFERÊNCIAS", sub: "arquitetônicas", d: "Referência arquitetônica"}
-  - {modelo: elemento, titulo: "REFERÊNCIAS", sub: "de locação", d: "Locação"}
-  - {modelo: titulo_imagens_topo, titulo: "PLANTA BAIXA", sobre: "", d: "Planta baixa"}
-  - {modelo: titulo_imagens, titulo: "PROPS", sobre: "", d: "Props"}
-  - {modelo: titulo_imagens, titulo: "DRESSING", sobre: "", d: "Dressing"}
+  - {modelo: desenho_producao, titulo: "Ambiente 1", d: "Desenho de produção — par de páginas"}
+  - {modelo: elemento, titulo: "Referências", sub: "arquitetônicas", d: "Referência arquitetônica"}
+  - {modelo: elemento, titulo: "Referências", sub: "de locação", d: "Locação"}
+  - {modelo: titulo_imagens_topo, titulo: "Planta Baixa", sobre: "", d: "Planta baixa"}
+  - {modelo: titulo_imagens, titulo: "Props", sobre: "", d: "Props"}
+  - {modelo: titulo_imagens, titulo: "Dressing", sobre: "", d: "Dressing"}
   - {modelo: cartela, d: "[CORES] Amostras da cartela + código HEX (Work Sans 12)"}
-  - {modelo: tabela, titulo: "MEMORIAL DESCRITIVO", d: "[TABELA HTML] Memorial descritivo do ambiente — da planilha"}
+  - {modelo: tabela, titulo: "Memorial Descritivo", d: "[TABELA HTML] Memorial descritivo do ambiente — da planilha"}
   - {modelo: caixa_texto, titulo: "Figurino", d: ""}   # capa de subcapítulo verde (Rayana 02/12)
   - {modelo: caixa_texto, titulo: "Conceito\rde Figurino", texto: figurino, paragrafos: "1"}
   - {modelo: texto, texto: figurino, paragrafos: "2-"}
   - {modelo: texto_imagem, texto: figurino, paragrafos: "2-"}
-  - {modelo: moodboard, titulo: "MOODBOARD", sub: "figurino", d: "Drive: figurino/moodboard/Moodboards figurino - Melchior.pdf"}
+  - {modelo: moodboard, titulo: "Moodboard", sub: "figurino", d: "Drive: figurino/moodboard/Moodboards figurino - Melchior.pdf"}
   # bloco de figurino — duplicar para cada personagem
-  - {modelo: titulo_imagens_topo, sobre: "DESENHO DE FIGURINO", titulo: "MELCHIOR", d: "Desenho de figurino"}
+  - {modelo: titulo_imagens_topo, sobre: "Desenho de Figurino", titulo: "Melchior", d: "Desenho de figurino"}
   - {modelo: cartela, d: "[CORES] Cartela do figurino + HEX"}
-  - {modelo: moodboard, titulo: "ACESSÓRIOS", sub: "", d: "Acessório"}
-  - {modelo: moodboard, titulo: "PROPS", sub: "", d: "Prop"}
-  - {modelo: titulo_imagens_topo, titulo: "MAQUIAGEM", sobre: "", d: "Maquiagem"}
-  - {modelo: titulo_imagens_topo, titulo: "KIT DA PERSONAGEM", sobre: "", d: "Kit"}
-  - {modelo: tabela, titulo: "MEMORIAL DESCRITIVO", d: "[TABELA HTML] Memorial descritivo do figurino — da planilha"}
-  - {modelo: tabela, titulo: "TABELA GERAL", d: "[TABELA HTML] Tabela geral — da planilha"}
-  - {modelo: tabela, titulo: "MAPA DA ARTE", d: "[TABELA HTML] Mapa da arte — da planilha"}
-  - {modelo: tabela, titulo: "ORÇAMENTO DE ARTE E FIGURINO", d: "[TABELA HTML] Orçamento — da planilha"}
+  - {modelo: moodboard, titulo: "Acessórios", sub: "", d: "Acessório"}
+  - {modelo: moodboard, titulo: "Props", sub: "", d: "Prop"}
+  - {modelo: titulo_imagens_topo, titulo: "Maquiagem", sobre: "", d: "Maquiagem"}
+  - {modelo: titulo_imagens_topo, titulo: "Kit da Personagem", sobre: "", d: "Kit"}
+  - {modelo: tabela, titulo: "Memorial Descritivo", d: "[TABELA HTML] Memorial descritivo do figurino — da planilha"}
+  - {modelo: tabela, titulo: "Tabela Geral", d: "[TABELA HTML] Tabela geral — da planilha"}
+  - {modelo: tabela, titulo: "Mapa da Arte", d: "[TABELA HTML] Mapa da arte — da planilha"}
+  - {modelo: tabela, titulo: "Orçamento de Arte e Figurino", d: "[TABELA HTML] Orçamento — da planilha"}
   # equipe — Drive: equipe de arte/"Documento sem título" (texto literal; "Função: Nome" vira função / nome)
   - {modelo: equipe, titulo: "Equipe de Arte", equipe: "Direção de arte\rMaria Pastore e Rosa Albergaria\rFigurino\rMaria Pastore e Rosa Albergaria\rAssistente de arte\rGuilherme Fonseca\rMaquiagem\rDuda Pellegrino"}

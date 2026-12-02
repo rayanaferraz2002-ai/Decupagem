@@ -215,10 +215,10 @@
      51.0
     ],
     "estilo": "Titulo-Caixa",
-    "conteudo": "MOODBOARD",
+    "conteudo": "Moodboard",
     "paragrafos": [
      [
-      "MOODBOARD",
+      "Moodboard",
       "Titulo-Caixa"
      ]
     ]
@@ -317,10 +317,10 @@
      51.0
     ],
     "estilo": "Titulo-Caixa",
-    "conteudo": "MOODBOARD",
+    "conteudo": "Moodboard",
     "paragrafos": [
      [
-      "MOODBOARD",
+      "Moodboard",
       "Titulo-Caixa"
      ]
     ]
@@ -430,11 +430,11 @@
      218.3
     ],
     "estilo": "Titulo-Caixa",
-    "conteudo": "CONCEPT DOS",
+    "conteudo": "Concept dos",
     "spread": true,
     "paragrafos": [
      [
-      "CONCEPT DOS",
+      "Concept dos",
       "Titulo-Caixa"
      ]
     ]
@@ -448,11 +448,11 @@
      242.8
     ],
     "estilo": "Titulo-Abertura",
-    "conteudo": "PERSONAGENS",
+    "conteudo": "Personagens",
     "spread": true,
     "paragrafos": [
      [
-      "PERSONAGENS",
+      "Personagens",
       "Titulo-Abertura"
      ]
     ]
@@ -481,10 +481,10 @@
      45.3
     ],
     "estilo": "Titulo-Caixa",
-    "conteudo": "MELCHIOR",
+    "conteudo": "Melchior",
     "paragrafos": [
      [
-      "MELCHIOR",
+      "Melchior",
       "Titulo-Caixa"
      ]
     ]
@@ -571,10 +571,10 @@
      62.0
     ],
     "vertical": "base",
-    "conteudo": "\rLIFE STYLE",
+    "conteudo": "\rLife Style",
     "paragrafos": [
      [
-      "LIFE STYLE",
+      "Life Style",
       "Titulo-Fino"
      ]
     ]
@@ -654,10 +654,10 @@
     ],
     "vertical": "base",
     "alinhamento": "centro",
-    "conteudo": "\rBODY LANGUAGE",
+    "conteudo": "\rBody Language",
     "paragrafos": [
      [
-      "BODY LANGUAGE",
+      "Body Language",
       "Titulo-Fino-50"
      ]
     ]
@@ -717,10 +717,10 @@
     ],
     "vertical": "base",
     "alinhamento": "centro",
-    "conteudo": "\rSIGNO PLÁSTICO",
+    "conteudo": "\rSigno Plástico",
     "paragrafos": [
      [
-      "SIGNO PLÁSTICO",
+      "Signo Plástico",
       "Titulo-Fino-50"
      ]
     ]
@@ -779,10 +779,10 @@
      83.3
     ],
     "estilo": "Titulo-Caixa",
-    "conteudo": "ELEMENTO ESPECÍFICO",
+    "conteudo": "Elemento Específico",
     "paragrafos": [
      [
-      "ELEMENTO ESPECÍFICO",
+      "Elemento Específico",
       "Titulo-Caixa"
      ]
     ]
@@ -841,10 +841,10 @@
      45.3
     ],
     "estilo": "Titulo-Caixa",
-    "conteudo": "NOME",
+    "conteudo": "Nome",
     "paragrafos": [
      [
-      "NOME",
+      "Nome",
       "Titulo-Caixa"
      ]
     ]
@@ -975,10 +975,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "ESPAÇOS E AMBIENTES",
+    "conteudo": "Espaços e Ambientes",
     "paragrafos": [
      [
-      "ESPAÇOS E AMBIENTES",
+      "Espaços e Ambientes",
       "Titulo-Fino-50"
      ]
     ]
@@ -1022,7 +1022,7 @@
     ],
     "estilo": "Titulo-Caixa-Cor",
     "alinhamento": "centro",
-    "conteudo": "AMBIENTE 1",
+    "conteudo": "Ambiente 1",
     "fundo": "Paper",
     "fundo_box": [
      41.5,
@@ -1033,7 +1033,7 @@
     "spread": true,
     "paragrafos": [
      [
-      "AMBIENTE 1",
+      "Ambiente 1",
       "Titulo-Caixa-Cor"
      ]
     ]
@@ -1048,11 +1048,11 @@
     ],
     "estilo": "Titulo-Caixa-40",
     "alinhamento": "centro",
-    "conteudo": "desenho de produção",
+    "conteudo": "Desenho de Produção",
     "spread": true,
     "paragrafos": [
      [
-      "desenho de produção",
+      "Desenho de Produção",
       "Titulo-Caixa-40"
      ]
     ]
@@ -1081,10 +1081,10 @@
      83.3
     ],
     "estilo": "Titulo-Caixa",
-    "conteudo": "REFERÊNCIAS",
+    "conteudo": "Referências",
     "paragrafos": [
      [
-      "REFERÊNCIAS",
+      "Referências",
       "Titulo-Caixa"
      ]
     ]
@@ -1143,10 +1143,10 @@
      83.3
     ],
     "estilo": "Titulo-Caixa",
-    "conteudo": "REFERÊNCIAS",
+    "conteudo": "Referências",
     "paragrafos": [
      [
-      "REFERÊNCIAS",
+      "Referências",
       "Titulo-Caixa"
      ]
     ]
@@ -1206,10 +1206,10 @@
     ],
     "vertical": "base",
     "alinhamento": "centro",
-    "conteudo": "\rPLANTA BAIXA",
+    "conteudo": "\rPlanta Baixa",
     "paragrafos": [
      [
-      "PLANTA BAIXA",
+      "Planta Baixa",
       "Titulo-Fino-50"
      ]
     ]
@@ -1268,10 +1268,10 @@
      62.0
     ],
     "vertical": "base",
-    "conteudo": "\rPROPS",
+    "conteudo": "\rProps",
     "paragrafos": [
      [
-      "PROPS",
+      "Props",
       "Titulo-Fino"
      ]
     ]
@@ -1350,10 +1350,10 @@
      62.0
     ],
     "vertical": "base",
-    "conteudo": "\rDRESSING",
+    "conteudo": "\rDressing",
     "paragrafos": [
      [
-      "DRESSING",
+      "Dressing",
       "Titulo-Fino"
      ]
     ]
@@ -1433,10 +1433,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "CARTELA DE CORES",
+    "conteudo": "Cartela de Cores",
     "paragrafos": [
      [
-      "CARTELA DE CORES",
+      "Cartela de Cores",
       "Titulo-Fino-50"
      ]
     ]
@@ -1469,10 +1469,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "MEMORIAL DESCRITIVO",
+    "conteudo": "Memorial Descritivo",
     "paragrafos": [
      [
-      "MEMORIAL DESCRITIVO",
+      "Memorial Descritivo",
       "Titulo-Fino-50"
      ]
     ]
@@ -1658,10 +1658,10 @@
      51.0
     ],
     "estilo": "Titulo-Caixa",
-    "conteudo": "MOODBOARD",
+    "conteudo": "Moodboard",
     "paragrafos": [
      [
-      "MOODBOARD",
+      "Moodboard",
       "Titulo-Caixa"
      ]
     ]
@@ -1761,14 +1761,14 @@
     ],
     "vertical": "base",
     "alinhamento": "centro",
-    "conteudo": "DESENHO DE FIGURINO\rMELCHIOR",
+    "conteudo": "Desenho de Figurino\rMelchior",
     "paragrafos": [
      [
-      "DESENHO DE FIGURINO",
+      "Desenho de Figurino",
       "Titulo-Fino-Sobre"
      ],
      [
-      "MELCHIOR",
+      "Melchior",
       "Titulo-Fino-50"
      ]
     ]
@@ -1828,10 +1828,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "CARTELA DE CORES",
+    "conteudo": "Cartela de Cores",
     "paragrafos": [
      [
-      "CARTELA DE CORES",
+      "Cartela de Cores",
       "Titulo-Fino-50"
      ]
     ]
@@ -1863,10 +1863,10 @@
      51.0
     ],
     "estilo": "Titulo-Caixa",
-    "conteudo": "ACESSÓRIOS",
+    "conteudo": "Acessórios",
     "paragrafos": [
      [
-      "ACESSÓRIOS",
+      "Acessórios",
       "Titulo-Caixa"
      ]
     ]
@@ -1960,10 +1960,10 @@
      51.0
     ],
     "estilo": "Titulo-Caixa",
-    "conteudo": "PROPS",
+    "conteudo": "Props",
     "paragrafos": [
      [
-      "PROPS",
+      "Props",
       "Titulo-Caixa"
      ]
     ]
@@ -2058,10 +2058,10 @@
     ],
     "vertical": "base",
     "alinhamento": "centro",
-    "conteudo": "\rMAQUIAGEM",
+    "conteudo": "\rMaquiagem",
     "paragrafos": [
      [
-      "MAQUIAGEM",
+      "Maquiagem",
       "Titulo-Fino-50"
      ]
     ]
@@ -2121,10 +2121,10 @@
     ],
     "vertical": "base",
     "alinhamento": "centro",
-    "conteudo": "\rKIT DA PERSONAGEM",
+    "conteudo": "\rKit da Personagem",
     "paragrafos": [
      [
-      "KIT DA PERSONAGEM",
+      "Kit da Personagem",
       "Titulo-Fino-50"
      ]
     ]
@@ -2184,10 +2184,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "MEMORIAL DESCRITIVO",
+    "conteudo": "Memorial Descritivo",
     "paragrafos": [
      [
-      "MEMORIAL DESCRITIVO",
+      "Memorial Descritivo",
       "Titulo-Fino-50"
      ]
     ]
@@ -2220,10 +2220,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "TABELA GERAL",
+    "conteudo": "Tabela Geral",
     "paragrafos": [
      [
-      "TABELA GERAL",
+      "Tabela Geral",
       "Titulo-Fino-50"
      ]
     ]
@@ -2256,10 +2256,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "MAPA DA ARTE",
+    "conteudo": "Mapa da Arte",
     "paragrafos": [
      [
-      "MAPA DA ARTE",
+      "Mapa da Arte",
       "Titulo-Fino-50"
      ]
     ]
@@ -2292,10 +2292,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "ORÇAMENTO DE ARTE E FIGURINO",
+    "conteudo": "Orçamento de Arte e Figurino",
     "paragrafos": [
      [
-      "ORÇAMENTO DE ARTE E FIGURINO",
+      "Orçamento de Arte e Figurino",
       "Titulo-Fino-50"
      ]
     ]
