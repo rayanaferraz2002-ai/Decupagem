@@ -54,3 +54,5 @@
 - Verificado aqui: 179 XML bem formados; geometria redesenhada a partir do próprio IDML confere com a prévia.
   NÃO testado em InDesign (não disponível aqui).
 - IDML: ordem das camadas estava CERTA (1ª listada = de baixo; confirmado pela Rayana); mudança desfeita. Conteúdo não aparece: em diagnóstico. Textura precisou ser revinculada à mão (link relativo não resolve).
+- IDML abriu e funciona no InDesign da Rayana (conteúdo aparece). Ela está montando a capa no arquivo.
+- Abertura: 2 quadros (um por página, até a lombada), pois a capa vem em 1.png + 2.png.

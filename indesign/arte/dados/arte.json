@@ -10,10 +10,21 @@
     "box": [
      -5,
      -5,
+     210,
+     302
+    ],
+    "d": "CAPA DO CADERNO DE ARTE (crédito: por Mariana Pastore e Rosa Albergaria) — página esquerda: 1.png",
+    "spread": true
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     210,
+     -5,
      425,
      302
     ],
-    "d": "CAPA DO CADERNO DE ARTE — par de páginas pronto (1.png + 2.png). Crédito: por Mariana Pastore e Rosa Albergaria",
+    "d": "CAPA DO CADERNO DE ARTE (crédito: por Mariana Pastore e Rosa Albergaria) — página direita: 2.png",
     "spread": true
    }
   ]

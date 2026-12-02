@@ -75,10 +75,11 @@ texturas_mestre:         # imagem sangrada sobre o fundo do mestre (arquivos em 
 # {titulo}, {sub}, {d} = parâmetros da página no plano do caderno.
 modelos:
   abertura:              # par de páginas; TdS 154–155 (a imagem traz o título)
-    paginas: 2
+    paginas: 2           # capa vem em 2 arquivos (1.png esq., 2.png dir.) → 1 quadro por página, até a lombada
     mestre: [C-Livre, C-Livre]
     elementos_spread:
-      - {tipo: imagem, box: [-5, -5, 425, 302], d: "{d}"}
+      - {tipo: imagem, box: [-5, -5, 210, 302], d: "{d} — página esquerda: 1.png"}
+      - {tipo: imagem, box: [210, -5, 425, 302], d: "{d} — página direita: 2.png"}
 
   caixa_texto:           # TdS 156 "Conceito de Arte"
     mestre: B-Mundo

@@ -17,7 +17,7 @@
 - [ ] Texturas em alta (≥ 2598×3626 px); hoje ~157 ppi
 
 ## Testes no computador da Rayana
-- [ ] `00-teste.jsx` → `montar-caderno.jsx` rodam no InDesign
+- [x] IDML abre no InDesign da Rayana (02/12) · [ ] montar-caderno.jsx (corrigido, não retestado)
 - [ ] `Melchior_base.idml` abre (se ainda for útil)
 
 ## Resolvidas
