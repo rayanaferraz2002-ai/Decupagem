@@ -5,7 +5,7 @@
 caderno: arte
 primeira_pagina: 142        # pp. 142–226 no PDF antigo; par → abre em página esquerda
 paginas:
-  - {modelo: abertura, d: "CAPA DO CADERNO DE ARTE — par de páginas (Drive: Capa livro/1.png + 2.png)"}
+  - {modelo: abertura, d: "CAPA DO CADERNO DE ARTE — par de páginas pronto (1.png + 2.png). Crédito: por Mariana Pastore e Rosa Albergaria"}
   - {modelo: caixa_texto, titulo: "CONCEITO DE ARTE", d: "[TEXTO] Abertura do Conceito de Arte — colar do original"}
   - {modelo: texto, d: "[TEXTO] Conceito de Arte (continuação) — colar do original"}
   - {modelo: texto_imagem, d: "[TEXTO] Conceito de Arte (continuação)"}

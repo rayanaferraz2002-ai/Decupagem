@@ -26,3 +26,10 @@
 - Gerado: `cadernos/arte/plano.yaml` (42 pp, 142–183), `indesign/arte/montar-caderno.jsx`, `dados/arte.json`, `saida/arte_rascunho.pdf`.
 - Fontes OFL (Google Fonts) em `fontes/` para a prévia.
 - Pedido da Rayana: doc com espaços em branco e direcionais; ela completa no InDesign.
+
+## 2026-12-02 — Print da capa do Caderno de Arte
+- Guardado: `patterns/arte-capa-print.webp` (print de tela, baixa resolução — serve para leitura, não para medir).
+- Leitura: par de páginas; foto (rosto) na metade de baixo, papel amassado na de cima; fita crepe, cogumelo desenhado
+  atravessando a lombada, bilhete manuscrito recortado na página direita. Título manuscrito branco "Caderno / DE ARTE"
+  embaixo à esquerda; crédito manuscrito "por Mariana Pastore e Rosa Albergaria" embaixo à direita.
+- Arquivo em alta: Drive "Capa livro" 1.png / 2.png (~47 MB cada) — falta upload aqui para medir.
