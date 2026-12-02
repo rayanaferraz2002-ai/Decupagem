@@ -1,0 +1,21 @@
+# Fonte única de geometria do livro Melchior.
+# Regra: só valores MEDIDOS nos modelos da Rayana. Sem medição = null.
+unidade: mm
+pagina:
+  largura: 210
+  altura: 297
+  sangria: 5
+  marcas_de_corte: true
+  espelhada: false        # páginas simples
+  margens_espelhadas: true
+saida:
+  padrao: PDF/X-4
+  perfil: Coated FOGRA39
+  imagem_ppi_min: 300
+margens: {topo: null, base: null, interna: null, externa: null}
+folio: null
+fontes: null
+cores: null              # mundos de cor por caderno
+tabela:
+  corpo_min: null
+modelos: {}              # capas, abertura de caderno, texto, imagem+legenda, tabela…
