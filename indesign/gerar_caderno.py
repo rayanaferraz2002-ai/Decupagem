@@ -224,7 +224,8 @@ JSX_CORPO = r'''
 # ---------------------------------------------------------------- prévia (PDF)
 F = RAIZ / "fontes"
 for nome, arq in [("Bebas Neue/Regular", "BebasNeue-Regular.ttf"), ("Poiret One/Regular", "PoiretOne-Regular.ttf"),
-                  ("Work Sans/Regular", "WorkSans-VF.ttf"), ("Work Sans/Italic", "WorkSans-Italic-VF.ttf")]:
+                  ("Work Sans/Regular", "WorkSans-VF.ttf"), ("Work Sans/Italic", "WorkSans-Italic-VF.ttf"),
+                  ("Alegreya/Regular", "Alegreya-VF.ttf"), ("Alegreya/Italic", "Alegreya-Italic-VF.ttf")]:
     pdfmetrics.registerFont(TTFont(nome, str(F / arq)))
 for nome, arq in M.get("previa_substituta", {}).items():
     pdfmetrics.registerFont(TTFont(nome, str(F / arq)))

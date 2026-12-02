@@ -18,3 +18,9 @@ Leitura do moodboard (referência visual; não são valores de modelo, nada entr
 - Aplicada em todos os estilos de título (Titulo-Caixa*, Titulo-Fino*, Titulo-Abertura). Corpos ainda os do TdS (60/55/50/40/30).
 - Adobe Fonts não pode ser baixada aqui → prévia usa Caveat (OFL) como substituta; larguras reais podem diferir.
 - Na prévia alguns títulos quebram/estouram ("Conceito de Arte", "Moodboard"): definir corpo real com a fonte ativada.
+
+## 2026-12-02 — Fonte de texto corrido: Alegreya (escolhida por mim, a pedido)
+- Pedido: serifa leve, bem legível. Escolha: **Alegreya** (Huerta Tipográfica, OFL — livre para impressão e embutir no PDF).
+  Motivo: serifa suave de traço caligráfico (combina com o diário e com a Gladly Mailed), feita para texto longo, família completa (pesos + itálico, acentuação PT completa).
+- Aplicada em Texto e Texto-Branco; corpo/entrelinha mantidos do TdS (12/25). Amostra comparativa 12/25 × 12/18 em `saida/amostra-texto-alegreya.png`.
+- Legendas, folio e equipe seguem em Work Sans até decisão.
