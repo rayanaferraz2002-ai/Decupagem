@@ -17,3 +17,12 @@
 - Conclusão: **páginas simples confirmado** (não spreads).
 - Drive: pasta "Capa livro" com `1.png` e `2.png` (~47 MB cada), não baixados (grandes demais para o conector).
 - Pasta do material de Arte: só `Moodboards figurino - Melchior.pdf` visível; demais pastas vazias.
+
+## 2026-12-02 — Rascunho do Caderno de Arte
+- Medido no TdS (Caderno de Arte, pp. 154–307): estrutura página a página; fontes Bebas Neue / Poiret One / Work Sans;
+  corpos (títulos 60/55/50/30, texto 12/25 justificado, legenda 9/10,8, folio 14); moldura branca 1,08 pt; folio a 15 mm da externa;
+  cores (vermelho RGB 173/26/23, azul do texto 13/71/107) → swatches PROVISÓRIOS `Mundo-Cor`/`Mundo-Texto`.
+- Fundo claro do TdS é imagem ("areia"); no rascunho `Fundo-Claro` é só marcação.
+- Gerado: `cadernos/arte/plano.yaml` (42 pp, 142–183), `indesign/arte/montar-caderno.jsx`, `dados/arte.json`, `saida/arte_rascunho.pdf`.
+- Fontes OFL (Google Fonts) em `fontes/` para a prévia.
+- Pedido da Rayana: doc com espaços em branco e direcionais; ela completa no InDesign.

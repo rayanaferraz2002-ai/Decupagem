@@ -8,3 +8,7 @@
 - [x] Páginas simples: confirmado pelo PDF final de Todos os Sons
 - [ ] Confirmar que `Melchior_base.idml` abre no InDesign da Rayana
 - [ ] Capa (1.png, 2.png): enviar por upload aqui no chat
+- [ ] Cor e fundo do "mundo" Melchior (hoje provisórios = Todos os Sons)
+- [ ] Personagens e ambientes do Melchior (quantos) → duplicar blocos no plano
+- [ ] Textos, imagens e planilhas do Caderno de Arte (pastas do Drive vazias, exceto moodboard de figurino)
+- [ ] Testar `montar-caderno.jsx` no InDesign da Rayana

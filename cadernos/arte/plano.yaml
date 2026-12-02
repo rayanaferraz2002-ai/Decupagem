@@ -1,0 +1,49 @@
+# Caderno de Arte — RASCUNHO. Cada página = um modelo de templates/modelos.yaml + parâmetros.
+# Ordem baseada no Caderno de Arte do Todos os Sons (pp. 154–307). Material Melchior no Drive:
+# concept dos personagens/melchior · figurino/moodboard · equipe de arte.
+# Títulos são as seções do sistema; trocar pelos títulos dos originais quando chegarem.
+caderno: arte
+primeira_pagina: 142        # pp. 142–226 no PDF antigo; par → abre em página esquerda
+paginas:
+  - {modelo: abertura, d: "CAPA DO CADERNO DE ARTE — par de páginas (Drive: Capa livro/1.png + 2.png)"}
+  - {modelo: caixa_texto, titulo: "CONCEITO DE ARTE", d: "[TEXTO] Abertura do Conceito de Arte — colar do original"}
+  - {modelo: texto, d: "[TEXTO] Conceito de Arte (continuação) — colar do original"}
+  - {modelo: texto_imagem, d: "[TEXTO] Conceito de Arte (continuação)"}
+  - {modelo: texto_imagem, d: "[TEXTO] Conceito de Arte (fim)"}
+  - {modelo: moodboard, titulo: "MOODBOARD", sub: "[tema/ato]", d: "Moodboard"}
+  - {modelo: moodboard, titulo: "MOODBOARD", sub: "[tema/ato]", d: "Moodboard"}
+  - {modelo: abertura_secao, titulo: "CONCEPT DOS", sub: "PERSONAGENS", d: "Foto/still de abertura — par de páginas"}
+  # bloco do personagem — duplicar para cada personagem
+  - {modelo: personagem, titulo: "MELCHIOR", sub: "biotipo", d: "Biotipo (Drive: concept dos personagens/melchior)"}
+  - {modelo: titulo_imagens, titulo: "LIFE STYLE", sobre: "", d: "Life style"}
+  - {modelo: titulo_imagens_topo, titulo: "BODY LANGUAGE", sobre: "", d: "Body language"}
+  - {modelo: titulo_imagens_topo, titulo: "SIGNO PLÁSTICO", sobre: "", d: "Signo plástico"}
+  - {modelo: elemento, titulo: "ELEMENTO ESPECÍFICO", sub: "[frase do original]", d: "Elemento específico"}
+  - {modelo: personagem, titulo: "NOME", sub: "biotipo", d: "PERSONAGEM 2 — DUPLICAR o bloco Melchior (5 pp) para cada personagem"}
+  - {modelo: abertura_pagina, titulo: "PRODUÇÃO DE ARTE", d: "Foto sangrada de abertura"}
+  - {modelo: tabela, titulo: "ESPAÇOS E AMBIENTES", d: "[TABELA HTML] Tabela de espaços e ambientes — da planilha original"}
+  # bloco do ambiente — duplicar para cada ambiente; o desenho abre em página esquerda
+  - {modelo: desenho_producao, titulo: "AMBIENTE 1", d: "Desenho de produção — par de páginas"}
+  - {modelo: elemento, titulo: "REFERÊNCIAS", sub: "arquitetônicas", d: "Referência arquitetônica"}
+  - {modelo: elemento, titulo: "REFERÊNCIAS", sub: "de locação", d: "Locação"}
+  - {modelo: titulo_imagens_topo, titulo: "PLANTA BAIXA", sobre: "", d: "Planta baixa"}
+  - {modelo: titulo_imagens, titulo: "PROPS", sobre: "", d: "Props"}
+  - {modelo: titulo_imagens, titulo: "DRESSING", sobre: "", d: "Dressing"}
+  - {modelo: cartela, d: "[CORES] Amostras da cartela + código HEX (Work Sans 12)"}
+  - {modelo: tabela, titulo: "MEMORIAL DESCRITIVO", d: "[TABELA HTML] Memorial descritivo do ambiente — da planilha"}
+  - {modelo: abertura_pagina, titulo: "FIGURINO", d: "Foto sangrada de abertura"}
+  - {modelo: caixa_texto, titulo: "CONCEITO DE FIGURINO", d: "[TEXTO] Conceito de figurino e maquiagem — colar do original"}
+  - {modelo: texto, d: "[TEXTO] Conceito de figurino e maquiagem (continuação)"}
+  - {modelo: moodboard, titulo: "MOODBOARD", sub: "figurino", d: "Drive: figurino/moodboard/Moodboards figurino - Melchior.pdf"}
+  # bloco de figurino — duplicar para cada personagem
+  - {modelo: titulo_imagens_topo, sobre: "DESENHO DE FIGURINO", titulo: "MELCHIOR", d: "Desenho de figurino"}
+  - {modelo: cartela, d: "[CORES] Cartela do figurino + HEX"}
+  - {modelo: moodboard, titulo: "ACESSÓRIOS", sub: "", d: "Acessório"}
+  - {modelo: moodboard, titulo: "PROPS", sub: "", d: "Prop"}
+  - {modelo: titulo_imagens_topo, titulo: "MAQUIAGEM", sobre: "", d: "Maquiagem"}
+  - {modelo: titulo_imagens_topo, titulo: "KIT DA PERSONAGEM", sobre: "", d: "Kit"}
+  - {modelo: tabela, titulo: "MEMORIAL DESCRITIVO", d: "[TABELA HTML] Memorial descritivo do figurino — da planilha"}
+  - {modelo: tabela, titulo: "TABELA GERAL", d: "[TABELA HTML] Tabela geral — da planilha"}
+  - {modelo: tabela, titulo: "MAPA DA ARTE", d: "[TABELA HTML] Mapa da arte — da planilha"}
+  - {modelo: tabela, titulo: "ORÇAMENTO DE ARTE E FIGURINO", d: "[TABELA HTML] Orçamento — da planilha"}
+  - {modelo: equipe, titulo: "EQUIPE DE ARTE", d: "[EQUIPE] Função (Work Sans 20)\rNome (Work Sans 12)\r— Drive: equipe de arte"}

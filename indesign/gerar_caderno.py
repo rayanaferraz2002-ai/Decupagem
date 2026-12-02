@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""Gera, a partir de templates/modelos.yaml + cadernos/<caderno>/plano.yaml:
+  indesign/<caderno>/montar-caderno.jsx   monta o .indd no InDesign (mestres, estilos, cores, camadas, páginas)
+  indesign/<caderno>/dados/<caderno>.json  páginas resolvidas (mesmos dados do .jsx)
+  saida/<caderno>_rascunho.pdf             prévia do rascunho (não é o PDF de gráfica)
+
+Uso: python3 indesign/gerar_caderno.py arte
+"""
+import json
+import pathlib
+import re
+import sys
+
+import yaml
+from reportlab.lib.units import mm
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.pdfgen import canvas
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+CAD = sys.argv[1] if len(sys.argv) > 1 else "arte"
+M = yaml.safe_load((RAIZ / "templates/modelos.yaml").read_text(encoding="utf-8"))
+P = yaml.safe_load((RAIZ / f"cadernos/{CAD}/plano.yaml").read_text(encoding="utf-8"))
+W, H = M["pagina"]["largura"], M["pagina"]["altura"]
+
+
+# ---------------------------------------------------------------- páginas resolvidas
+def preencher(s, params):
+    return re.sub(r"\{(\w+)\}", lambda m: str(params.get(m.group(1), "")), s)
+
+
+def espelhar(box):
+    x0, y0, x1, y1 = box
+    return [W - x1, y0, W - x0, y1]
+
+
+def resolver():
+    paginas, n = [], P["primeira_pagina"]
+    for item in P["paginas"]:
+        mod = M["modelos"][item["modelo"]]
+        qtd = mod.get("paginas", 1)
+        if qtd == 2 and n % 2:
+            raise SystemExit(f"{item['modelo']} é par de páginas e cairia na p. {n} (ímpar). Ajuste o plano.")
+        mestres = mod["mestre"] if isinstance(mod["mestre"], list) else [mod["mestre"]]
+        for k in range(qtd):
+            esquerda = n % 2 == 0
+            els = []
+            for e in mod.get("elementos", []):
+                e = dict(e)
+                if esquerda:
+                    e["box"] = espelhar(e["box"])
+                    if "fundo_box" in e:
+                        e["fundo_box"] = espelhar(e["fundo_box"])
+                els.append(e)
+            if k == 0:  # elementos do par de páginas: coordenadas do spread, presos à página esquerda
+                els += [dict(e, spread=True) for e in mod.get("elementos_spread", [])]
+            for e in els:
+                for c in ("conteudo", "d"):
+                    if c in e:
+                        e[c] = preencher(e[c], item)
+                if e["tipo"] == "texto":  # parágrafos (texto, estilo); parâmetro vazio = parágrafo some
+                    ests = e.pop("estilos", None) or [e.get("estilo")] * len(e["conteudo"].split("\r"))
+                    e["paragrafos"] = [[t, s] for t, s in zip(e["conteudo"].split("\r"), ests) if t.strip()]
+            paginas.append({"numero": n, "lado": "esquerda" if esquerda else "direita",
+                            "modelo": item["modelo"], "mestre": mestres[k], "elementos": els})
+            n += 1
+    return paginas
+
+
+PAGS = resolver()
+
+
+# ---------------------------------------------------------------- InDesign (.jsx)
+def jsx():
+    estilos = M["estilos"]
+    cores = {k: v["rgb"] for k, v in M["cores"].items()}
+    dados = {"paginas": PAGS, "estilos": estilos, "cores": cores, "mestres": M["paginas_mestre"],
+             "folio": M["folio"], "traco": M["caixa_traco_pt"], "W": W, "H": H,
+             "sangria": M["pagina"]["sangria"], "primeira": P["primeira_pagina"], "caderno": CAD}
+    return "// Gerado por indesign/gerar_caderno.py — NÃO editar à mão; edite modelos.yaml / plano.yaml.\n" \
+        "// Uso: InDesign > Janela > Utilitários > Scripts > clique duplo. Salva o .indd ao lado deste arquivo.\n" \
+        "#target indesign\n" \
+        f"var D = {json.dumps(dados, ensure_ascii=False)};\n" + JSX_CORPO
+
+
+JSX_CORPO = r'''
+(function () {
+  app.scriptPreferences.measurementUnit = MeasurementUnits.MILLIMETERS;
+  app.scriptPreferences.userInteractionLevel = UserInteractionLevels.NEVER_INTERACT;
+  var doc = app.documents.add(false);
+  with (doc.documentPreferences) {
+    pageWidth = D.W; pageHeight = D.H; facingPages = true;
+    intent = DocumentIntentOptions.PRINT_INTENT;
+    documentBleedUniformSize = true; documentBleedTopOffset = D.sangria;
+  }
+  doc.viewPreferences.horizontalMeasurementUnits = MeasurementUnits.MILLIMETERS;
+  doc.viewPreferences.verticalMeasurementUnits = MeasurementUnits.MILLIMETERS;
+  doc.viewPreferences.rulerOrigin = RulerOrigin.SPREAD_ORIGIN;
+  doc.zeroPoint = [0, 0];
+  try { doc.cmykProfile = "Coated FOGRA39 (ISO 12647-2:2004)"; } catch (e) {}
+  doc.sections[0].continueNumbering = false;
+  doc.sections[0].pageNumberStart = D.primeira;   // par -> 1a página é esquerda
+  with (doc.marginPreferences) { top = 0; bottom = 0; left = 0; right = 0; }
+
+  // camadas
+  var lFundo = doc.layers[0]; lFundo.name = "Fundo";
+  var lCont = doc.layers.add({name: "Conteúdo"});
+  var lDir = doc.layers.add({name: "Direcionais", printable: false, layerColor: UIColors.MAGENTA});
+  lDir.move(LocationOptions.AT_BEGINNING);
+
+  // cores
+  for (var c in D.cores) {
+    var v = D.cores[c];
+    doc.colors.add({name: c, model: ColorModel.PROCESS, space: ColorSpace.RGB, colorValue: v});
+  }
+  function cor(n) { return doc.swatches.itemByName(n); }
+
+  // estilos de parágrafo
+  var ALN = {esquerda: Justification.LEFT_ALIGN, centro: Justification.CENTER_ALIGN,
+             direita: Justification.RIGHT_ALIGN, justificado: Justification.LEFT_JUSTIFIED};
+  for (var s in D.estilos) {
+    var e = D.estilos[s];
+    var ps = doc.paragraphStyles.add({name: s});
+    try { ps.appliedFont = e.fonte + "\t" + e.estilo; } catch (err) { try { ps.appliedFont = e.fonte; ps.fontStyle = e.estilo; } catch (err2) {} }
+    ps.pointSize = e.corpo; ps.leading = e.entrelinha; ps.fillColor = cor(e.cor);
+    ps.hyphenation = false;
+    if (e.alinhamento) ps.justification = ALN[e.alinhamento];
+  }
+
+  // mestres: A-Claro, B-Mundo, C-Livre — fundo sangrado + folio
+  var base = doc.masterSpreads[0];
+  var nomes = []; for (var m in D.mestres) nomes.push(m);
+  for (var i = 0; i < nomes.length; i++) {
+    var ms = (i == 0) ? base : doc.masterSpreads.add();
+    ms.namePrefix = nomes[i].split("-")[0]; ms.baseName = nomes[i].split("-")[1];
+    var fundo = D.mestres[nomes[i]];
+    for (var p = 0; p < 2; p++) {
+      var pg = ms.pages[p], ox = p * D.W, esq = (p == 0);
+      if (fundo) {
+        var b = esq ? [-D.sangria, -D.sangria, D.H + D.sangria, D.W] : [-D.sangria, ox, D.H + D.sangria, ox + D.W + D.sangria];
+        pg.rectangles.add({geometricBounds: b, fillColor: cor(fundo), strokeWeight: 0, itemLayer: lFundo});
+      }
+      var fx = esq ? [D.folio.x_externo, D.folio.x_externo + D.folio.largura]
+                   : [D.W - D.folio.x_externo - D.folio.largura, D.W - D.folio.x_externo];
+      var tf = pg.textFrames.add({itemLayer: lCont,
+        geometricBounds: [D.folio.y_topo_maiuscula, ox + fx[0], D.folio.y_topo_maiuscula + 8, ox + fx[1]]});
+      tf.textFramePreferences.firstBaselineOffset = FirstBaseline.CAP_HEIGHT;
+      tf.textFramePreferences.insetSpacing = [0, 0, 0, 0];
+      tf.insertionPoints[0].contents = SpecialCharacters.AUTO_PAGE_NUMBER;
+      tf.paragraphs[0].appliedParagraphStyle = doc.paragraphStyles.itemByName(D.folio.estilo);
+      tf.paragraphs[0].justification = esq ? Justification.LEFT_ALIGN : Justification.RIGHT_ALIGN;
+    }
+  }
+
+  // páginas
+  while (doc.pages.length < D.paginas.length) doc.pages.add();
+  function gb(box, ox) { return [box[1], box[0] + ox, box[3], box[2] + ox]; }
+  function texto(pg, box, ox, conteudo, estilo, aln, camada) {
+    var t = pg.textFrames.add({geometricBounds: gb(box, ox), itemLayer: camada});
+    t.textFramePreferences.insetSpacing = [0, 0, 0, 0];
+    t.textFramePreferences.firstBaselineOffset = FirstBaseline.CAP_HEIGHT;
+    t.contents = conteudo;
+    t.parentStory.paragraphs.everyItem().appliedParagraphStyle = doc.paragraphStyles.itemByName(estilo);
+    if (aln) t.parentStory.paragraphs.everyItem().justification = ALN[aln];
+    return t;
+  }
+  function direcional(pg, box, ox, txt) {
+    var t = texto(pg, box, ox, txt, "Direcional", "centro", lDir);
+    t.textFramePreferences.verticalJustification = VerticalJustification.CENTER_ALIGN;
+    t.textFramePreferences.firstBaselineOffset = FirstBaseline.ASCENT_OFFSET;
+  }
+  for (var i = 0; i < D.paginas.length; i++) {
+    var P = D.paginas[i], pg = doc.pages[i];
+    pg.appliedMaster = doc.masterSpreads.itemByName(P.mestre);
+    var ox = (pg.side == PageSideOptions.RIGHT_HAND) ? D.W : 0;
+    for (var k = 0; k < P.elementos.length; k++) {
+      var E = P.elementos[k];
+      if (E.tipo == "caixa") {
+        pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: lCont, fillColor: "None",
+                           strokeColor: cor("Paper"), strokeWeight: D.traco + "pt"});
+      } else if (E.tipo == "imagem") {
+        var r = pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: lCont,
+                                   contentType: ContentType.GRAPHIC_TYPE, strokeWeight: 0, fillColor: "None"});
+        r.label = E.d;
+        direcional(pg, E.box, ox, "[IMAGEM] " + E.d);
+      } else if (E.tipo == "tabela") {
+        var r2 = pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: lCont, fillColor: "None",
+                                    strokeColor: cor("Mundo-Cor"), strokeWeight: "0.5pt"});
+        r2.label = E.d;
+        direcional(pg, E.box, ox, E.d);
+      } else if (E.tipo == "texto") {
+        if (E.fundo) pg.rectangles.add({geometricBounds: gb(E.fundo_box, ox), itemLayer: lCont,
+                                        fillColor: cor(E.fundo), strokeWeight: 0});
+        if (E.paragrafos.length) {
+          var txts = []; for (var q = 0; q < E.paragrafos.length; q++) txts.push(E.paragrafos[q][0]);
+          var tt = texto(pg, E.box, ox, txts.join("\r"), E.paragrafos[0][1], E.alinhamento, lCont);
+          for (var q = 1; q < E.paragrafos.length; q++) {
+            tt.parentStory.paragraphs[q].appliedParagraphStyle = doc.paragraphStyles.itemByName(E.paragrafos[q][1]);
+            if (E.alinhamento) tt.parentStory.paragraphs[q].justification = ALN[E.alinhamento];
+          }
+          if (E.vertical == "base") tt.textFramePreferences.verticalJustification = VerticalJustification.BOTTOM_ALIGN;
+        }
+      }
+    }
+  }
+  app.scriptPreferences.userInteractionLevel = UserInteractionLevels.INTERACT_WITH_ALL;
+  var f = File(File($.fileName).parent + "/Melchior_" + D.caderno + "_rascunho.indd");
+  doc.save(f);
+  app.open(f);
+  doc.close(SaveOptions.NO);
+  alert("Pronto: " + f.fsName + "\n" + D.paginas.length + " páginas. Camada 'Direcionais' não imprime.");
+})();
+'''
+
+
+# ---------------------------------------------------------------- prévia (PDF)
+F = RAIZ / "fontes"
+for nome, arq in [("Bebas Neue/Regular", "BebasNeue-Regular.ttf"), ("Poiret One/Regular", "PoiretOne-Regular.ttf"),
+                  ("Work Sans/Regular", "WorkSans-VF.ttf"), ("Work Sans/Italic", "WorkSans-Italic-VF.ttf")]:
+    pdfmetrics.registerFont(TTFont(nome, str(F / arq)))
+RGB = {k: tuple(c / 255 for c in v["rgb"]) for k, v in M["cores"].items()}
+RGB.update({"Paper": (1, 1, 1), "Black": (0, 0, 0)})
+
+
+def quebra(txt, fonte, corpo, larg):
+    linhas = []
+    for par in txt.split("\r"):
+        atual = ""
+        for w in par.split():
+            t = (atual + " " + w).strip()
+            if pdfmetrics.stringWidth(t, fonte, corpo) <= larg or not atual:
+                atual = t
+            else:
+                linhas.append(atual)
+                atual = w
+        linhas.append(atual)
+    return linhas
+
+
+def desenha_texto(c, box, txt, est, aln=None, centro_v=False, base=False, paragrafos=None):
+    """Primeira linha: topo da maiúscula no topo do quadro (como no InDesign, CAP_HEIGHT)."""
+    x0, y0, x1, y1 = box
+    linhas = []  # (texto, estilo)
+    for t, st in (paragrafos if paragrafos is not None else [[txt, est]]):
+        e = M["estilos"][st]
+        linhas += [(li, st) for li in quebra(t, f"{e['fonte']}/{e['estilo']}", e["corpo"], (x1 - x0) * mm)]
+    if not linhas:
+        return
+    def cap(st):
+        e = M["estilos"][st]; face = pdfmetrics.getFont(f"{e['fonte']}/{e['estilo']}").face
+        return (face.capHeight or face.ascent * 0.7) / 1000 * e["corpo"]
+    alt = cap(linhas[0][1]) + sum(M["estilos"][st]["entrelinha"] for _, st in linhas[1:])
+    folga = (y1 - y0) * mm - alt
+    y = (H - y0) * mm - (folga / 2 if centro_v else folga if base else 0) - cap(linhas[0][1])
+    for i, (li, st) in enumerate(linhas):
+        e = M["estilos"][st]
+        if i:
+            y -= e["entrelinha"]
+        a = aln or e.get("alinhamento", "esquerda")
+        c.setFillColorRGB(*RGB[e["cor"]])
+        c.setFont(f"{e['fonte']}/{e['estilo']}", e["corpo"])
+        if a == "centro":
+            c.drawCentredString((x0 + x1) / 2 * mm, y, li)
+        elif a == "direita":
+            c.drawRightString(x1 * mm, y, li)
+        else:
+            c.drawString(x0 * mm, y, li)
+
+
+def rect(c, box, fill=None, stroke=None, lw=0.5, dash=None):
+    x0, y0, x1, y1 = box
+    if fill:
+        c.setFillColorRGB(*fill)
+    if stroke:
+        c.setStrokeColorRGB(*stroke)
+    c.setLineWidth(lw)
+    c.setDash(*(dash or []))
+    c.rect(x0 * mm, (H - y1) * mm, (x1 - x0) * mm, (y1 - y0) * mm, fill=bool(fill), stroke=bool(stroke))
+    c.setDash()
+
+
+def previa(destino):
+    c = canvas.Canvas(str(destino), pagesize=(W * mm, H * mm))
+    c.setTitle(f"Melchior — Caderno de {CAD.title()} — RASCUNHO")
+    spread_els = {}
+    for i, pg in enumerate(PAGS):
+        if pg["lado"] == "esquerda":
+            spread_els = {"els": [e for e in pg["elementos"] if e.get("spread")], "n": pg["numero"]}
+        dx = 0 if pg["lado"] == "esquerda" else -W
+        els = [e for e in pg["elementos"] if not e.get("spread")]
+        if spread_els and spread_els["n"] in (pg["numero"], pg["numero"] - 1):
+            els = [dict(e, box=[e["box"][0] + dx, e["box"][1], e["box"][2] + dx, e["box"][3]],
+                        **({"fundo_box": [e["fundo_box"][0] + dx, e["fundo_box"][1], e["fundo_box"][2] + dx,
+                                          e["fundo_box"][3]]} if "fundo_box" in e else {}))
+                   for e in spread_els["els"]] + els
+        fundo = M["paginas_mestre"][pg["mestre"]]
+        if fundo:
+            rect(c, [0, 0, W, H], fill=RGB[fundo])
+        for e in [e for e in els if e["tipo"] == "imagem"] + [e for e in els if e["tipo"] != "imagem"]:
+            b = e["box"]
+            if e["tipo"] == "imagem":
+                rect(c, b, fill=(0.80, 0.80, 0.80), stroke=(0.55, 0.55, 0.55), lw=0.4)
+                c.setStrokeColorRGB(0.6, 0.6, 0.6)
+                c.line(b[0] * mm, (H - b[1]) * mm, b[2] * mm, (H - b[3]) * mm)
+                c.line(b[0] * mm, (H - b[3]) * mm, b[2] * mm, (H - b[1]) * mm)
+                bb = [max(b[0], 3), max(b[1], 3), min(b[2], W - 3), min(b[3], H - 3)]
+                desenha_texto(c, bb, "[IMAGEM] " + e["d"], "Direcional", centro_v=True)
+            elif e["tipo"] == "caixa":
+                rect(c, b, stroke=(1, 1, 1), lw=M["caixa_traco_pt"])
+            elif e["tipo"] == "tabela":
+                rect(c, b, stroke=RGB["Mundo-Cor"], lw=0.5, dash=[3, 2])
+                desenha_texto(c, b, e["d"], "Direcional", centro_v=True)
+            elif e["tipo"] == "texto":
+                if e.get("fundo"):
+                    rect(c, e["fundo_box"], fill=RGB[e["fundo"]])
+                desenha_texto(c, b, None, None, e.get("alinhamento"), base=e.get("vertical") == "base",
+                              paragrafos=e["paragrafos"])
+        fo = M["folio"]
+        fb = [fo["x_externo"], fo["y_topo_maiuscula"], fo["x_externo"] + fo["largura"], fo["y_topo_maiuscula"] + 8]
+        if pg["lado"] == "direita":
+            fb = espelhar(fb)
+        desenha_texto(c, fb, str(pg["numero"]), "Folio", "esquerda" if pg["lado"] == "esquerda" else "direita")
+        c.setFillColorRGB(*RGB["Direcional"])
+        c.setFont("Work Sans/Regular", 7)
+        c.drawString(4 * mm, (H - 4) * mm, f"RASCUNHO · {pg['modelo']} · mestre {pg['mestre']}")
+        c.showPage()
+    c.save()
+
+
+if __name__ == "__main__":
+    out = RAIZ / "indesign" / CAD
+    (out / "dados").mkdir(parents=True, exist_ok=True)
+    (out / "montar-caderno.jsx").write_text(jsx(), encoding="utf-8")
+    (out / "dados" / f"{CAD}.json").write_text(json.dumps(PAGS, ensure_ascii=False, indent=1), encoding="utf-8")
+    (RAIZ / "saida").mkdir(exist_ok=True)
+    previa(RAIZ / "saida" / f"{CAD}_rascunho.pdf")
+    print(f"{len(PAGS)} páginas ({PAGS[0]['numero']}–{PAGS[-1]['numero']})")
