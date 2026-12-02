@@ -65,3 +65,6 @@
 ## 02/12 — textura do verde + equipe
 - Recebido: textura de concreto/líquen (1500×1019 px) → `indesign/arte/links/concreto.jpg` (girada 90° p/ retrato). Mestre B-Mundo, modo **Multiply** (pedido da Rayana). ~120 ppi: pedir versão em alta.
 - Drive: "equipe de arte/Documento sem título" → página Equipe de Arte (texto literal). Moodboards figurino PDF (11,7 MB) não baixa pelo conector (limite 10 MB). Pastas melchior / ambiente / produção de arte seguem vazias para o conector.
+
+## 02/12 — textura não aparecia no IDML
+- Causa: vínculo relativo `file:links/…` não resolve no InDesign. Correção: imagens (texturas e as que a Rayana mandar) passam a ir EMBUTIDAS no IDML (base64). Plano aceita `imagens: [arquivo, …]` por página, na ordem dos quadros (arquivos em `indesign/arte/links/`).

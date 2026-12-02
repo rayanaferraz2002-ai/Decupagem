@@ -98,22 +98,33 @@ def quadro_texto(r, camada, sid, vertical="TopAlign", primeira="CapHeight", prev
             'InsetSpacing="0 0 0 0"/></TextFrame>')
 
 
-def imagem_textura(r, arq, mesclagem=None):
-    """Quadro com a textura ligada (links/<arq>), preenchendo proporcionalmente."""
+def jpg_72(caminho_arq):
+    """Bytes JPEG (RGB, 72 ppi declarados: 1 px = 1 pt) + tamanho — para EMBUTIR no IDML (vínculo relativo não resolve)."""
+    import io
     from PIL import Image
-    im = Image.open(G.RAIZ / "indesign" / CAD / "links" / arq)
-    gw, gh = im.size[0] * 72 / 72, im.size[1] * 72 / 72  # JPG sem dpi -> 72 ppi no InDesign
+    im = Image.open(caminho_arq).convert("RGB")
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=92, dpi=(72, 72))
+    return buf.getvalue(), im.size
+
+
+def imagem_no_quadro(r, arq, camada="fundo", mesclagem=None):
+    """Quadro com imagem EMBUTIDA (links/<arq>), preenchendo proporcionalmente e centrada."""
+    import base64
+    dados, (gw, gh) = jpg_72(G.RAIZ / "indesign" / CAD / "links" / arq)
     x0, y0, x1, y1 = r
     esc = max((x1 - x0) / gw, (y1 - y0) / gh)
     tx = (x0 + x1) / 2 - gw * esc / 2
     ty = (y0 + y1) / 2 - gh * esc / 2
+    nome = arq.split("/")[-1]
     img = (f'<Image Self="{novo("im")}" ItemTransform="{f(esc)} 0 0 {f(esc)} {f(tx)} {f(ty)}">'
-           f'<Properties><GraphicBounds Left="0" Top="0" Right="{f(gw)}" Bottom="{f(gh)}"/></Properties>'
-           f'<Link Self="{novo("lk")}" LinkResourceURI="file:links/{arq}" LinkResourceFormat="$ID/JPEG" '
-           'StoredState="Normal" LinkClassID="35906" LinkClientID="257"/></Image>')
+           f'<Properties><GraphicBounds Left="0" Top="0" Right="{f(gw)}" Bottom="{f(gh)}"/>'
+           f'<Contents><![CDATA[{base64.b64encode(dados).decode()}]]></Contents></Properties>'
+           f'<Link Self="{novo("lk")}" LinkResourceURI="file:{nome}" LinkResourceFormat="$ID/JPEG" '
+           'StoredState="Embedded" LinkClassID="35906" LinkClientID="257"/></Image>')
     if mesclagem:
         img = (f'<TransparencySetting><BlendingSetting BlendMode="{mesclagem}"/></TransparencySetting>') + img
-    return retangulo(r, "fundo", grafico=True, filho=img)
+    return retangulo(r, camada, grafico=True, filho=img)
 
 
 # ---------------------------------------------------------------- mestres
@@ -141,7 +152,7 @@ def mestres():
                 itens.append(retangulo(r, "fundo", fill=f"Color/{fundo}"))
             tx = M.get("texturas_mestre", {}).get(nome)
             if tx:
-                itens.append(imagem_textura(r, tx, M.get("texturas_mesclagem", {}).get(nome)))
+                itens.append(imagem_no_quadro(r, tx, "fundo", M.get("texturas_mesclagem", {}).get(nome)))
             fo = M["folio"]
             fb = [fo["x_externo"], fo["y_topo_maiuscula"], fo["x_externo"] + fo["largura"], fo["y_topo_maiuscula"] + 8]
             if lado == "direita":
@@ -170,7 +181,9 @@ def spreads():
             for e in pg["elementos"]:
                 o = 0 if e.get("spread") else ox
                 r = caixa_spread(e["box"], o)
-                if e["tipo"] == "imagem":
+                if e["tipo"] == "imagem" and e.get("arquivo"):
+                    itens.append(imagem_no_quadro(r, e["arquivo"], "conteudo"))
+                elif e["tipo"] == "imagem":
                     itens.append(retangulo(r, "conteudo", grafico=True))
                     sid = story([["[IMAGEM] " + e["d"], "Direcional"]], aln="centro")
                     itens.append(quadro_texto(r, "direcional", sid, vertical="CenterAlign", primeira="AscentOffset"))

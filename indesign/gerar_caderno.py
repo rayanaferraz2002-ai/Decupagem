@@ -65,7 +65,10 @@ def resolver():
                 els.append(e)
             if k == 0:  # elementos do par de páginas: coordenadas do spread, presos à página esquerda
                 els += [dict(e, spread=True) for e in mod.get("elementos_spread", [])]
+            imgs = list(item.get("imagens") or [])   # arquivos em indesign/<caderno>/links/, na ordem dos quadros
             for e in els:
+                if e["tipo"] == "imagem" and imgs:
+                    e["arquivo"] = imgs.pop(0) or None
                 for c in ("conteudo", "d"):
                     if c in e:
                         e[c] = preencher(e[c], item)
@@ -211,7 +214,9 @@ JSX_CORPO = r'''
         var r = pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: lCont,
                                    contentType: ContentType.GRAPHIC_TYPE, strokeWeight: 0, fillColor: "None"});
         r.label = E.d;
-        direcional(pg, E.box, ox, "[IMAGEM] " + E.d);
+        var fi = E.arquivo ? File(File($.fileName).parent + "/links/" + E.arquivo) : null;
+        if (fi && fi.exists) { r.place(fi); r.fit(FitOptions.FILL_PROPORTIONALLY); r.fit(FitOptions.CENTER_CONTENT); }
+        else direcional(pg, E.box, ox, "[IMAGEM] " + E.d);
       } else if (E.tipo == "tabela") {
         var r2 = pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: lDir, fillColor: "None",  // só marca a área; não imprime
                                     strokeColor: cor("Mundo-Cor"), strokeWeight: "0.5pt"});
@@ -292,6 +297,20 @@ def textura_previa(tx, fundo, modo):
         cor = Image.new("RGB", im.size, tuple(int(round(v * 255)) for v in RGB[fundo]))
         _TX[(tx, fundo)] = ImageReader(ImageChops.multiply(im, cor))
     return _TX[(tx, fundo)]
+
+
+def imagem_previa(c, b, arq):
+    """Prévia: imagem preenchendo o quadro proporcionalmente, recortada no quadro."""
+    from PIL import Image
+    iw, ih = Image.open(arq).size
+    x0, y0, x1, y1 = b
+    esc = max((x1 - x0) / iw, (y1 - y0) / ih)
+    w, h = iw * esc, ih * esc
+    c.saveState()
+    p = c.beginPath(); p.rect(x0 * mm, (H - y1) * mm, (x1 - x0) * mm, (y1 - y0) * mm)
+    c.clipPath(p, stroke=0, fill=0)
+    c.drawImage(str(arq), ((x0 + x1) / 2 - w / 2) * mm, (H - (y0 + y1) / 2 - h / 2) * mm, w * mm, h * mm)
+    c.restoreState()
 
 
 def quebra(txt, fonte, corpo, larg):
@@ -412,7 +431,9 @@ def previa(destino):
                         preserveAspectRatio=False)
         for e in [e for e in els if e["tipo"] == "imagem"] + [e for e in els if e["tipo"] != "imagem"]:
             b = e["box"]
-            if e["tipo"] == "imagem":
+            if e["tipo"] == "imagem" and e.get("arquivo"):
+                imagem_previa(c, b, RAIZ / "indesign" / CAD / "links" / e["arquivo"])
+            elif e["tipo"] == "imagem":
                 rect(c, b, fill=(0.80, 0.80, 0.80))
                 c.setStrokeColorRGB(0.6, 0.6, 0.6)
                 c.line(b[0] * mm, (H - b[1]) * mm, b[2] * mm, (H - b[3]) * mm)

@@ -111,7 +111,9 @@ var D = {"paginas": [{"numero": 142, "lado": "esquerda", "modelo": "abertura", "
         var r = pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: lCont,
                                    contentType: ContentType.GRAPHIC_TYPE, strokeWeight: 0, fillColor: "None"});
         r.label = E.d;
-        direcional(pg, E.box, ox, "[IMAGEM] " + E.d);
+        var fi = E.arquivo ? File(File($.fileName).parent + "/links/" + E.arquivo) : null;
+        if (fi && fi.exists) { r.place(fi); r.fit(FitOptions.FILL_PROPORTIONALLY); r.fit(FitOptions.CENTER_CONTENT); }
+        else direcional(pg, E.box, ox, "[IMAGEM] " + E.d);
       } else if (E.tipo == "tabela") {
         var r2 = pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: lDir, fillColor: "None",  // só marca a área; não imprime
                                     strokeColor: cor("Mundo-Cor"), strokeWeight: "0.5pt"});
