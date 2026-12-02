@@ -44,6 +44,6 @@
   e `figurino.md` (10 parágrafos, 835 palavras). Conferido: texto idêntico ao original (só quebras de bloco).
 - `*itálico*` do Doc (títulos de obras) vira Italic no InDesign (GREP), sem alterar o texto.
 - Diagramação: 1º parágrafo na caixa de cor; demais correm em quadros encadeados. Conceito de Arte pp. 144–147,
-  Figurino pp. 172–175. Páginas ajustadas para caber (plano: 44 pp, 142–185). Gerador avisa se sobrar texto.
+  Figurino pp. 170–173. Páginas ajustadas para caber (plano: 44 pp, 142–185). Gerador avisa se sobrar texto.
 - Pastas do Drive "melchior" (personagem), "produção de arte" (ambiente) e "cartela de cores": vazias para o conector.
 - Textura de concreto: Rayana pediu para deixar sem por enquanto.
