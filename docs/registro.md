@@ -53,4 +53,4 @@
   (mestres, cores, estilos, camadas, quadros de imagem, textos encadeados, folio automático, textura vinculada).
 - Verificado aqui: 179 XML bem formados; geometria redesenhada a partir do próprio IDML confere com a prévia.
   NÃO testado em InDesign (não disponível aqui).
-- IDML v2: ordem das camadas corrigida (Fundo estava no topo e cobria o conteúdo). Textura precisou ser revinculada à mão (link relativo não resolve).
+- IDML: ordem das camadas estava CERTA (1ª listada = de baixo; confirmado pela Rayana); mudança desfeita. Conteúdo não aparece: em diagnóstico. Textura precisou ser revinculada à mão (link relativo não resolve).
