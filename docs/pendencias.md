@@ -5,3 +5,5 @@
 - [ ] Link do Google Drive com os originais (quando for a hora)
 - [ ] Escopo detalhado do Caderno de Arte
 - [ ] Formato dos modelos (InDesign .indd/.idml, PDF, imagem?)
+- [ ] Confirmar: "páginas simples" = exportar PDF página a página (doc com páginas espelhadas para as margens espelhadas)?
+- [ ] Confirmar que `Melchior_base.idml` abre no InDesign da Rayana
