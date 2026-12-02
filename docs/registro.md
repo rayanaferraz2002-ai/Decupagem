@@ -33,3 +33,8 @@
   atravessando a lombada, bilhete manuscrito recortado na página direita. Título manuscrito branco "Caderno / DE ARTE"
   embaixo à esquerda; crédito manuscrito "por Mariana Pastore e Rosa Albergaria" embaixo à direita.
 - Arquivo em alta: Drive "Capa livro" 1.png / 2.png (~47 MB cada) — falta upload aqui para medir.
+
+## 2026-12-02 — Texturas
+- `patterns/texturas/textura-papel-amassado.jpg` → fundo do mestre A-Claro (`links/papel.jpg`, girada para retrato).
+- `patterns/texturas/textura-imagem-concreto.jpg` → "textura na imagem toda": uso a confirmar (sobreposição nas fotos? modo de mesclagem?).
+- Ambas 2000×1333 px → ~155–165 ppi em A4+sangria: **abaixo dos 300 ppi** da gráfica. Pedir versões maiores.

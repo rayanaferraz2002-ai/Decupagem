@@ -74,7 +74,7 @@ PAGS = resolver()
 def jsx():
     estilos = M["estilos"]
     cores = {k: v["rgb"] for k, v in M["cores"].items()}
-    dados = {"paginas": PAGS, "estilos": estilos, "cores": cores, "mestres": M["paginas_mestre"],
+    dados = {"paginas": PAGS, "estilos": estilos, "cores": cores, "mestres": M["paginas_mestre"], "texturas": M.get("texturas_mestre", {}),
              "folio": M["folio"], "traco": M["caixa_traco_pt"], "W": W, "H": H,
              "sangria": M["pagina"]["sangria"], "primeira": P["primeira_pagina"], "caderno": CAD}
     return "// Gerado por indesign/gerar_caderno.py — NÃO editar à mão; edite modelos.yaml / plano.yaml.\n" \
@@ -139,6 +139,14 @@ JSX_CORPO = r'''
       if (fundo) {
         var b = esq ? [-D.sangria, -D.sangria, D.H + D.sangria, D.W] : [-D.sangria, ox, D.H + D.sangria, ox + D.W + D.sangria];
         pg.rectangles.add({geometricBounds: b, fillColor: cor(fundo), strokeWeight: 0, itemLayer: lFundo});
+      }
+      var tx = D.texturas[nomes[i]];
+      if (tx) {
+        var bt = esq ? [-D.sangria, -D.sangria, D.H + D.sangria, D.W] : [-D.sangria, ox, D.H + D.sangria, ox + D.W + D.sangria];
+        var arq = File(File($.fileName).parent + "/links/" + tx);
+        var rt = pg.rectangles.add({geometricBounds: bt, strokeWeight: 0, itemLayer: lFundo});
+        if (arq.exists) { rt.place(arq); rt.fit(FitOptions.FILL_PROPORTIONALLY); rt.fit(FitOptions.CENTER_CONTENT); }
+        else alert("Textura não encontrada: " + arq.fsName);
       }
       var fx = esq ? [D.folio.x_externo, D.folio.x_externo + D.folio.largura]
                    : [D.W - D.folio.x_externo - D.folio.largura, D.W - D.folio.x_externo];
@@ -296,6 +304,9 @@ def previa(destino):
         fundo = M["paginas_mestre"][pg["mestre"]]
         if fundo:
             rect(c, [0, 0, W, H], fill=RGB[fundo])
+        tx = M.get("texturas_mestre", {}).get(pg["mestre"])
+        if tx:
+            c.drawImage(str(RAIZ / "indesign" / CAD / "links" / tx), 0, 0, W * mm, H * mm, preserveAspectRatio=False)
         for e in [e for e in els if e["tipo"] == "imagem"] + [e for e in els if e["tipo"] != "imagem"]:
             b = e["box"]
             if e["tipo"] == "imagem":

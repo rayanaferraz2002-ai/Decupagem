@@ -61,6 +61,8 @@ paginas_mestre:          # fundo de cada mestre (o folio entra em todas)
   A-Claro: Fundo-Claro
   B-Mundo: Mundo-Cor
   C-Livre: null          # foto ou desenho sangrado por cima
+texturas_mestre:         # imagem sangrada sobre o fundo do mestre (arquivos em indesign/<caderno>/links/)
+  A-Claro: papel.jpg     # Rayana: textura de papel amassado (2000×1333 px → ~155–165 ppi em A4+sangria: ABAIXO de 300)
 
 # Modelos. box = [x0, y0, x1, y1] (página direita). Elementos:
 #   caixa (moldura branca) · imagem (quadro vazio + direcional) · texto (estilo + conteúdo)
