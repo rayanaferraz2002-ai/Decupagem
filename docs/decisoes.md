@@ -24,3 +24,6 @@ Leitura do moodboard (referência visual; não são valores de modelo, nada entr
   Motivo: serifa suave de traço caligráfico (combina com o diário e com a Gladly Mailed), feita para texto longo, família completa (pesos + itálico, acentuação PT completa).
 - Aplicada em Texto e Texto-Branco; corpo/entrelinha mantidos do TdS (12/25). Amostra comparativa 12/25 × 12/18 em `saida/amostra-texto-alegreya.png`.
 - Legendas, folio e equipe seguem em Work Sans até decisão.
+
+## 2026-12-02 — Legendas em Alegreya
+- Rayana: legendas também em Alegreya (Italic), mantendo o tamanho 9/10,8 pt.

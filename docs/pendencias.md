@@ -12,7 +12,7 @@
 - [ ] Cor do "mundo" Arte (hoje = vermelho do Todos os Sons, provisório)
 - [ ] Corpo dos títulos em Gladly Mailed (hoje = corpos do TdS; ajustar com a fonte real)
 - [ ] Entrelinha do texto em Alegreya: 12/25 (TdS) ou 12/18 (amostra em saida/)
-- [ ] Legendas, folio e equipe: manter Work Sans ou passar para Alegreya
+- [ ] Folio e equipe: manter Work Sans ou passar para Alegreya
 - [ ] Textura de concreto: onde entra (sobre as fotos? página toda?)
 - [ ] Texturas em alta (≥ 2598×3626 px); hoje ~157 ppi
 
@@ -24,4 +24,5 @@
 - [x] Páginas simples: confirmado pelo PDF final de Todos os Sons
 - [x] Todos os Sons recebido e medido
 - [x] Modelos virão em .idml · link do Drive recebido
+- [x] Legendas em Alegreya Italic, tamanho mantido 9/10,8 (02/12)
 - [x] Estética: diário · fonte de títulos Gladly Mailed · texto Alegreya · textura de papel

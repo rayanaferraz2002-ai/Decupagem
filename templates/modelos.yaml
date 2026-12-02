@@ -35,7 +35,7 @@ cores:                   # o "mundo" de cada caderno é um swatch: trocar aqui t
 fontes:
   titulos: Gladly Mailed     # Rayana 02/12: Adobe Fonts, Regular (ativar no Creative Cloud) — corpos ainda os do TdS
   texto: Alegreya            # escolhida 02/12 (Rayana pediu serifa leve e legível); OFL, arquivos em fontes/
-  apoio: Work Sans           # legendas, folio, equipe — TdS, a confirmar
+  apoio: Work Sans           # folio e equipe — TdS, a confirmar (legendas → Alegreya Italic, 02/12)
 previa_substituta:           # só para a prévia em PDF (Adobe Fonts não pode ser baixada aqui)
   Gladly Mailed/Regular: Caveat-VF.ttf
 
@@ -50,8 +50,8 @@ estilos:                 # corpo/entrelinha em pt — MEDIDOS no TdS
   Subtitulo:         {fonte: Work Sans,  estilo: Regular, corpo: 20, entrelinha: 24, cor: Paper}
   Texto:             {fonte: Alegreya,  estilo: Regular, corpo: 12, entrelinha: 25, cor: Mundo-Texto, alinhamento: justificado}
   Texto-Branco:      {fonte: Alegreya,  estilo: Regular, corpo: 12, entrelinha: 25, cor: Paper, alinhamento: justificado}
-  Legenda:           {fonte: Work Sans,  estilo: Italic,  corpo: 9,  entrelinha: 10.8, cor: Mundo-Texto}
-  Legenda-Branca:    {fonte: Work Sans,  estilo: Italic,  corpo: 9,  entrelinha: 10.8, cor: Paper}
+  Legenda:           {fonte: Alegreya,  estilo: Italic,  corpo: 9,  entrelinha: 10.8, cor: Mundo-Texto}
+  Legenda-Branca:    {fonte: Alegreya,  estilo: Italic,  corpo: 9,  entrelinha: 10.8, cor: Paper}
   Equipe-Funcao:     {fonte: Work Sans,  estilo: Regular, corpo: 20, entrelinha: 24, cor: Paper, alinhamento: centro}
   Equipe-Nome:       {fonte: Work Sans,  estilo: Regular, corpo: 12, entrelinha: 20, cor: Paper, alinhamento: centro}
   Folio:             {fonte: Work Sans,  estilo: Regular, corpo: 14, entrelinha: 14, cor: Black}
