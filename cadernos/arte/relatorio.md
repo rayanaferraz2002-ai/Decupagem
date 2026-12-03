@@ -1,9 +1,9 @@
 # Relatório — Caderno de Arte
 
-Gerado em 02/12/2026 por `verificar.py`. Estado: **rascunho**.
+Gerado em 03/12/2026 por `verificar.py`. Estado: **rascunho**.
 
 - Páginas: 45 (142–186)
-- Resultado: 8 OK · 3 avisos · 0 falhas
+- Resultado: 7 OK · 3 avisos · 1 falhas
 
 | | Verificação | Detalhe |
 |---|---|---|
@@ -11,7 +11,7 @@ Gerado em 02/12/2026 por `verificar.py`. Estado: **rascunho**.
 | OK | Pares de páginas abrem em página esquerda (par) | [] |
 | OK | Estilos usados existem |  |
 | OK | Cores usadas existem |  |
-| OK | Elementos dentro do corte + sangria (5 mm) |  |
+| FALHA | Elementos dentro do corte + sangria (5 mm) | p146 imagem, p146 imagem |
 | OK | Fonte Alegreya | arquivo em fontes/ |
 | AVISO | Fonte Gladly Mailed | Adobe Fonts: ativar no Creative Cloud; não vai no pacote; prévia usa substituta |
 | OK | Fonte Work Sans | arquivo em fontes/ |

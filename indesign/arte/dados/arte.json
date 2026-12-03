@@ -8,24 +8,48 @@
    {
     "tipo": "imagem",
     "box": [
+     -2.7,
      -5,
-     -5,
-     210,
-     302
+     422.2,
+     301.9
     ],
-    "d": "CAPA DO CADERNO DE ARTE (crédito: por Maria Pastore e Rosa Albergaria) — página esquerda: 1.png",
+    "d": "CAPA DO CADERNO DE ARTE (crédito: por Maria Pastore e Rosa Albergaria)",
     "spread": true
    },
    {
-    "tipo": "imagem",
+    "tipo": "texto",
     "box": [
-     210,
-     -5,
-     425,
-     302
+     18.0,
+     198.0,
+     166.6,
+     263.0
     ],
-    "d": "CAPA DO CADERNO DE ARTE (crédito: por Maria Pastore e Rosa Albergaria) — página direita: 2.png",
-    "spread": true
+    "estilo": "Titulo-Capa",
+    "conteudo": "Caderno\rde Arte",
+    "spread": true,
+    "paragrafos": [
+     [
+      "Caderno",
+      "Titulo-Capa"
+     ],
+     [
+      "de Arte",
+      "Titulo-Capa"
+     ]
+    ]
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     320.0,
+     238.8,
+     389.0,
+     262.8
+    ],
+    "estilo": "Titulo-Capa-Credito",
+    "conteudo": "",
+    "spread": true,
+    "paragrafos": []
    }
   ]
  },
@@ -45,34 +69,33 @@
    {
     "tipo": "texto",
     "box": [
-     25.599999999999994,
-     78.0,
-     174.1,
-     140.0
+     35.900000000000006,
+     99.0,
+     184.4,
+     161.0
     ],
-    "estilo": "Titulo-Caixa",
-    "alinhamento": "centro",
+    "estilo": "Titulo-Divisao",
     "conteudo": "Conceito\rde Arte",
     "paragrafos": [
      [
       "Conceito",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ],
      [
       "de Arte",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ]
     ]
    },
    {
     "tipo": "texto",
     "box": [
-     62.900000000000006,
-     150.0,
-     153.6,
-     270.0
+     64.80000000000001,
+     175.2,
+     155.5,
+     295.2
     ],
-    "estilo": "Texto-Branco",
+    "estilo": "Texto",
     "conteudo": "",
     "corpo": true,
     "historia": "conceito_arte:1",
@@ -111,21 +134,32 @@
    {
     "tipo": "imagem",
     "box": [
-     -5,
-     -5,
-     210,
-     302
+     -0.5,
+     29.0,
+     200.3,
+     313.0
     ],
     "d": "Moodboard geral",
     "arquivo": "imagens/148_moodboard.jpg"
    },
    {
+    "tipo": "imagem",
+    "box": [
+     -44.0,
+     -35.5,
+     222.0,
+     342.0
+    ],
+    "d": "papel com fita",
+    "arquivo_fixo": "Papel.png"
+   },
+   {
     "tipo": "texto",
     "box": [
-     15.0,
-     197.1,
+     69.4,
+     23.2,
      195.0,
-     218.3
+     44.4
     ],
     "estilo": "Titulo-Caixa",
     "conteudo": "",
@@ -142,34 +176,33 @@
    {
     "tipo": "texto",
     "box": [
-     35.9,
-     78.0,
-     184.4,
-     140.0
+     25.6,
+     99.0,
+     174.1,
+     161.0
     ],
-    "estilo": "Titulo-Caixa",
-    "alinhamento": "centro",
+    "estilo": "Titulo-Divisao",
     "conteudo": "Concept dos\rPersonagens",
     "paragrafos": [
      [
       "Concept dos",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ],
      [
       "Personagens",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ]
     ]
    },
    {
     "tipo": "texto",
     "box": [
-     56.4,
-     150.0,
-     147.1,
-     270.0
+     54.5,
+     175.2,
+     145.2,
+     295.2
     ],
-    "estilo": "Texto-Branco",
+    "estilo": "Texto",
     "conteudo": "",
     "corpo": true,
     "paragrafos": []
@@ -1350,34 +1383,33 @@
    {
     "tipo": "texto",
     "box": [
-     25.599999999999994,
-     78.0,
-     174.1,
-     140.0
+     35.900000000000006,
+     99.0,
+     184.4,
+     161.0
     ],
-    "estilo": "Titulo-Caixa",
-    "alinhamento": "centro",
+    "estilo": "Titulo-Divisao",
     "conteudo": "Produção\rde Arte",
     "paragrafos": [
      [
       "Produção",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ],
      [
       "de Arte",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ]
     ]
    },
    {
     "tipo": "texto",
     "box": [
-     62.900000000000006,
-     150.0,
-     153.6,
-     270.0
+     64.80000000000001,
+     175.2,
+     155.5,
+     295.2
     ],
-    "estilo": "Texto-Branco",
+    "estilo": "Texto",
     "conteudo": "",
     "corpo": true,
     "paragrafos": []
@@ -1960,30 +1992,29 @@
    {
     "tipo": "texto",
     "box": [
-     35.9,
-     78.0,
-     184.4,
-     140.0
+     25.6,
+     99.0,
+     174.1,
+     161.0
     ],
-    "estilo": "Titulo-Caixa",
-    "alinhamento": "centro",
+    "estilo": "Titulo-Divisao",
     "conteudo": "Figurino",
     "paragrafos": [
      [
       "Figurino",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ]
     ]
    },
    {
     "tipo": "texto",
     "box": [
-     56.4,
-     150.0,
-     147.1,
-     270.0
+     54.5,
+     175.2,
+     145.2,
+     295.2
     ],
-    "estilo": "Texto-Branco",
+    "estilo": "Texto",
     "conteudo": "",
     "corpo": true,
     "paragrafos": []
@@ -1999,34 +2030,33 @@
    {
     "tipo": "texto",
     "box": [
-     25.599999999999994,
-     78.0,
-     174.1,
-     140.0
+     35.900000000000006,
+     99.0,
+     184.4,
+     161.0
     ],
-    "estilo": "Titulo-Caixa",
-    "alinhamento": "centro",
+    "estilo": "Titulo-Divisao",
     "conteudo": "Conceito\rde Figurino",
     "paragrafos": [
      [
       "Conceito",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ],
      [
       "de Figurino",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ]
     ]
    },
    {
     "tipo": "texto",
     "box": [
-     62.900000000000006,
-     150.0,
-     153.6,
-     270.0
+     64.80000000000001,
+     175.2,
+     155.5,
+     295.2
     ],
-    "estilo": "Texto-Branco",
+    "estilo": "Texto",
     "conteudo": "",
     "corpo": true,
     "historia": "figurino:1",

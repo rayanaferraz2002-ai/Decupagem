@@ -48,11 +48,11 @@ estilos:                 # corpo/entrelinha em pt — MEDIDOS no TdS
   Titulo-Fino-Sobre: {fonte: Gladly Mailed, estilo: Regular, corpo: 30, entrelinha: 30, cor: Mundo-Texto}
   Titulo-Abertura:   {fonte: Gladly Mailed, estilo: Regular, corpo: 60, entrelinha: 60, cor: Paper}
   Subtitulo:         {fonte: Work Sans,  estilo: Regular, corpo: 20, entrelinha: 24, cor: Paper}
-  Texto:             {fonte: Alegreya,  estilo: Regular, corpo: 12, entrelinha: 14, cor: Mundo-Texto, alinhamento: justificado}
+  Texto:             {fonte: Alegreya,  estilo: Italic, corpo: 12, entrelinha: 14, cor: Black, alinhamento: justificado}   # Italic MEDIDO no PDF da Rayana 03/12 (L02, L03)
   Texto-Branco:      {fonte: Alegreya,  estilo: Regular, corpo: 12, entrelinha: 14, cor: Paper, alinhamento: justificado}
-  Titulo-Capa:       {fonte: Gladly Mailed, estilo: Regular, corpo: 113, entrelinha: 82, cor: Paper, alinhamento: centro}   # MEDIDO layouts Rayana 03/12 (L01); 2ª linha em caixa-alta ("DE ARTE"); cor a confirmar
-  Titulo-Capa-Credito: {fonte: Gladly Mailed, estilo: Regular, corpo: 25, entrelinha: 28, cor: Paper, alinhamento: direita}   # MEDIDO L01; cor a confirmar
-  Titulo-Divisao:    {fonte: Gladly Mailed, estilo: Regular, corpo: 94, entrelinha: 65, cor: Paper, alinhamento: centro}   # MEDIDO L02; cor a confirmar
+  Titulo-Capa:       {fonte: Gladly Mailed, estilo: Regular, corpo: 113, entrelinha: 82, cor: Black, alinhamento: centro}   # MEDIDO layouts Rayana 03/12 (L01); 2ª linha em caixa-alta ("DE ARTE"); cor Black medida no PDF dela 03/12
+  Titulo-Capa-Credito: {fonte: Gladly Mailed, estilo: Regular, corpo: 25, entrelinha: 28, cor: Black, alinhamento: direita}   # MEDIDO L01; cor Black medida no PDF dela 03/12
+  Titulo-Divisao:    {fonte: Gladly Mailed, estilo: Regular, corpo: 94, entrelinha: 65, cor: Black, alinhamento: centro}   # MEDIDO L02; cor Black medida no PDF dela 03/12
   Anotacao:          {fonte: Gladly Mailed, estilo: Regular, corpo: 20, entrelinha: 22, cor: Mundo-Texto}   # SEM MEDIDA — "rascunho" pedido pela Rayana 02/12 (frases das pranchas); confirmar corpo
   Anotacao-Branca:   {fonte: Gladly Mailed, estilo: Regular, corpo: 20, entrelinha: 22, cor: Paper}
   Legenda:           {fonte: Alegreya,  estilo: Italic,  corpo: 9,  entrelinha: 10.8, cor: Mundo-Texto}
@@ -94,7 +94,7 @@ modelos:
     mestre: B-Mundo
     elementos:
       - {tipo: texto,  box: [25.6, 99.0, 174.1, 161.0], estilo: Titulo-Divisao, conteudo: "{titulo}"}   # MEDIDO L02 Rayana 03/12
-      - {tipo: texto,  box: [54.5, 175.2, 145.2, 295.2], estilo: Texto-Branco, conteudo: "{d}", corpo: true}
+      - {tipo: texto,  box: [54.5, 175.2, 145.2, 295.2], estilo: Texto, conteudo: "{d}", corpo: true}
 
   texto:                 # TdS 157 — página inteira de texto
     mestre: A-Claro

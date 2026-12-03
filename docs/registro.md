@@ -115,3 +115,14 @@
 - Estilos: nenhum estilo alterado; corpos são substituições locais (113, 94, 25). Cores dos títulos nesse arquivo eram Black (arquivo só-texto) → cor real a confirmar.
 - FALTAM os vínculos: Fundo.png, Fundo 4.png, Fundo 5.png, CADERNO DE ARTE.png, Moodboard 2 arte - Melchior_.png.
 - modelos.yaml: estilos Titulo-Capa, Titulo-Capa-Credito, Titulo-Divisao; modelos abertura, caixa_texto, abertura_pagina atualizados; novo texto_base_imagem (dela).
+
+## 03/12 — vínculos dos layouts v1 + PDF exportado → patterns/layouts_rayana_v1/
+- Recebido (chat): 10 imagens (webp ~1409×2000 px ≈ 170 ppi, comprimidas pelo chat) → Links/: CADERNO DE ARTE.png, Fundo.png (concreto + mão),
+  Fundo 4.png (concreto liso), Fundo 5.png (concreto + tinta amarela/rosa + fita), Moodboard 2 arte - Melchior_.png; extras sem uso no IDML:
+  papel bolinhas, papel Trident "tirar lixo", concreto mão (variante); cópias do chat de Papel/Papel_2 (já tínhamos em 300 ppi).
+  Identificação feita comparando com as páginas do PDF (diferença de pixels).
+- Recebido: Melchior_Modelos_Texto.pdf (31 pp, exportado do InDesign) e o IDML de novo (idêntico ao anterior).
+- Medido no PDF: títulos e texto em Black (CMYK 0/0/0/100); corpo dos textos em Alegreya Italic 12; folio Work Sans 14 Black.
+- modelos.yaml: Titulo-Capa, Titulo-Capa-Credito, Titulo-Divisao → cor Black; Texto → Italic e Black; caixa_texto usa Texto (escuro), não Texto-Branco.
+- O PDF mostra também, sem fundo, os layouts 21–31: Melchior (personagem), Life Style, Body Language, Ambiente 1/Desenho de produção,
+  Acessórios, Referências, Cartela de Cores, Memorial Descritivo, texto, Equipe de Arte.
