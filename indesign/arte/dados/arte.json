@@ -2115,10 +2115,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Dressing",
+    "conteudo": "Referências Arquitetônicas",
     "paragrafos": [
      [
-      "Dressing",
+      "Referências Arquitetônicas",
       "Titulo-Fino-50"
      ]
     ]
@@ -2131,7 +2131,7 @@
      178.1,
      262.1
     ],
-    "d": "Dressing — PDF > 10 MB (a preencher)"
+    "d": "Referências Arquitetônicas — Túmulo de Moritz (a preencher)"
    }
   ]
  },
@@ -2235,10 +2235,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Planta Baixa",
+    "conteudo": "Referências de Locação",
     "paragrafos": [
      [
-      "Planta Baixa",
+      "Referências de Locação",
       "Titulo-Fino-50"
      ]
     ]
@@ -2251,7 +2251,7 @@
      178.4,
      262.1
     ],
-    "d": "Planta baixa — Túmulo de Moritz (a preencher)"
+    "d": "Referências de Locação — Túmulo de Moritz (a preencher)"
    }
   ]
  },
@@ -2284,10 +2284,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Cartela de Cores",
+    "conteudo": "Planta Baixa",
     "paragrafos": [
      [
-      "Cartela de Cores",
+      "Planta Baixa",
       "Titulo-Fino-50"
      ]
     ]
@@ -2300,14 +2300,14 @@
      178.1,
      262.1
     ],
-    "d": "Cartela de cores — Túmulo de Moritz (a preencher)"
+    "d": "Planta Baixa — Túmulo de Moritz (a preencher)"
    }
   ]
  },
  {
   "numero": 174,
   "lado": "esquerda",
-  "modelo": "tabela",
+  "modelo": "cartela",
   "mestre": "A-Claro",
   "elementos": [
    {
@@ -2326,30 +2326,30 @@
    {
     "tipo": "texto",
     "box": [
-     15.300000000000011,
-     27.8,
-     184.8,
-     65.2
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Memorial Descritivo",
+    "conteudo": "Props",
     "paragrafos": [
      [
-      "Memorial Descritivo",
+      "Props",
       "Titulo-Fino-50"
      ]
     ]
    },
    {
-    "tipo": "tabela",
+    "tipo": "imagem",
     "box": [
-     15.300000000000011,
-     72.7,
-     184.8,
-     272.0
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
     ],
-    "d": "[TABELA] Memorial descritivo — Túmulo de Moritz (a preencher)"
+    "d": "Props — Túmulo de Moritz (a preencher)"
    }
   ]
  },
@@ -2382,10 +2382,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Planta Baixa",
+    "conteudo": "Dressing",
     "paragrafos": [
      [
-      "Planta Baixa",
+      "Dressing",
       "Titulo-Fino-50"
      ]
     ]
@@ -2398,12 +2398,110 @@
      178.1,
      262.1
     ],
-    "d": "Planta baixa — Túmulo Desconhecido (a preencher)"
+    "d": "Dressing — Túmulo de Moritz (a preencher)"
    }
   ]
  },
  {
   "numero": 176,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_trident.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Cartela de Cores",
+    "paragrafos": [
+     [
+      "Cartela de Cores",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Cartela de Cores — Túmulo de Moritz (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 177,
+  "lado": "direita",
+  "modelo": "tabela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     25.2,
+     27.8,
+     194.7,
+     65.2
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Memorial Descritivo",
+    "paragrafos": [
+     [
+      "Memorial Descritivo",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "box": [
+     25.2,
+     72.7,
+     194.7,
+     272.0
+    ],
+    "d": "[TABELA] Memorial descritivo — Túmulo de Moritz (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 178,
   "lado": "esquerda",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
@@ -2467,14 +2565,210 @@
   ]
  },
  {
-  "numero": 177,
+  "numero": 179,
   "lado": "direita",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
   "elementos": []
  },
  {
-  "numero": 178,
+  "numero": 180,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Referências Arquitetônicas",
+    "paragrafos": [
+     [
+      "Referências Arquitetônicas",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Referências Arquitetônicas — Túmulo Desconhecido (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 181,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao_2.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Referências de Locação",
+    "paragrafos": [
+     [
+      "Referências de Locação",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Referências de Locação — Túmulo Desconhecido (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 182,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_trident.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Planta Baixa",
+    "paragrafos": [
+     [
+      "Planta Baixa",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Planta Baixa — Túmulo Desconhecido (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 183,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Props",
+    "paragrafos": [
+     [
+      "Props",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Props — Túmulo Desconhecido (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 184,
   "lado": "esquerda",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -2502,10 +2796,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Cartela de Cores",
+    "conteudo": "Dressing",
     "paragrafos": [
      [
-      "Cartela de Cores",
+      "Dressing",
       "Titulo-Fino-50"
      ]
     ]
@@ -2518,14 +2812,14 @@
      178.4,
      262.1
     ],
-    "d": "Cartela de cores — Túmulo Desconhecido (a preencher)"
+    "d": "Dressing — Túmulo Desconhecido (a preencher)"
    }
   ]
  },
  {
-  "numero": 179,
+  "numero": 185,
   "lado": "direita",
-  "modelo": "tabela",
+  "modelo": "cartela",
   "mestre": "A-Claro",
   "elementos": [
    {
@@ -2544,9 +2838,58 @@
    {
     "tipo": "texto",
     "box": [
-     25.2,
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Cartela de Cores",
+    "paragrafos": [
+     [
+      "Cartela de Cores",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Cartela de Cores — Túmulo Desconhecido (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 186,
+  "lado": "esquerda",
+  "modelo": "tabela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     15.300000000000011,
      27.8,
-     194.7,
+     184.8,
      65.2
     ],
     "estilo": "Titulo-Fino-50",
@@ -2562,9 +2905,9 @@
    {
     "tipo": "tabela",
     "box": [
-     25.2,
+     15.300000000000011,
      72.7,
-     194.7,
+     184.8,
      272.0
     ],
     "d": "[TABELA] Memorial descritivo — Túmulo Desconhecido (a preencher)"
@@ -2572,7 +2915,56 @@
   ]
  },
  {
-  "numero": 180,
+  "numero": 187,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao_2.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Referências Arquitetônicas",
+    "paragrafos": [
+     [
+      "Referências Arquitetônicas",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Referências Arquitetônicas — 13 Almas (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 188,
   "lado": "esquerda",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
@@ -2636,114 +3028,16 @@
   ]
  },
  {
-  "numero": 181,
+  "numero": 189,
   "lado": "direita",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
   "elementos": []
  },
  {
-  "numero": 182,
+  "numero": 190,
   "lado": "esquerda",
   "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     -5,
-     -5,
-     210,
-     302
-    ],
-    "arquivo": "fundos/papel_trident.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.900000000000006,
-     38.7,
-     178.4,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Planta Baixa",
-    "paragrafos": [
-     [
-      "Planta Baixa",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.900000000000006,
-     80.0,
-     178.4,
-     262.1
-    ],
-    "d": "Planta baixa — 13 Almas (a preencher)"
-   }
-  ]
- },
- {
-  "numero": 183,
-  "lado": "direita",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     0,
-     -5,
-     215,
-     302
-    ],
-    "arquivo": "fundos/concreto_mao.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.6,
-     38.7,
-     178.1,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Cartela de Cores",
-    "paragrafos": [
-     [
-      "Cartela de Cores",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.6,
-     80.0,
-     178.1,
-     262.1
-    ],
-    "d": "Cartela de cores — 13 Almas (a preencher)"
-   }
-  ]
- },
- {
-  "numero": 184,
-  "lado": "esquerda",
-  "modelo": "tabela",
   "mestre": "A-Claro",
   "elementos": [
    {
@@ -2762,35 +3056,35 @@
    {
     "tipo": "texto",
     "box": [
-     15.300000000000011,
-     27.8,
-     184.8,
-     65.2
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Memorial Descritivo",
+    "conteudo": "Referências de Locação",
     "paragrafos": [
      [
-      "Memorial Descritivo",
+      "Referências de Locação",
       "Titulo-Fino-50"
      ]
     ]
    },
    {
-    "tipo": "tabela",
+    "tipo": "imagem",
     "box": [
-     15.300000000000011,
-     72.7,
-     184.8,
-     272.0
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
     ],
-    "d": "[TABELA] Memorial descritivo — 13 Almas (a preencher)"
+    "d": "Referências de Locação — 13 Almas (a preencher)"
    }
   ]
  },
  {
-  "numero": 185,
+  "numero": 191,
   "lado": "direita",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -2834,12 +3128,208 @@
      178.1,
      262.1
     ],
-    "d": "Planta baixa — Cruz Alta (a preencher)"
+    "d": "Planta Baixa — 13 Almas (a preencher)"
    }
   ]
  },
  {
-  "numero": 186,
+  "numero": 192,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Props",
+    "paragrafos": [
+     [
+      "Props",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Props — 13 Almas (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 193,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao_2.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Dressing",
+    "paragrafos": [
+     [
+      "Dressing",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Dressing — 13 Almas (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 194,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_trident.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Cartela de Cores",
+    "paragrafos": [
+     [
+      "Cartela de Cores",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Cartela de Cores — 13 Almas (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 195,
+  "lado": "direita",
+  "modelo": "tabela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     25.2,
+     27.8,
+     194.7,
+     65.2
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Memorial Descritivo",
+    "paragrafos": [
+     [
+      "Memorial Descritivo",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "box": [
+     25.2,
+     72.7,
+     194.7,
+     272.0
+    ],
+    "d": "[TABELA] Memorial descritivo — 13 Almas (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 196,
   "lado": "esquerda",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
@@ -2903,14 +3393,112 @@
   ]
  },
  {
-  "numero": 187,
+  "numero": 197,
   "lado": "direita",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
   "elementos": []
  },
  {
-  "numero": 188,
+  "numero": 198,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Referências Arquitetônicas",
+    "paragrafos": [
+     [
+      "Referências Arquitetônicas",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Referências Arquitetônicas — Cruz Alta (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 199,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao_2.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Referências de Locação",
+    "paragrafos": [
+     [
+      "Referências de Locação",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Referências de Locação — Cruz Alta (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 200,
   "lado": "esquerda",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -2938,10 +3526,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Cartela de Cores",
+    "conteudo": "Planta Baixa",
     "paragrafos": [
      [
-      "Cartela de Cores",
+      "Planta Baixa",
       "Titulo-Fino-50"
      ]
     ]
@@ -2954,14 +3542,14 @@
      178.4,
      262.1
     ],
-    "d": "Cartela de cores — Cruz Alta (a preencher)"
+    "d": "Planta Baixa — Cruz Alta (a preencher)"
    }
   ]
  },
  {
-  "numero": 189,
+  "numero": 201,
   "lado": "direita",
-  "modelo": "tabela",
+  "modelo": "cartela",
   "mestre": "A-Claro",
   "elementos": [
    {
@@ -2980,9 +3568,156 @@
    {
     "tipo": "texto",
     "box": [
-     25.2,
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Props",
+    "paragrafos": [
+     [
+      "Props",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Props — Cruz Alta (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 202,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Dressing",
+    "paragrafos": [
+     [
+      "Dressing",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Dressing — Cruz Alta (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 203,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/papel_bolinhas.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Cartela de Cores",
+    "paragrafos": [
+     [
+      "Cartela de Cores",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Cartela de Cores — Cruz Alta (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 204,
+  "lado": "esquerda",
+  "modelo": "tabela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     15.300000000000011,
      27.8,
-     194.7,
+     184.8,
      65.2
     ],
     "estilo": "Titulo-Fino-50",
@@ -2998,9 +3733,9 @@
    {
     "tipo": "tabela",
     "box": [
-     25.2,
+     15.300000000000011,
      72.7,
-     194.7,
+     184.8,
      272.0
     ],
     "d": "[TABELA] Memorial descritivo — Cruz Alta (a preencher)"
@@ -3008,7 +3743,56 @@
   ]
  },
  {
-  "numero": 190,
+  "numero": 205,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao_2.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Referências Arquitetônicas",
+    "paragrafos": [
+     [
+      "Referências Arquitetônicas",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Referências Arquitetônicas — Capela das 13 Almas (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 206,
   "lado": "esquerda",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
@@ -3072,14 +3856,112 @@
   ]
  },
  {
-  "numero": 191,
+  "numero": 207,
   "lado": "direita",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
   "elementos": []
  },
  {
-  "numero": 192,
+  "numero": 208,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Referências de Locação",
+    "paragrafos": [
+     [
+      "Referências de Locação",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Referências de Locação — Capela das 13 Almas (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 209,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/papel_bolinhas.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Planta Baixa",
+    "paragrafos": [
+     [
+      "Planta Baixa",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Planta Baixa — Capela das 13 Almas (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 210,
   "lado": "esquerda",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -3107,10 +3989,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Planta Baixa",
+    "conteudo": "Props",
     "paragrafos": [
      [
-      "Planta Baixa",
+      "Props",
       "Titulo-Fino-50"
      ]
     ]
@@ -3123,12 +4005,12 @@
      178.4,
      262.1
     ],
-    "d": "Planta baixa — Capela das 13 Almas (a preencher)"
+    "d": "Props — Capela das 13 Almas (a preencher)"
    }
   ]
  },
  {
-  "numero": 193,
+  "numero": 211,
   "lado": "direita",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -3156,10 +4038,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Cartela de Cores",
+    "conteudo": "Dressing",
     "paragrafos": [
      [
-      "Cartela de Cores",
+      "Dressing",
       "Titulo-Fino-50"
      ]
     ]
@@ -3172,14 +4054,14 @@
      178.1,
      262.1
     ],
-    "d": "Cartela de cores — Capela das 13 Almas (a preencher)"
+    "d": "Dressing — Capela das 13 Almas (a preencher)"
    }
   ]
  },
  {
-  "numero": 194,
+  "numero": 212,
   "lado": "esquerda",
-  "modelo": "tabela",
+  "modelo": "cartela",
   "mestre": "A-Claro",
   "elementos": [
    {
@@ -3198,37 +4080,37 @@
    {
     "tipo": "texto",
     "box": [
-     15.300000000000011,
-     27.8,
-     184.8,
-     65.2
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Memorial Descritivo",
+    "conteudo": "Cartela de Cores",
     "paragrafos": [
      [
-      "Memorial Descritivo",
+      "Cartela de Cores",
       "Titulo-Fino-50"
      ]
     ]
    },
    {
-    "tipo": "tabela",
+    "tipo": "imagem",
     "box": [
-     15.300000000000011,
-     72.7,
-     184.8,
-     272.0
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
     ],
-    "d": "[TABELA] Memorial descritivo — Capela das 13 Almas (a preencher)"
+    "d": "Cartela de Cores — Capela das 13 Almas (a preencher)"
    }
   ]
  },
  {
-  "numero": 195,
+  "numero": 213,
   "lado": "direita",
-  "modelo": "cartela",
+  "modelo": "tabela",
   "mestre": "A-Claro",
   "elementos": [
    {
@@ -3247,35 +4129,35 @@
    {
     "tipo": "texto",
     "box": [
-     31.6,
-     38.7,
-     178.1,
-     56.3
+     25.2,
+     27.8,
+     194.7,
+     65.2
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Planta Baixa",
+    "conteudo": "Memorial Descritivo",
     "paragrafos": [
      [
-      "Planta Baixa",
+      "Memorial Descritivo",
       "Titulo-Fino-50"
      ]
     ]
    },
    {
-    "tipo": "imagem",
+    "tipo": "tabela",
     "box": [
-     31.6,
-     80.0,
-     178.1,
-     262.1
+     25.2,
+     72.7,
+     194.7,
+     272.0
     ],
-    "d": "Planta baixa — Jardim do Cemitério (a preencher)"
+    "d": "[TABELA] Memorial descritivo — Capela das 13 Almas (a preencher)"
    }
   ]
  },
  {
-  "numero": 196,
+  "numero": 214,
   "lado": "esquerda",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
@@ -3339,938 +4221,11 @@
   ]
  },
  {
-  "numero": 197,
+  "numero": 215,
   "lado": "direita",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
   "elementos": []
- },
- {
-  "numero": 198,
-  "lado": "esquerda",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     -5,
-     -5,
-     210,
-     302
-    ],
-    "arquivo": "fundos/concreto_tinta.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.900000000000006,
-     38.7,
-     178.4,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Cartela de Cores",
-    "paragrafos": [
-     [
-      "Cartela de Cores",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.900000000000006,
-     80.0,
-     178.4,
-     262.1
-    ],
-    "d": "Cartela de cores — Jardim do Cemitério (a preencher)"
-   }
-  ]
- },
- {
-  "numero": 199,
-  "lado": "direita",
-  "modelo": "tabela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     0,
-     -5,
-     215,
-     302
-    ],
-    "arquivo": "fundos/concreto_mao_2.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     25.2,
-     27.8,
-     194.7,
-     65.2
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Memorial Descritivo",
-    "paragrafos": [
-     [
-      "Memorial Descritivo",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "tabela",
-    "box": [
-     25.2,
-     72.7,
-     194.7,
-     272.0
-    ],
-    "d": "[TABELA] Memorial descritivo — Jardim do Cemitério (a preencher)"
-   }
-  ]
- },
- {
-  "numero": 200,
-  "lado": "esquerda",
-  "modelo": "caixa_texto",
-  "mestre": "B-Mundo",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     -5,
-     -5,
-     210,
-     302
-    ],
-    "arquivo": "fundos/concreto_mao.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     25.599999999999994,
-     99.0,
-     174.1,
-     161.0
-    ],
-    "estilo": "Titulo-Divisao",
-    "conteudo": "Figurino",
-    "paragrafos": [
-     [
-      "Figurino",
-      "Titulo-Divisao"
-     ]
-    ]
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     54.5,
-     175.2,
-     145.2,
-     295.2
-    ],
-    "estilo": "Texto",
-    "conteudo": "",
-    "corpo": true,
-    "paragrafos": []
-   }
-  ]
- },
- {
-  "numero": 201,
-  "lado": "direita",
-  "modelo": "caixa_texto",
-  "mestre": "B-Mundo",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     0,
-     -5,
-     215,
-     302
-    ],
-    "arquivo": "fundos/concreto_mao.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     35.9,
-     99.0,
-     184.4,
-     161.0
-    ],
-    "estilo": "Titulo-Divisao",
-    "conteudo": "Conceito de\rFigurino",
-    "paragrafos": [
-     [
-      "Conceito de",
-      "Titulo-Divisao"
-     ],
-     [
-      "Figurino",
-      "Titulo-Divisao"
-     ]
-    ]
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     64.8,
-     175.2,
-     155.5,
-     295.2
-    ],
-    "estilo": "Texto",
-    "conteudo": "",
-    "corpo": true,
-    "historia": "figurino:1",
-    "paragrafos": []
-   }
-  ]
- },
- {
-  "numero": 202,
-  "lado": "esquerda",
-  "modelo": "texto",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     -5,
-     -5,
-     210,
-     302
-    ],
-    "arquivo": "fundos/concreto_liso.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     15.0,
-     21.1,
-     185.1,
-     274.2
-    ],
-    "estilo": "Texto",
-    "conteudo": "",
-    "corpo": true,
-    "historia": "figurino:2-",
-    "paragrafos": []
-   }
-  ]
- },
- {
-  "numero": 203,
-  "lado": "direita",
-  "modelo": "texto_imagem",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     0,
-     -5,
-     215,
-     302
-    ],
-    "arquivo": "fundos/papel_bolinhas.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     46.8,
-     62.5,
-     195.0,
-     146.1
-    ],
-    "estilo": "Texto",
-    "conteudo": "",
-    "corpo": true,
-    "historia": "figurino:2-",
-    "paragrafos": []
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     46.8,
-     152.0,
-     195.0,
-     250.0
-    ],
-    "d": "Imagem de referência"
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     46.8,
-     256.0,
-     195.0,
-     262.0
-    ],
-    "estilo": "Legenda",
-    "conteudo": "(1) Legenda — autor/obra (ano)",
-    "paragrafos": [
-     [
-      "(1) Legenda — autor/obra (ano)",
-      "Legenda"
-     ]
-    ]
-   }
-  ]
- },
- {
-  "numero": 204,
-  "lado": "esquerda",
-  "modelo": "abertura_pagina",
-  "mestre": "C-Livre",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     -5,
-     -5,
-     210,
-     302
-    ],
-    "arquivo": "fundos/concreto_liso.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     9.699999999999989,
-     29.0,
-     210.5,
-     313.0
-    ],
-    "d": "Moodboard de figurino — PDF > 10 MB (a preencher)"
-   },
-   {
-    "tipo": "imagem",
-    "arquivo": "fundos/papel_fita_ciano.png",
-    "mancha": [
-     96.7,
-     -0.6,
-     207.0
-    ],
-    "fixo": true,
-    "d": "papel com fita",
-    "box": [
-     -12.0,
-     -35.49,
-     254.01,
-     342.07
-    ]
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     15.0,
-     23.2,
-     140.6,
-     44.4
-    ],
-    "estilo": "Titulo-Caixa",
-    "alinhamento": "esquerda",
-    "conteudo": "Moodboard",
-    "paragrafos": [
-     [
-      "Moodboard",
-      "Titulo-Caixa"
-     ]
-    ]
-   }
-  ]
- },
- {
-  "numero": 205,
-  "lado": "direita",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     0,
-     -5,
-     215,
-     302
-    ],
-    "arquivo": "fundos/concreto_mao_2.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.6,
-     38.7,
-     178.1,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Desenho de Figurino",
-    "paragrafos": [
-     [
-      "Desenho de Figurino",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.6,
-     80.0,
-     178.1,
-     262.1
-    ],
-    "d": "Desenho de figurino — Melchior — PDF > 10 MB (a preencher)"
-   }
-  ]
- },
- {
-  "numero": 206,
-  "lado": "esquerda",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     -5,
-     -5,
-     210,
-     302
-    ],
-    "arquivo": "fundos/papel_trident.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.900000000000006,
-     38.7,
-     178.4,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Cartela de Cores",
-    "paragrafos": [
-     [
-      "Cartela de Cores",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.900000000000006,
-     80.0,
-     178.4,
-     262.1
-    ],
-    "d": "Cartela de Cores",
-    "caber": true,
-    "arquivo": "imagens/pranchas/cartela_melchior_1.png"
-   }
-  ]
- },
- {
-  "numero": 207,
-  "lado": "direita",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     0,
-     -5,
-     215,
-     302
-    ],
-    "arquivo": "fundos/concreto_mao.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.6,
-     38.7,
-     178.1,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Cartela de Cores",
-    "paragrafos": [
-     [
-      "Cartela de Cores",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.6,
-     80.0,
-     178.1,
-     262.1
-    ],
-    "d": "Cartela de Cores",
-    "caber": true,
-    "arquivo": "imagens/pranchas/cartela_melchior_2.png"
-   }
-  ]
- },
- {
-  "numero": 208,
-  "lado": "esquerda",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     -5,
-     -5,
-     210,
-     302
-    ],
-    "arquivo": "fundos/concreto_liso.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.900000000000006,
-     38.7,
-     178.4,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Acessórios",
-    "paragrafos": [
-     [
-      "Acessórios",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.900000000000006,
-     80.0,
-     178.4,
-     262.1
-    ],
-    "d": "Acessórios",
-    "caber": true,
-    "arquivo": "imagens/pranchas/acess_melchior_1.png"
-   }
-  ]
- },
- {
-  "numero": 209,
-  "lado": "direita",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     0,
-     -5,
-     215,
-     302
-    ],
-    "arquivo": "fundos/papel_bolinhas.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.6,
-     38.7,
-     178.1,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Acessórios",
-    "paragrafos": [
-     [
-      "Acessórios",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.6,
-     80.0,
-     178.1,
-     262.1
-    ],
-    "d": "Acessórios",
-    "caber": true,
-    "arquivo": "imagens/pranchas/acess_melchior_2.png"
-   }
-  ]
- },
- {
-  "numero": 210,
-  "lado": "esquerda",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     -5,
-     -5,
-     210,
-     302
-    ],
-    "arquivo": "fundos/concreto_tinta.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.900000000000006,
-     38.7,
-     178.4,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Props",
-    "paragrafos": [
-     [
-      "Props",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.900000000000006,
-     80.0,
-     178.4,
-     262.1
-    ],
-    "d": "Props",
-    "caber": true,
-    "arquivo": "imagens/pranchas/props_fig_melchior_1.png"
-   }
-  ]
- },
- {
-  "numero": 211,
-  "lado": "direita",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     0,
-     -5,
-     215,
-     302
-    ],
-    "arquivo": "fundos/concreto_mao_2.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.6,
-     38.7,
-     178.1,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Props",
-    "paragrafos": [
-     [
-      "Props",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.6,
-     80.0,
-     178.1,
-     262.1
-    ],
-    "d": "Props",
-    "caber": true,
-    "arquivo": "imagens/pranchas/props_fig_melchior_2.png"
-   }
-  ]
- },
- {
-  "numero": 212,
-  "lado": "esquerda",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     -5,
-     -5,
-     210,
-     302
-    ],
-    "arquivo": "fundos/papel_trident.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.900000000000006,
-     38.7,
-     178.4,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Props",
-    "paragrafos": [
-     [
-      "Props",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.900000000000006,
-     80.0,
-     178.4,
-     262.1
-    ],
-    "d": "Props",
-    "caber": true,
-    "arquivo": "imagens/pranchas/props_fig_melchior_3.png"
-   }
-  ]
- },
- {
-  "numero": 213,
-  "lado": "direita",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     0,
-     -5,
-     215,
-     302
-    ],
-    "arquivo": "fundos/concreto_mao.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.6,
-     38.7,
-     178.1,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Maquiagem",
-    "paragrafos": [
-     [
-      "Maquiagem",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.6,
-     80.0,
-     178.1,
-     262.1
-    ],
-    "d": "Maquiagem",
-    "caber": true,
-    "arquivo": "imagens/pranchas/make_melchior_moritz.png"
-   }
-  ]
- },
- {
-  "numero": 214,
-  "lado": "esquerda",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     -5,
-     -5,
-     210,
-     302
-    ],
-    "arquivo": "fundos/concreto_liso.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.900000000000006,
-     38.7,
-     178.4,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Maquiagem",
-    "paragrafos": [
-     [
-      "Maquiagem",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.900000000000006,
-     80.0,
-     178.4,
-     262.1
-    ],
-    "d": "Maquiagem",
-    "caber": true,
-    "arquivo": "imagens/pranchas/make_melchior.png"
-   }
-  ]
- },
- {
-  "numero": 215,
-  "lado": "direita",
-  "modelo": "cartela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     0,
-     -5,
-     215,
-     302
-    ],
-    "arquivo": "fundos/papel_bolinhas.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     31.6,
-     38.7,
-     178.1,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Kit da Personagem",
-    "paragrafos": [
-     [
-      "Kit da Personagem",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.6,
-     80.0,
-     178.1,
-     262.1
-    ],
-    "d": "Kit da Personagem",
-    "caber": true,
-    "arquivo": "imagens/pranchas/kit_melchior_1.png"
-   }
-  ]
  },
  {
   "numero": 216,
@@ -4301,10 +4256,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Kit da Personagem",
+    "conteudo": "Referências Arquitetônicas",
     "paragrafos": [
      [
-      "Kit da Personagem",
+      "Referências Arquitetônicas",
       "Titulo-Fino-50"
      ]
     ]
@@ -4317,16 +4272,14 @@
      178.4,
      262.1
     ],
-    "d": "Kit da Personagem",
-    "caber": true,
-    "arquivo": "imagens/pranchas/kit_melchior_2.png"
+    "d": "Referências Arquitetônicas — Jardim do Cemitério (a preencher)"
    }
   ]
  },
  {
   "numero": 217,
   "lado": "direita",
-  "modelo": "tabela",
+  "modelo": "cartela",
   "mestre": "A-Claro",
   "elementos": [
    {
@@ -4345,30 +4298,30 @@
    {
     "tipo": "texto",
     "box": [
-     25.2,
-     27.8,
-     194.7,
-     65.2
+     31.6,
+     38.7,
+     178.1,
+     56.3
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Memorial Descritivo",
+    "conteudo": "Referências de Locação",
     "paragrafos": [
      [
-      "Memorial Descritivo",
+      "Referências de Locação",
       "Titulo-Fino-50"
      ]
     ]
    },
    {
-    "tipo": "tabela",
+    "tipo": "imagem",
     "box": [
-     25.2,
-     72.7,
-     194.7,
-     272.0
+     31.6,
+     80.0,
+     178.1,
+     262.1
     ],
-    "d": "[TABELA] Memorial descritivo do figurino — Melchior (a preencher)"
+    "d": "Referências de Locação — Jardim do Cemitério (a preencher)"
    }
   ]
  },
@@ -4401,10 +4354,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Desenho de Figurino",
+    "conteudo": "Planta Baixa",
     "paragrafos": [
      [
-      "Desenho de Figurino",
+      "Planta Baixa",
       "Titulo-Fino-50"
      ]
     ]
@@ -4417,7 +4370,7 @@
      178.4,
      262.1
     ],
-    "d": "Desenho de figurino — Moritz — PDF > 10 MB (a preencher)"
+    "d": "Planta Baixa — Jardim do Cemitério (a preencher)"
    }
   ]
  },
@@ -4450,10 +4403,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Cartela de Cores",
+    "conteudo": "Props",
     "paragrafos": [
      [
-      "Cartela de Cores",
+      "Props",
       "Titulo-Fino-50"
      ]
     ]
@@ -4466,9 +4419,7 @@
      178.1,
      262.1
     ],
-    "d": "Cartela de Cores",
-    "caber": true,
-    "arquivo": "imagens/pranchas/cartela_moritz.png"
+    "d": "Props — Jardim do Cemitério (a preencher)"
    }
   ]
  },
@@ -4501,10 +4452,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Acessórios",
+    "conteudo": "Dressing",
     "paragrafos": [
      [
-      "Acessórios",
+      "Dressing",
       "Titulo-Fino-50"
      ]
     ]
@@ -4517,9 +4468,7 @@
      178.4,
      262.1
     ],
-    "d": "Acessórios",
-    "caber": true,
-    "arquivo": "imagens/pranchas/acess_moritz.png"
+    "d": "Dressing — Jardim do Cemitério (a preencher)"
    }
   ]
  },
@@ -4552,10 +4501,10 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Maquiagem",
+    "conteudo": "Cartela de Cores",
     "paragrafos": [
      [
-      "Maquiagem",
+      "Cartela de Cores",
       "Titulo-Fino-50"
      ]
     ]
@@ -4568,16 +4517,14 @@
      178.1,
      262.1
     ],
-    "d": "Maquiagem",
-    "caber": true,
-    "arquivo": "imagens/pranchas/make_moritz.png"
+    "d": "Cartela de Cores — Jardim do Cemitério (a preencher)"
    }
   ]
  },
  {
   "numero": 222,
   "lado": "esquerda",
-  "modelo": "cartela",
+  "modelo": "tabela",
   "mestre": "A-Claro",
   "elementos": [
    {
@@ -4596,60 +4543,9 @@
    {
     "tipo": "texto",
     "box": [
-     31.900000000000006,
-     38.7,
-     178.4,
-     56.3
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Kit da Personagem",
-    "paragrafos": [
-     [
-      "Kit da Personagem",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "imagem",
-    "box": [
-     31.900000000000006,
-     80.0,
-     178.4,
-     262.1
-    ],
-    "d": "Kit da Personagem",
-    "caber": true,
-    "arquivo": "imagens/pranchas/kit_moritz.png"
-   }
-  ]
- },
- {
-  "numero": 223,
-  "lado": "direita",
-  "modelo": "tabela",
-  "mestre": "A-Claro",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     0,
-     -5,
-     215,
-     302
-    ],
-    "arquivo": "fundos/concreto_mao_2.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     25.2,
+     15.300000000000011,
      27.8,
-     194.7,
+     184.8,
      65.2
     ],
     "estilo": "Titulo-Fino-50",
@@ -4665,17 +4561,287 @@
    {
     "tipo": "tabela",
     "box": [
-     25.2,
+     15.300000000000011,
      72.7,
-     194.7,
+     184.8,
      272.0
     ],
-    "d": "[TABELA] Memorial descritivo do figurino — Moritz (a preencher)"
+    "d": "[TABELA] Memorial descritivo — Jardim do Cemitério (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 223,
+  "lado": "direita",
+  "modelo": "caixa_texto",
+  "mestre": "B-Mundo",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     35.9,
+     99.0,
+     184.4,
+     161.0
+    ],
+    "estilo": "Titulo-Divisao",
+    "conteudo": "Figurino",
+    "paragrafos": [
+     [
+      "Figurino",
+      "Titulo-Divisao"
+     ]
+    ]
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     64.8,
+     175.2,
+     155.5,
+     295.2
+    ],
+    "estilo": "Texto",
+    "conteudo": "",
+    "corpo": true,
+    "paragrafos": []
    }
   ]
  },
  {
   "numero": 224,
+  "lado": "esquerda",
+  "modelo": "caixa_texto",
+  "mestre": "B-Mundo",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     25.599999999999994,
+     99.0,
+     174.1,
+     161.0
+    ],
+    "estilo": "Titulo-Divisao",
+    "conteudo": "Conceito de\rFigurino",
+    "paragrafos": [
+     [
+      "Conceito de",
+      "Titulo-Divisao"
+     ],
+     [
+      "Figurino",
+      "Titulo-Divisao"
+     ]
+    ]
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     54.5,
+     175.2,
+     145.2,
+     295.2
+    ],
+    "estilo": "Texto",
+    "conteudo": "",
+    "corpo": true,
+    "historia": "figurino:1",
+    "paragrafos": []
+   }
+  ]
+ },
+ {
+  "numero": 225,
+  "lado": "direita",
+  "modelo": "texto",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     24.9,
+     21.1,
+     195.0,
+     274.2
+    ],
+    "estilo": "Texto",
+    "conteudo": "",
+    "corpo": true,
+    "historia": "figurino:2-",
+    "paragrafos": []
+   }
+  ]
+ },
+ {
+  "numero": 226,
+  "lado": "esquerda",
+  "modelo": "texto_imagem",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     15.0,
+     62.5,
+     163.2,
+     146.1
+    ],
+    "estilo": "Texto",
+    "conteudo": "",
+    "corpo": true,
+    "historia": "figurino:2-",
+    "paragrafos": []
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     15.0,
+     152.0,
+     163.2,
+     250.0
+    ],
+    "d": "Imagem de referência"
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     15.0,
+     256.0,
+     163.2,
+     262.0
+    ],
+    "estilo": "Legenda",
+    "conteudo": "(1) Legenda — autor/obra (ano)",
+    "paragrafos": [
+     [
+      "(1) Legenda — autor/obra (ano)",
+      "Legenda"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "numero": 227,
+  "lado": "direita",
+  "modelo": "abertura_pagina",
+  "mestre": "C-Livre",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     -0.5,
+     29.0,
+     200.3,
+     313.0
+    ],
+    "d": "Moodboard de figurino — PDF > 10 MB (a preencher)"
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita_ciano.png",
+    "mancha": [
+     96.7,
+     -0.6,
+     207.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     81.7,
+     -35.49,
+     347.71,
+     342.07
+    ]
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     69.4,
+     23.2,
+     195.0,
+     44.4
+    ],
+    "estilo": "Titulo-Caixa",
+    "alinhamento": "direita",
+    "conteudo": "Moodboard",
+    "paragrafos": [
+     [
+      "Moodboard",
+      "Titulo-Caixa"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "numero": 228,
   "lado": "esquerda",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -4688,7 +4854,7 @@
      210,
      302
     ],
-    "arquivo": "fundos/papel_trident.jpg",
+    "arquivo": "fundos/concreto_tinta.jpg",
     "d": "fundo",
     "camada": "fundo",
     "fixo": true
@@ -4719,12 +4885,12 @@
      178.4,
      262.1
     ],
-    "d": "Desenho de figurino — Mascarada — PDF > 10 MB (a preencher)"
+    "d": "Desenho de figurino — Melchior — PDF > 10 MB (a preencher)"
    }
   ]
  },
  {
-  "numero": 225,
+  "numero": 229,
   "lado": "direita",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -4737,7 +4903,7 @@
      215,
      302
     ],
-    "arquivo": "fundos/concreto_mao.jpg",
+    "arquivo": "fundos/concreto_mao_2.jpg",
     "d": "fundo",
     "camada": "fundo",
     "fixo": true
@@ -4770,12 +4936,114 @@
     ],
     "d": "Cartela de Cores",
     "caber": true,
-    "arquivo": "imagens/pranchas/cartela_mascarada.png"
+    "arquivo": "imagens/pranchas/cartela_melchior_1.png"
    }
   ]
  },
  {
-  "numero": 226,
+  "numero": 230,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_trident.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Cartela de Cores",
+    "paragrafos": [
+     [
+      "Cartela de Cores",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Cartela de Cores",
+    "caber": true,
+    "arquivo": "imagens/pranchas/cartela_melchior_2.png"
+   }
+  ]
+ },
+ {
+  "numero": 231,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Acessórios",
+    "paragrafos": [
+     [
+      "Acessórios",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Acessórios",
+    "caber": true,
+    "arquivo": "imagens/pranchas/acess_melchior_1.png"
+   }
+  ]
+ },
+ {
+  "numero": 232,
   "lado": "esquerda",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -4821,12 +5089,12 @@
     ],
     "d": "Acessórios",
     "caber": true,
-    "arquivo": "imagens/pranchas/acess_mascarada.png"
+    "arquivo": "imagens/pranchas/acess_melchior_2.png"
    }
   ]
  },
  {
-  "numero": 227,
+  "numero": 233,
   "lado": "direita",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -4872,12 +5140,12 @@
     ],
     "d": "Props",
     "caber": true,
-    "arquivo": "imagens/pranchas/props_fig_mascarada.png"
+    "arquivo": "imagens/pranchas/props_fig_melchior_1.png"
    }
   ]
  },
  {
-  "numero": 228,
+  "numero": 234,
   "lado": "esquerda",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -4891,6 +5159,108 @@
      302
     ],
     "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Props",
+    "paragrafos": [
+     [
+      "Props",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Props",
+    "caber": true,
+    "arquivo": "imagens/pranchas/props_fig_melchior_2.png"
+   }
+  ]
+ },
+ {
+  "numero": 235,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao_2.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Props",
+    "paragrafos": [
+     [
+      "Props",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Props",
+    "caber": true,
+    "arquivo": "imagens/pranchas/props_fig_melchior_3.png"
+   }
+  ]
+ },
+ {
+  "numero": 236,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_trident.jpg",
     "d": "fundo",
     "camada": "fundo",
     "fixo": true
@@ -4923,12 +5293,12 @@
     ],
     "d": "Maquiagem",
     "caber": true,
-    "arquivo": "imagens/pranchas/make_mascarada.png"
+    "arquivo": "imagens/pranchas/make_melchior_moritz.png"
    }
   ]
  },
  {
-  "numero": 229,
+  "numero": 237,
   "lado": "direita",
   "modelo": "cartela",
   "mestre": "A-Claro",
@@ -4941,7 +5311,109 @@
      215,
      302
     ],
-    "arquivo": "fundos/concreto_mao_2.jpg",
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Maquiagem",
+    "paragrafos": [
+     [
+      "Maquiagem",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Maquiagem",
+    "caber": true,
+    "arquivo": "imagens/pranchas/make_melchior.png"
+   }
+  ]
+ },
+ {
+  "numero": 238,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Kit da Personagem",
+    "paragrafos": [
+     [
+      "Kit da Personagem",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Kit da Personagem",
+    "caber": true,
+    "arquivo": "imagens/pranchas/kit_melchior_1.png"
+   }
+  ]
+ },
+ {
+  "numero": 239,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/papel_bolinhas.jpg",
     "d": "fundo",
     "camada": "fundo",
     "fixo": true
@@ -4974,12 +5446,12 @@
     ],
     "d": "Kit da Personagem",
     "caber": true,
-    "arquivo": "imagens/pranchas/kit_mascarada.png"
+    "arquivo": "imagens/pranchas/kit_melchior_2.png"
    }
   ]
  },
  {
-  "numero": 230,
+  "numero": 240,
   "lado": "esquerda",
   "modelo": "tabela",
   "mestre": "A-Claro",
@@ -4992,7 +5464,7 @@
      210,
      302
     ],
-    "arquivo": "fundos/papel_trident.jpg",
+    "arquivo": "fundos/concreto_tinta.jpg",
     "d": "fundo",
     "camada": "fundo",
     "fixo": true
@@ -5023,12 +5495,716 @@
      184.8,
      272.0
     ],
+    "d": "[TABELA] Memorial descritivo do figurino — Melchior (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 241,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao_2.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Desenho de Figurino",
+    "paragrafos": [
+     [
+      "Desenho de Figurino",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Desenho de figurino — Moritz — PDF > 10 MB (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 242,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_trident.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Cartela de Cores",
+    "paragrafos": [
+     [
+      "Cartela de Cores",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Cartela de Cores",
+    "caber": true,
+    "arquivo": "imagens/pranchas/cartela_moritz.png"
+   }
+  ]
+ },
+ {
+  "numero": 243,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Acessórios",
+    "paragrafos": [
+     [
+      "Acessórios",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Acessórios",
+    "caber": true,
+    "arquivo": "imagens/pranchas/acess_moritz.png"
+   }
+  ]
+ },
+ {
+  "numero": 244,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Maquiagem",
+    "paragrafos": [
+     [
+      "Maquiagem",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Maquiagem",
+    "caber": true,
+    "arquivo": "imagens/pranchas/make_moritz.png"
+   }
+  ]
+ },
+ {
+  "numero": 245,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/papel_bolinhas.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Kit da Personagem",
+    "paragrafos": [
+     [
+      "Kit da Personagem",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Kit da Personagem",
+    "caber": true,
+    "arquivo": "imagens/pranchas/kit_moritz.png"
+   }
+  ]
+ },
+ {
+  "numero": 246,
+  "lado": "esquerda",
+  "modelo": "tabela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     15.300000000000011,
+     27.8,
+     184.8,
+     65.2
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Memorial Descritivo",
+    "paragrafos": [
+     [
+      "Memorial Descritivo",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "box": [
+     15.300000000000011,
+     72.7,
+     184.8,
+     272.0
+    ],
+    "d": "[TABELA] Memorial descritivo do figurino — Moritz (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 247,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao_2.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Desenho de Figurino",
+    "paragrafos": [
+     [
+      "Desenho de Figurino",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Desenho de figurino — Mascarada — PDF > 10 MB (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 248,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_trident.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Cartela de Cores",
+    "paragrafos": [
+     [
+      "Cartela de Cores",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Cartela de Cores",
+    "caber": true,
+    "arquivo": "imagens/pranchas/cartela_mascarada.png"
+   }
+  ]
+ },
+ {
+  "numero": 249,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Acessórios",
+    "paragrafos": [
+     [
+      "Acessórios",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Acessórios",
+    "caber": true,
+    "arquivo": "imagens/pranchas/acess_mascarada.png"
+   }
+  ]
+ },
+ {
+  "numero": 250,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Props",
+    "paragrafos": [
+     [
+      "Props",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Props",
+    "caber": true,
+    "arquivo": "imagens/pranchas/props_fig_mascarada.png"
+   }
+  ]
+ },
+ {
+  "numero": 251,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/papel_bolinhas.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.6,
+     38.7,
+     178.1,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Maquiagem",
+    "paragrafos": [
+     [
+      "Maquiagem",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.6,
+     80.0,
+     178.1,
+     262.1
+    ],
+    "d": "Maquiagem",
+    "caber": true,
+    "arquivo": "imagens/pranchas/make_mascarada.png"
+   }
+  ]
+ },
+ {
+  "numero": 252,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     38.7,
+     178.4,
+     56.3
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Kit da Personagem",
+    "paragrafos": [
+     [
+      "Kit da Personagem",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     80.0,
+     178.4,
+     262.1
+    ],
+    "d": "Kit da Personagem",
+    "caber": true,
+    "arquivo": "imagens/pranchas/kit_mascarada.png"
+   }
+  ]
+ },
+ {
+  "numero": 253,
+  "lado": "direita",
+  "modelo": "tabela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao_2.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     25.2,
+     27.8,
+     194.7,
+     65.2
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Memorial Descritivo",
+    "paragrafos": [
+     [
+      "Memorial Descritivo",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "box": [
+     25.2,
+     72.7,
+     194.7,
+     272.0
+    ],
     "d": "[TABELA] Memorial descritivo do figurino — Mascarada (a preencher)"
    }
   ]
  },
  {
-  "numero": 231,
+  "numero": 254,
+  "lado": "esquerda",
+  "modelo": "tabela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_trident.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     15.300000000000011,
+     27.8,
+     184.8,
+     65.2
+    ],
+    "estilo": "Titulo-Fino-50",
+    "alinhamento": "centro",
+    "conteudo": "Mapa de Arte",
+    "paragrafos": [
+     [
+      "Mapa de Arte",
+      "Titulo-Fino-50"
+     ]
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "box": [
+     15.300000000000011,
+     72.7,
+     184.8,
+     272.0
+    ],
+    "d": "[TABELA] Mapa de arte — da planilha (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 255,
   "lado": "direita",
   "modelo": "tabela",
   "mestre": "A-Claro",
@@ -5056,10 +6232,14 @@
     ],
     "estilo": "Titulo-Fino-50",
     "alinhamento": "centro",
-    "conteudo": "Mapa de Arte",
+    "conteudo": "Orçamento de Arte\re Figurino",
     "paragrafos": [
      [
-      "Mapa de Arte",
+      "Orçamento de Arte",
+      "Titulo-Fino-50"
+     ],
+     [
+      "e Figurino",
       "Titulo-Fino-50"
      ]
     ]
@@ -5072,15 +6252,15 @@
      194.7,
      272.0
     ],
-    "d": "[TABELA] Mapa de arte — da planilha (a preencher)"
+    "d": "[TABELA] Orçamento — da planilha (a preencher)"
    }
   ]
  },
  {
-  "numero": 232,
+  "numero": 256,
   "lado": "esquerda",
-  "modelo": "tabela",
-  "mestre": "A-Claro",
+  "modelo": "equipe",
+  "mestre": "B-Mundo",
   "elementos": [
    {
     "tipo": "imagem",
@@ -5098,62 +6278,9 @@
    {
     "tipo": "texto",
     "box": [
-     15.300000000000011,
-     27.8,
-     184.8,
-     65.2
-    ],
-    "estilo": "Titulo-Fino-50",
-    "alinhamento": "centro",
-    "conteudo": "Orçamento de Arte\re Figurino",
-    "paragrafos": [
-     [
-      "Orçamento de Arte",
-      "Titulo-Fino-50"
-     ],
-     [
-      "e Figurino",
-      "Titulo-Fino-50"
-     ]
-    ]
-   },
-   {
-    "tipo": "tabela",
-    "box": [
-     15.300000000000011,
-     72.7,
-     184.8,
-     272.0
-    ],
-    "d": "[TABELA] Orçamento — da planilha (a preencher)"
-   }
-  ]
- },
- {
-  "numero": 233,
-  "lado": "direita",
-  "modelo": "equipe",
-  "mestre": "B-Mundo",
-  "elementos": [
-   {
-    "tipo": "imagem",
-    "box": [
-     0,
-     -5,
-     215,
-     302
-    ],
-    "arquivo": "fundos/papel_bolinhas.jpg",
-    "d": "fundo",
-    "camada": "fundo",
-    "fixo": true
-   },
-   {
-    "tipo": "texto",
-    "box": [
-     36.2,
+     25.900000000000006,
      75.2,
-     184.1,
+     173.8,
      96.3
     ],
     "estilo": "Titulo-Caixa",
@@ -5169,9 +6296,9 @@
    {
     "tipo": "texto",
     "box": [
-     46.0,
+     36.0,
      102.6,
-     174.0,
+     164.0,
      216.3
     ],
     "estilo": "Equipe-Funcao",

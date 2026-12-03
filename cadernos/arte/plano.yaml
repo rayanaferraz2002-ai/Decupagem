@@ -1,7 +1,9 @@
 # Caderno de Arte — montado pelo doc "TODOS OS TEXTOS" da Rayana (03/12). Cada página = um modelo de templates/modelos.yaml + parâmetros.
 # Pranchas dos PDFs do Drive (refs/drive/arte/) → ferramentas/pranchas.py → links/imagens/pranchas/ (branco transparente).
 # "(a preencher)" = espaço reservado: PDF > 10 MB ou planilha — a Rayana preenche (03/12).
-# Os 6 ambientes usam os MESMOS PDFs de referências/props/dressing no doc → entram uma vez, depois da tabela de espaços.
+# Produção de Arte separada POR AMBIENTE (Rayana 03/12): cada ambiente = desenho de produção, ref. arquitetônicas, ref. locação, planta,
+# props, dressing, cartela, memorial. As imagens de cada ambiente estão nos PDFs gerais (> 10 MB) → espaços reservados.
+# Pranchas gerais já baixadas (ref. arquitetônicas, ref. locação, 4 de props) ficam antes dos ambientes até a Rayana dizer onde entram.
 caderno: arte
 primeira_pagina: 142
 fundos_rodizio: [concreto_liso.jpg, papel_bolinhas.jpg, concreto_tinta.jpg, concreto_mao_2.jpg, papel_trident.jpg, concreto_mao.jpg]
@@ -33,30 +35,53 @@ paginas:
   - {modelo: cartela, titulo: Props, imagens: [imagens/pranchas/props_fungos.png], caber: true, d: Props}
   - {modelo: cartela, titulo: Props, imagens: [imagens/pranchas/props_pa_faca.png], caber: true, d: Props}
   - {modelo: cartela, titulo: Props, imagens: [imagens/pranchas/props_placa_pote_arma.png], caber: true, d: Props}
-  - {modelo: cartela, titulo: Dressing, d: Dressing — PDF > 10 MB (a preencher)}
+  - {modelo: cartela, titulo: Referências Arquitetônicas, d: Referências Arquitetônicas — Túmulo de Moritz (a preencher)}
   - {modelo: desenho_producao, titulo: Túmulo de Moritz, d: Desenho de produção — Túmulo de Moritz (a preencher)}
-  - {modelo: cartela, titulo: Planta Baixa, d: Planta baixa — Túmulo de Moritz (a preencher)}
-  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de cores — Túmulo de Moritz (a preencher)}
+  - {modelo: cartela, titulo: Referências de Locação, d: Referências de Locação — Túmulo de Moritz (a preencher)}
+  - {modelo: cartela, titulo: Planta Baixa, d: Planta Baixa — Túmulo de Moritz (a preencher)}
+  - {modelo: cartela, titulo: Props, d: Props — Túmulo de Moritz (a preencher)}
+  - {modelo: cartela, titulo: Dressing, d: Dressing — Túmulo de Moritz (a preencher)}
+  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de Cores — Túmulo de Moritz (a preencher)}
   - {modelo: tabela, titulo: Memorial Descritivo, d: '[TABELA] Memorial descritivo — Túmulo de Moritz (a preencher)'}
-  - {modelo: cartela, titulo: Planta Baixa, d: Planta baixa — Túmulo Desconhecido (a preencher)}
   - {modelo: desenho_producao, titulo: Túmulo Desconhecido, d: Desenho de produção — Túmulo Desconhecido (a preencher)}
-  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de cores — Túmulo Desconhecido (a preencher)}
+  - {modelo: cartela, titulo: Referências Arquitetônicas, d: Referências Arquitetônicas — Túmulo Desconhecido (a preencher)}
+  - {modelo: cartela, titulo: Referências de Locação, d: Referências de Locação — Túmulo Desconhecido (a preencher)}
+  - {modelo: cartela, titulo: Planta Baixa, d: Planta Baixa — Túmulo Desconhecido (a preencher)}
+  - {modelo: cartela, titulo: Props, d: Props — Túmulo Desconhecido (a preencher)}
+  - {modelo: cartela, titulo: Dressing, d: Dressing — Túmulo Desconhecido (a preencher)}
+  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de Cores — Túmulo Desconhecido (a preencher)}
   - {modelo: tabela, titulo: Memorial Descritivo, d: '[TABELA] Memorial descritivo — Túmulo Desconhecido (a preencher)'}
+  - {modelo: cartela, titulo: Referências Arquitetônicas, d: Referências Arquitetônicas — 13 Almas (a preencher)}
   - {modelo: desenho_producao, titulo: 13 Almas, d: Desenho de produção — 13 Almas (a preencher)}
-  - {modelo: cartela, titulo: Planta Baixa, d: Planta baixa — 13 Almas (a preencher)}
-  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de cores — 13 Almas (a preencher)}
+  - {modelo: cartela, titulo: Referências de Locação, d: Referências de Locação — 13 Almas (a preencher)}
+  - {modelo: cartela, titulo: Planta Baixa, d: Planta Baixa — 13 Almas (a preencher)}
+  - {modelo: cartela, titulo: Props, d: Props — 13 Almas (a preencher)}
+  - {modelo: cartela, titulo: Dressing, d: Dressing — 13 Almas (a preencher)}
+  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de Cores — 13 Almas (a preencher)}
   - {modelo: tabela, titulo: Memorial Descritivo, d: '[TABELA] Memorial descritivo — 13 Almas (a preencher)'}
-  - {modelo: cartela, titulo: Planta Baixa, d: Planta baixa — Cruz Alta (a preencher)}
   - {modelo: desenho_producao, titulo: Cruz Alta, d: Desenho de produção — Cruz Alta (a preencher)}
-  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de cores — Cruz Alta (a preencher)}
+  - {modelo: cartela, titulo: Referências Arquitetônicas, d: Referências Arquitetônicas — Cruz Alta (a preencher)}
+  - {modelo: cartela, titulo: Referências de Locação, d: Referências de Locação — Cruz Alta (a preencher)}
+  - {modelo: cartela, titulo: Planta Baixa, d: Planta Baixa — Cruz Alta (a preencher)}
+  - {modelo: cartela, titulo: Props, d: Props — Cruz Alta (a preencher)}
+  - {modelo: cartela, titulo: Dressing, d: Dressing — Cruz Alta (a preencher)}
+  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de Cores — Cruz Alta (a preencher)}
   - {modelo: tabela, titulo: Memorial Descritivo, d: '[TABELA] Memorial descritivo — Cruz Alta (a preencher)'}
+  - {modelo: cartela, titulo: Referências Arquitetônicas, d: Referências Arquitetônicas — Capela das 13 Almas (a preencher)}
   - {modelo: desenho_producao, titulo: Capela das 13 Almas, d: Desenho de produção — Capela das 13 Almas (a preencher)}
-  - {modelo: cartela, titulo: Planta Baixa, d: Planta baixa — Capela das 13 Almas (a preencher)}
-  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de cores — Capela das 13 Almas (a preencher)}
+  - {modelo: cartela, titulo: Referências de Locação, d: Referências de Locação — Capela das 13 Almas (a preencher)}
+  - {modelo: cartela, titulo: Planta Baixa, d: Planta Baixa — Capela das 13 Almas (a preencher)}
+  - {modelo: cartela, titulo: Props, d: Props — Capela das 13 Almas (a preencher)}
+  - {modelo: cartela, titulo: Dressing, d: Dressing — Capela das 13 Almas (a preencher)}
+  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de Cores — Capela das 13 Almas (a preencher)}
   - {modelo: tabela, titulo: Memorial Descritivo, d: '[TABELA] Memorial descritivo — Capela das 13 Almas (a preencher)'}
-  - {modelo: cartela, titulo: Planta Baixa, d: Planta baixa — Jardim do Cemitério (a preencher)}
   - {modelo: desenho_producao, titulo: Jardim do Cemitério, d: Desenho de produção — Jardim do Cemitério (a preencher)}
-  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de cores — Jardim do Cemitério (a preencher)}
+  - {modelo: cartela, titulo: Referências Arquitetônicas, d: Referências Arquitetônicas — Jardim do Cemitério (a preencher)}
+  - {modelo: cartela, titulo: Referências de Locação, d: Referências de Locação — Jardim do Cemitério (a preencher)}
+  - {modelo: cartela, titulo: Planta Baixa, d: Planta Baixa — Jardim do Cemitério (a preencher)}
+  - {modelo: cartela, titulo: Props, d: Props — Jardim do Cemitério (a preencher)}
+  - {modelo: cartela, titulo: Dressing, d: Dressing — Jardim do Cemitério (a preencher)}
+  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de Cores — Jardim do Cemitério (a preencher)}
   - {modelo: tabela, titulo: Memorial Descritivo, d: '[TABELA] Memorial descritivo — Jardim do Cemitério (a preencher)'}
   - {modelo: caixa_texto, titulo: Figurino, d: ''}
   - {modelo: caixa_texto, titulo: "Conceito de\rFigurino", texto: figurino, paragrafos: '1'}

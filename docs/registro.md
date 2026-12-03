@@ -151,3 +151,9 @@
 - Fundos em rodízio por página (plano: fundos_rodizio); divisões e moodboards mantêm os fundos dos layouts dela.
 - Modelo cartela: título virou parâmetro {titulo|Cartela de Cores} → usado para todas as pranchas (título + 1 imagem inteira, `caber: true`).
 - Prévia e IDML com imagens reduzidas (rascunho): PDF 24 MB, IDML 41 MB. Entrega: saida/Melchior_Caderno_de_Arte.zip (não versionado, 61 MB).
+
+## 03/12 — Produção de Arte separada por ambiente (Rayana: "as imagens dos ambientes estão no mesmo PDF")
+- 6 blocos (Túmulo de Moritz, Túmulo Desconhecido, 13 Almas, Cruz Alta, Capela das 13 Almas, Jardim do Cemitério), cada um:
+  desenho de produção (par) · ref. arquitetônicas · ref. locação · planta baixa · props · dressing · cartela · memorial → espaços reservados.
+- Caderno: 115 pp (142–256). Blocos têm 9 pp: nos que começariam em página ímpar, a ref. arquitetônicas vem ANTES do par do desenho.
+- Pranchas gerais já baixadas (ref. arquitetônicas, ref. locação, props ×4) não dizem o ambiente → ficaram antes dos blocos.
