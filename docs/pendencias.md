@@ -47,3 +47,8 @@
 - Tabelas usam as fontes da planilha (Helvetica Neue/Arial) — conferir se existem no computador do InDesign.
 - ppi do relatório = ppi do render (200 dpi); o real é o das fontes compactadas (ela troca pelas originais).
 - Títulos/sobretítulos das pranchas vêm do espelho (ex.: "Props", "Plantas Baixas"); conferir a grafia.
+
+## Etapa 4 — Figurino (03/12)
+- p. 198: a página 7 do moodboard de figurino é só uma capa ("ALTERAÇÕES NO UNIFORME - MÁSCARAS (referentes à FM2, FM3 e FM4)"). Mantida como página M5; alternativa: virar o título da p. 199.
+- Maquiagem: "*Referente à cena 2 (FMT1)" entrou como Anotacao no pé da p. 208 (sobretítulo "Melchior e Moritz*").
+- Total até aqui: 142–224 = 83 pp.; faltam Mapa, Orçamento e Equipe (~6 pp.) → ~89 pp.

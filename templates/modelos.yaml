@@ -266,7 +266,8 @@ modelos_v3:
     P1_coluna: [42.1, 73.5, 178.1, 278.0]          # coluna de 136 mm do M9/M10, prancha inteira (encaixar)
     P2_mancha: [24.9, 73.5, 195.0, 278.0]          # largura da mancha; até 2 pranchas, espaço 3,5 mm (M7)
     P2_espaco: 3.5
-    P3_tabela: [24.9, 73.5, 195.0, 274.2]          # tabela na mancha, até a margem inferior
+    P2_grande: true   # cartelas de cor (pedido 03/12): página aparada; uma cartela só → girada 90° (anti-horário) ocupando a mancha; duas → empilhadas, centralizadas
+    P3_tabela: [24.9, 73.5, 195.0, 274.2]          # PRINT da planilha original (pedido 03/12: "as tabelas são os prints"), largura da mancha, no topo
     tabela:   {estilo: Legenda, fio_pt: 0.5, cor_fio: Black, margem_celula_mm: 1.0}   # formatação da célula = planilha ORIGINAL (pedido 03/12)
     anotacao_pdf: {estilo: Anotacao, estilo_claro: Anotacao-Branca, folga_largura: 1.15}   # texto das pranchas PDF → Anotacao viva, posição e corpo do original (pedido 03/12)
   P4_par:               # desenho de produção: imagem no par, sangrando (coordenadas do spread, esq. 0–210, dir. 210–420)

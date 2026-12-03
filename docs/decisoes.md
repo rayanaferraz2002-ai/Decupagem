@@ -44,3 +44,9 @@ Leitura do moodboard (referência visual; não são valores de modelo, nada entr
 - Ambiente sem material (planta do Túmulo desconhecido e do Jardim; cartela/memorial da Cruz Alta): **pular** a página.
 - Imagens compactadas < 300 ppi: ela troca pelos originais na arte final.
 - Etapa 0 aprovada.
+
+## 03/12
+- Tabelas = print da planilha original (imagem vinculada 300 dpi), não tabela do InDesign (pedido da Rayana; substitui a regra 4 do CLAUDE.md para este caderno).
+- Cartelas de cor maiores: aparadas; uma só por página → girada 90° anti-horário (lê-se virando o livro) ocupando a mancha.
+- Erros de digitação dentro das pranchas são corrigidos (lista em `correcoes:` de cada plano).
+- Seções se acumulam: cada plano usa como base o IDML da seção anterior (prefixo de ID próprio).

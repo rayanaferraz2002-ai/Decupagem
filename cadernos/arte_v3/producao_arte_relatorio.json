@@ -27,7 +27,12 @@
    "n": 162,
    "final": 162,
    "mestre": "A-Claro",
-   "imagens": [],
+   "imagens": [
+    {
+     "arquivo": "tabela_ambientes_P_gina1.png",
+     "ppi_efetivo": 349
+    }
+   ],
    "anotacoes_do_pdf": []
   },
   {
@@ -42,7 +47,7 @@
    ],
    "anotacoes_do_pdf": [
     "Modelo de cemitérios-parque",
-    "Greenwood Cemetery, Nova Iorqure",
+    "Greenwood Cemetery, Nova Iorque",
     "Modelo de cemitério que se populariza",
     "na segunda metade do século XIX na",
     "Europa e nos Estados Unidos;",
@@ -73,8 +78,8 @@
    "mestre": "C-Livre",
    "imagens": [
     {
-     "arquivo": "desenho_producao_p2.jpg",
-     "ppi_efetivo": 181
+     "arquivo": "desenho_producao_p2_ap.jpg",
+     "ppi_efetivo": 183
     }
    ],
    "anotacoes_do_pdf": []
@@ -204,7 +209,12 @@
    "n": 173,
    "final": 173,
    "mestre": "A-Claro",
-   "imagens": [],
+   "imagens": [
+    {
+     "arquivo": "memorial_cenografia_Geral.png",
+     "ppi_efetivo": 475
+    }
+   ],
    "anotacoes_do_pdf": []
   },
   {
@@ -258,8 +268,8 @@
    "mestre": "A-Claro",
    "imagens": [
     {
-     "arquivo": "cartela_cenografia_p3.jpg",
-     "ppi_efetivo": 597
+     "arquivo": "cartela_cenografia_p3_ap.jpg",
+     "ppi_efetivo": 402
     }
    ],
    "anotacoes_do_pdf": [
@@ -270,7 +280,12 @@
    "n": 177,
    "final": 177,
    "mestre": "A-Claro",
-   "imagens": [],
+   "imagens": [
+    {
+     "arquivo": "memorial_cenografia_T_mulo_Moritz.png",
+     "ppi_efetivo": 356
+    }
+   ],
    "anotacoes_do_pdf": []
   },
   {
@@ -302,8 +317,8 @@
    "mestre": "A-Claro",
    "imagens": [
     {
-     "arquivo": "cartela_cenografia_p2.jpg",
-     "ppi_efetivo": 597
+     "arquivo": "cartela_cenografia_p2_ap.jpg",
+     "ppi_efetivo": 465
     }
    ],
    "anotacoes_do_pdf": [
@@ -314,7 +329,12 @@
    "n": 180,
    "final": 180,
    "mestre": "A-Claro",
-   "imagens": [],
+   "imagens": [
+    {
+     "arquivo": "memorial_cenografia_T_mulo_desconhecido.png",
+     "ppi_efetivo": 356
+    }
+   ],
    "anotacoes_do_pdf": []
   },
   {
@@ -335,7 +355,7 @@
     "Rituais de oração para as",
     "13 almas benditas",
     "Banners com orações ou",
-    "contando a hitória das",
+    "contando a história das",
     "13 almas benditas",
     "13 pães, 13 velas, 13 copos de leite..."
    ]
@@ -346,12 +366,12 @@
    "mestre": "A-Claro",
    "imagens": [
     {
-     "arquivo": "cartela_cenografia_p4.jpg",
-     "ppi_efetivo": 597
+     "arquivo": "cartela_cenografia_p4_ap.jpg",
+     "ppi_efetivo": 481
     },
     {
-     "arquivo": "cartela_cenografia_p5.jpg",
-     "ppi_efetivo": 597
+     "arquivo": "cartela_cenografia_p5_ap.jpg",
+     "ppi_efetivo": 561
     }
    ],
    "anotacoes_do_pdf": [
@@ -363,7 +383,12 @@
    "n": 183,
    "final": 183,
    "mestre": "A-Claro",
-   "imagens": [],
+   "imagens": [
+    {
+     "arquivo": "memorial_cenografia_Memorial_13_almas.png",
+     "ppi_efetivo": 356
+    }
+   ],
    "anotacoes_do_pdf": []
   },
   {
@@ -448,13 +473,12 @@
    "mestre": "A-Claro",
    "imagens": [
     {
-     "arquivo": "cartela_cenografia_p6.jpg",
-     "ppi_efetivo": 597
+     "arquivo": "cartela_cenografia_p6_ap.jpg",
+     "ppi_efetivo": 459
     }
    ],
    "anotacoes_do_pdf": [
-    "Capela 13 almas",
-    "Title"
+    "Capela 13 almas"
    ]
   },
   {
@@ -472,7 +496,7 @@
     "Fungos cor-de-",
     "rosa pelas",
     "árvores",
-    "Línquen vermelho",
+    "Líquen vermelho",
     "Leite-de-lobo",
     "Highgate Cemetery",
     "Cemitério Jardim da Paz",
@@ -486,8 +510,8 @@
    "mestre": "A-Claro",
    "imagens": [
     {
-     "arquivo": "cartela_cenografia_p7.jpg",
-     "ppi_efetivo": 597
+     "arquivo": "cartela_cenografia_p7_ap.jpg",
+     "ppi_efetivo": 417
     }
    ],
    "anotacoes_do_pdf": [
@@ -498,28 +522,15 @@
    "n": 191,
    "final": 191,
    "mestre": "A-Claro",
-   "imagens": [],
+   "imagens": [
+    {
+     "arquivo": "memorial_cenografia_Jardim_do_cemit_rio.png",
+     "ppi_efetivo": 356
+    }
+   ],
    "anotacoes_do_pdf": []
   }
  ],
  "avisos": [],
- "cores_novas": [
-  "Tab 8E7CC3",
-  "Tab 351C75",
-  "Tab D9D2E9",
-  "Tab 674EA7",
-  "Tab EFEFEF",
-  "Tab E06666",
-  "Tab F4CCCC",
-  "Tab 660000",
-  "Tab 990000",
-  "Tab 1C4587",
-  "Tab C9DAF8",
-  "Tab 20124D",
-  "Tab 741B47",
-  "Tab EAD1DC",
-  "Tab 783F04",
-  "Tab FCE5CD",
-  "Tab F9CB9C"
- ]
+ "cores_novas": []
 }

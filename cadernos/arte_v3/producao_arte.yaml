@@ -3,32 +3,34 @@
 # Texto das pranchas PDF → Anotacao viva; tabelas no formato original da planilha (pedido 03/12).
 base_idml: patterns/layouts_rayana_v2/Melchior_Caderno_de_Arte.idml
 links_dir: indesign/arte_v3/Links
+correcoes: {"Iorqure": "Iorque", "públiva": "pública", "hitória": "história", "Línquen": "Líquen", "Máscarada": "Mascarada", "Imagem retiradas": "Imagens retiradas", "Protótiipo": "Protótipo"}   # erros de digitação das pranchas — "corrija" (03/12)
+remover: ["Title"]   # texto-modelo esquecido na cartela da Capela (cartela_cenografia p6)
 links_uri: "file:C:/Users/rodri/Desktop/RENAN/Pasta%20Melchior_Caderno_de_Arte/Links/"
 paginas:
   - {final: 160, modelo: M10_signo, titulo: Signo Plástico, imagens: ["arq:indesign/arte/links/imagens/mascarada_signo_1.jpg", "arq:indesign/arte/links/imagens/mascarada_signo_2.jpg"], anotacao: "Nebulosidade\rTecidos turvos"}
   - {final: 161, modelo: M6_divisao, titulo: "Produção\rde Arte"}
-  - {final: 162, modelo: P3, titulo: Tabela de Ambientes, tabela: {arquivo: materiais/planilhas/tabela_ambientes.xlsx, aba: Página1, cabecalho: 2}}
+  - {final: 162, modelo: P3, titulo: Tabela de Ambientes, tabela: {arquivo: materiais/planilhas/tabela_ambientes.xlsx, aba: Página1}}
   - {final: 163, modelo: P1, titulo: "Referências\rArquitetônicas", imagens: ["pdf:refs/drive/arte/ref_arquitetonicas.pdf#2"]}
   - {final: 164, modelo: P4_par, imagens: ["pdf:materiais/compactados/desenho_producao.pdf#2!apara"]}
   - {final: 166, modelo: P1, titulo: "Referências\rde Locação", imagens: ["pdf:refs/drive/arte/ref_locacao.pdf#2"]}
   - {final: 167, modelo: P2, titulo: Plantas Baixas, imagens: ["pdf:materiais/compactados/plantas_baixas.pdf#2", "pdf:materiais/compactados/plantas_baixas.pdf#3", "pdf:materiais/compactados/plantas_baixas.pdf#4"]}
   - {final: 169, modelo: P1, titulo: Props, imagens: ["pdf:refs/drive/arte/props_cenografia.pdf#2", "pdf:refs/drive/arte/props_cenografia.pdf#3", "pdf:refs/drive/arte/props_cenografia.pdf#4", "pdf:refs/drive/arte/props_cenografia.pdf#5"]}
-  - {final: 173, modelo: P3, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_cenografia.xlsx, aba: Geral, cabecalho: 2}}
+  - {final: 173, modelo: P3, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_cenografia.xlsx, aba: Geral}}
   - {final: 174, modelo: P2, sobre: Túmulo de Moritz, titulo: Planta Baixa, imagens: ["pdf:materiais/compactados/plantas_baixas.pdf#5", "pdf:materiais/compactados/plantas_baixas.pdf#9"]}
   - {final: 175, modelo: P2, sobre: Túmulo de Moritz, titulo: Dressing, imagens: ["pdf:materiais/compactados/dressing.pdf#3"]}
-  - {final: 176, modelo: P2, sobre: Túmulo de Moritz, titulo: Cartela de Cores, imagens: ["pdf:materiais/compactados/cartela_cenografia.pdf#3"]}
-  - {final: 177, modelo: P3, sobre: Túmulo de Moritz, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_cenografia.xlsx, aba: Túmulo Moritz, cabecalho: 2}}
+  - {final: 176, modelo: P2, sobre: Túmulo de Moritz, titulo: Cartela de Cores, imagens: ["pdf:materiais/compactados/cartela_cenografia.pdf#3!apara"], grande: true}
+  - {final: 177, modelo: P3, sobre: Túmulo de Moritz, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_cenografia.xlsx, aba: Túmulo Moritz}}
   - {final: 178, modelo: P2, sobre: Túmulo Desconhecido, titulo: Dressing, imagens: ["pdf:materiais/compactados/dressing.pdf#2"]}
-  - {final: 179, modelo: P2, sobre: Túmulo Desconhecido, titulo: Cartela de Cores, imagens: ["pdf:materiais/compactados/cartela_cenografia.pdf#2"]}
-  - {final: 180, modelo: P3, sobre: Túmulo Desconhecido, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_cenografia.xlsx, aba: Túmulo desconhecido, cabecalho: 2}}
+  - {final: 179, modelo: P2, sobre: Túmulo Desconhecido, titulo: Cartela de Cores, imagens: ["pdf:materiais/compactados/cartela_cenografia.pdf#2!apara"], grande: true}
+  - {final: 180, modelo: P3, sobre: Túmulo Desconhecido, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_cenografia.xlsx, aba: Túmulo desconhecido}}
   - {final: 181, modelo: P2, sobre: Memorial 13 Almas, titulo: Dressing, imagens: ["pdf:materiais/compactados/dressing.pdf#4"]}
-  - {final: 182, modelo: P2, sobre: Memorial 13 Almas, titulo: Cartela de Cores, imagens: ["pdf:materiais/compactados/cartela_cenografia.pdf#4", "pdf:materiais/compactados/cartela_cenografia.pdf#5"]}
-  - {final: 183, modelo: P3, sobre: Memorial 13 Almas, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_cenografia.xlsx, aba: Memorial 13 almas, cabecalho: 2}}
+  - {final: 182, modelo: P2, sobre: Memorial 13 Almas, titulo: Cartela de Cores, imagens: ["pdf:materiais/compactados/cartela_cenografia.pdf#4!apara", "pdf:materiais/compactados/cartela_cenografia.pdf#5!apara"], grande: true}
+  - {final: 183, modelo: P3, sobre: Memorial 13 Almas, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_cenografia.xlsx, aba: Memorial 13 almas}}
   - {final: 184, modelo: P2, sobre: Cruz Alta, titulo: Planta Baixa, imagens: ["pdf:materiais/compactados/plantas_baixas.pdf#7", "pdf:materiais/compactados/plantas_baixas.pdf#8"]}
   - {final: 185, modelo: P2, sobre: Cruz Alta, titulo: Dressing, imagens: ["pdf:materiais/compactados/dressing.pdf#5"]}
   - {final: 186, modelo: P2, sobre: Capela das 13 Almas, titulo: Planta Baixa, imagens: ["pdf:materiais/compactados/plantas_baixas.pdf#6"]}
   - {final: 187, modelo: P2, sobre: Capela das 13 Almas, titulo: Dressing, imagens: ["pdf:materiais/compactados/dressing.pdf#6"]}
-  - {final: 188, modelo: P2, sobre: Capela das 13 Almas, titulo: Cartela de Cores, imagens: ["pdf:materiais/compactados/cartela_cenografia.pdf#6"]}
+  - {final: 188, modelo: P2, sobre: Capela das 13 Almas, titulo: Cartela de Cores, imagens: ["pdf:materiais/compactados/cartela_cenografia.pdf#6!apara"], grande: true}
   - {final: 189, modelo: P2, sobre: Jardim do Cemitério, titulo: Dressing, imagens: ["pdf:materiais/compactados/dressing.pdf#7"]}
-  - {final: 190, modelo: P2, sobre: Jardim do Cemitério, titulo: Cartela de Cores, imagens: ["pdf:materiais/compactados/cartela_cenografia.pdf#7"]}
-  - {final: 191, modelo: P3, sobre: Jardim do Cemitério, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_cenografia.xlsx, aba: Jardim do cemitério, cabecalho: 2}}
+  - {final: 190, modelo: P2, sobre: Jardim do Cemitério, titulo: Cartela de Cores, imagens: ["pdf:materiais/compactados/cartela_cenografia.pdf#7!apara"], grande: true}
+  - {final: 191, modelo: P3, sobre: Jardim do Cemitério, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_cenografia.xlsx, aba: Jardim do cemitério}}

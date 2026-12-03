@@ -190,3 +190,10 @@
 - Tabelas: formatação da planilha original (fundos, cor e corpo da fonte, negrito, alinhamento, mesclagens, larguras, título da planilha mantido, cabeçalho de 2 linhas repetido). Cores viram amostras "Tab RRGGBB".
 - Pranchas PDF: texto retirado da imagem e recolocado como texto vivo em Anotacao (Anotacao-Branca quando o original é claro), mesma posição/rotação, corpo proporcional.
 - Produção de Arte gerada: pp. 160–191 (32 pp.), `cadernos/arte_v3/producao_arte.yaml` → `Melchior_Caderno_de_Arte_producao_arte.idml` + prévia. Memorial da Capela pulado → tudo depois de 188 sobe 1 página (Figurino passa a começar em 192, página par).
+
+## 03/12 — Produção de Arte aprovada com ajustes + seção 2 (Figurino)
+- Respostas: título "Túmulo Moritz" na aba Memorial 13 almas = mantém; caixa do orçamento no memorial geral = mantém; erros das pranchas = corrigir; títulos = ok.
+- Correções aplicadas no texto das pranchas (Anotacao): Iorqure→Iorque, públiva→pública, hitória→história, Línquen→Líquen, Máscarada→Mascarada, "Imagem retiradas"→"Imagens retiradas", Protótiipo→Protótipo. Retirado o texto-modelo "Title" esquecido na cartela da Capela.
+- Tabelas: agora são PRINTS das planilhas originais (LibreOffice → PNG 300 dpi, vinculados), não tabelas novas ("as tabelas são os prints mesmo").
+- Cartelas de cor: página aparada; cartela única girada 90° ocupando a mancha (≈1,2× maior); duas cartelas empilhadas e centralizadas.
+- Figurino: pp. 192–224 (33 pp.) acrescentadas ao IDML da Produção → `Melchior_Caderno_de_Arte_figurino.idml` (142–224). Plano `cadernos/arte_v3/figurino.yaml`.

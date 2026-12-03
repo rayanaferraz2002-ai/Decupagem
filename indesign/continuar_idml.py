@@ -48,6 +48,13 @@ INV = {"esquerda": "direita", "direita": "esquerda"}
 SEM_CS = "CharacterStyle/$ID/[No character style]"
 AVISOS = []
 NOTA = V3["prancha"]["anotacao_pdf"]
+CORRECOES = P.get("correcoes", {})   # só erros de digitação que a Rayana mandou corrigir
+
+
+def CORRIGE(s):
+    for a, b in CORRECOES.items():
+        s = s.replace(a, b)
+    return s
 
 
 def f(v):
@@ -79,9 +86,12 @@ CORES_NOVAS = {}   # "Tab RRGGBB" -> (r, g, b)  (cores das planilhas originais)
 _n = [0]
 
 
+PFX = P.get("prefixo_id", "cl")   # um prefixo por seção: as seções se acumulam no mesmo IDML sem repetir IDs
+
+
 def novo(p="z"):
     _n[0] += 1
-    return f"{p}cl{_n[0]}"
+    return f"{p}{PFX}{_n[0]}"
 
 
 # ------------------------------------------------------------------------------------------- fontes da prévia
@@ -119,48 +129,99 @@ def quebra(txt, fnt, corpo, larg_pt):
 
 
 # ------------------------------------------------------------------------------------------- imagens (vínculos)
+def print_planilha(arq, aba, destino):
+    """Print da aba como a planilha original (LibreOffice → PDF → PNG 300 dpi, margem branca aparada)."""
+    import subprocess
+    import tempfile
+    wb = openpyxl.load_workbook(RAIZ / arq)
+    for nome in list(wb.sheetnames):
+        if nome != aba:
+            del wb[nome]
+    ws = wb[aba]
+    ws.print_area = ws.dimensions
+    ws.page_setup.orientation = "landscape"
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 0
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.print_options.gridLines = False
+    ws.page_margins.left = ws.page_margins.right = ws.page_margins.top = ws.page_margins.bottom = 0.2
+    ws.oddHeader.center.text = ws.oddFooter.center.text = ""
+    with tempfile.TemporaryDirectory() as d:
+        x = pathlib.Path(d) / "aba.xlsx"
+        wb.save(x)
+        subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", d, str(x)],
+                       check=True, capture_output=True)
+        doc = pymupdf.open(pathlib.Path(d) / "aba.pdf")
+        if len(doc) > 1:
+            AVISOS.append(f"print {arq} [{aba}]: {len(doc)} páginas — só a 1ª entrou")
+        pix = doc[0].get_pixmap(dpi=300)
+        im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    g = im.convert("L").point(lambda v: 255 if v < 250 else 0)
+    im.crop(g.getbbox()).save(destino, "PNG", dpi=(300, 300))
+
+
 def link(spec):
     """Prepara o arquivo vinculado em LINKS.
     pdf:<arq>#<p>        página inteira a 200 dpi, SEM o texto (o texto volta como Anotacao viva)
-    pdf:<arq>#<p>!apara  página inteira a 200 dpi, só aparando a margem branca (desenho sem texto)
+    pdf:<arq>#<p>!apara  idem, aparando a margem branca da página (o texto continua no lugar, como Anotacao)
+    xls:<arq>#<aba>      print da planilha original (PNG 300 dpi)
     arq:<arquivo>        cópia do arquivo
-    Devolve dict(nome, gw, gh [pt], fmt, arq, px, textos=[linhas do PDF, coordenadas em pt da página])."""
+    Devolve dict(nome, gw, gh [pt], fmt, arq, px, textos=[linhas do PDF, coordenadas em pt da imagem])."""
     tipo, resto = spec.split(":", 1)
     textos = []
-    if tipo == "pdf":
+    if tipo == "xls":
+        arq, aba = resto.split("#")
+        nome = f"{pathlib.Path(arq).stem}_{re.sub(r'[^A-Za-z0-9]+', '_', aba)}.png"
+        destino = LINKS / nome
+        if not destino.exists():
+            print_planilha(arq, aba, destino)
+        dpi = 300
+    elif tipo == "pdf":
         arq, pag = resto.split("#")
         apara = pag.endswith("!apara")
         pag = int(pag.replace("!apara", ""))
-        nome = f"{pathlib.Path(arq).stem}_p{pag}.jpg"
+        nome = f"{pathlib.Path(arq).stem}_p{pag}{'_ap' if apara else ''}.jpg"
         destino = LINKS / nome
         doc = pymupdf.open(RAIZ / arq)
         pg = doc[pag - 1]
-        if not apara:
-            for b in pg.get_text("dict")["blocks"]:
-                if b["type"] != 0:
+        for b in pg.get_text("dict")["blocks"]:
+            if b["type"] != 0:
+                continue
+            for ln in b["lines"]:
+                t = "".join(s["text"] for s in ln["spans"])
+                if not t.strip() or t.strip() in P.get("remover", []):
                     continue
+                s0 = max(ln["spans"], key=lambda s: len(s["text"].strip()))
+                cor = s0["color"]
+                rgb = ((cor >> 16) & 255, (cor >> 8) & 255, cor & 255)
+                textos.append({"texto": CORRIGE(t.strip()), "origem": ln["spans"][0]["origin"], "dir": ln["dir"],
+                               "corpo": s0["size"], "bbox": ln["bbox"], "claro": sum(rgb) / 3 > 170})
+        corte = (0, 0)
+        for b in pg.get_text("dict")["blocks"]:
+            if b["type"] == 0:
                 for ln in b["lines"]:
-                    t = "".join(s["text"] for s in ln["spans"])
-                    if not t.strip():
-                        continue
-                    s0 = max(ln["spans"], key=lambda s: len(s["text"].strip()))
-                    cor = s0["color"]
-                    rgb = ((cor >> 16) & 255, (cor >> 8) & 255, cor & 255)
-                    textos.append({"texto": t.strip(), "origem": ln["spans"][0]["origin"], "dir": ln["dir"],
-                                   "corpo": s0["size"], "bbox": ln["bbox"], "claro": sum(rgb) / 3 > 170})
-            if not destino.exists():
-                for b in pg.get_text("dict")["blocks"]:
-                    if b["type"] == 0:
-                        for ln in b["lines"]:
-                            for s in ln["spans"]:
-                                pg.add_redact_annot(pymupdf.Rect(s["bbox"]), fill=False)
-                pg.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=0, text=0)
+                    for s in ln["spans"]:
+                        pg.add_redact_annot(pymupdf.Rect(s["bbox"]), fill=False)
+        pg.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=0, text=0)
+        pix = pg.get_pixmap(dpi=200)
+        im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+        if apara:  # tira só a margem branca (conta o desenho E o texto, que volta como Anotacao)
+            g = im.convert("L").point(lambda v: 255 if v < 245 else 0)
+            x0, y0, x1, y1 = g.getbbox()
+            k = 200 / 72
+            for t in textos:
+                bx = t["bbox"]
+                x0, y0 = min(x0, int(bx[0] * k)), min(y0, int(bx[1] * k))
+                x1, y1 = max(x1, int(bx[2] * k) + 1), max(y1, int(bx[3] * k) + 1)
+            x0, y0 = max(0, x0 - 10), max(0, y0 - 10)
+            x1, y1 = min(im.width, x1 + 10), min(im.height, y1 + 10)
+            im = im.crop((x0, y0, x1, y1))
+            corte = (x0 / k, y0 / k)
+        for t in textos:
+            t["origem"] = (t["origem"][0] - corte[0], t["origem"][1] - corte[1])
+            b = t["bbox"]
+            t["bbox"] = (b[0] - corte[0], b[1] - corte[1], b[2] - corte[0], b[3] - corte[1])
         if not destino.exists():
-            pix = pg.get_pixmap(dpi=200)
-            im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-            if apara:  # tira só a margem branca da página (não corta o desenho)
-                g = im.convert("L").point(lambda v: 255 if v < 245 else 0)
-                im = im.crop(g.getbbox())
             im.save(destino, "JPEG", quality=92, dpi=(200, 200))
         dpi = 200
     else:
@@ -284,8 +345,11 @@ def quadro_imagem(r_frame, lk, img_tl_pt, esc_pt, rot=None, mescla=None):
     if rot:   # quadro girado em torno do centro (papel com fita da p.147)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         hw, hh = (x1 - x0) / 2, (y1 - y0) / 2
-        a = "-1" if rot == "180" else "1"
-        geo, tr = caminho(-hw, -hh, hw, hh), f"{a} 0 0 -1 {f(cx)} {f(cy)}"
+        if rot == "90":
+            geo, tr = caminho(-hh, -hw, hh, hw), f"0 -1 1 0 {f(cx)} {f(cy)}"
+        else:
+            a = "-1" if rot == "180" else "1"
+            geo, tr = caminho(-hw, -hh, hw, hh), f"{a} 0 0 -1 {f(cx)} {f(cy)}"
         tx, ty = -lk["gw"] * esc_pt / 2, -lk["gh"] * esc_pt / 2
     else:
         geo, tr = caminho(*r_frame), "1 0 0 1 0 0"
@@ -507,6 +571,24 @@ def titulo_prancha(it, x0, x1):
     return {"tipo": "texto", "box": [x0, m["y"][0], x1, m["y"][1]], "paras": paras, "vertical": "base"}
 
 
+def imagem_item_90(box, lk, mescla=None):
+    """Prancha paisagem girada 90° (anti-horário: vira-se o livro no sentido horário para ler), o maior possível na caixa."""
+    x0, y0, x1, y1 = box
+    esc = min((x1 - x0) / lk["gh"], (y1 - y0) / lk["gw"])
+    w, h = lk["gw"] * esc, lk["gh"] * esc          # medidas da imagem sem girar
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    fr = [cx - h / 2, cy - w / 2, cx + h / 2, cy + w / 2]
+    out = [{"tipo": "imagem", "box": fr, "link": lk, "esc": esc, "img": (fr[0], fr[1]), "mescla": mescla, "rot": "90"}]
+    for n_ in notas_da_prancha(lk, esc, 0, 0):
+        u, v = n_["base"]
+        dx, dy = u - w / 2, v - h / 2
+        n_["base"] = (cx + dy, cy - dx)
+        cs, sn = n_["dir"]
+        n_["dir"] = (sn, -cs)
+        out.append(n_)
+    return out
+
+
 def imagem_item(box, lk, caber, topo=False, mescla=None):
     esc, ix, iy = colocar(box, lk, caber, topo)
     e = {"tipo": "imagem", "box": box, "link": lk, "esc": esc, "img": (ix, iy), "mescla": mescla}
@@ -594,41 +676,47 @@ for it in P["paginas"]:
             if mod == "P1":
                 col = espelha(m["P1_coluna"], nn)
                 pg["itens"].append(titulo_prancha(it, col[0], col[0] + 170))
-                pg["itens"] += imagem_item(col, lks[k0], True, mescla=MESCLA)
+                itens = imagem_item(col, lks[k0], True, topo=bool(it.get("anotacao")), mescla=MESCLA)
+                pg["itens"] += itens
+                if it.get("anotacao") and k0 == 0:   # nota do doc/capa (ex.: "*Referente à cena 2 (FMT1)") no pé da coluna
+                    fim = itens[0]["img"][1] + itens[0]["link"]["gh"] * itens[0]["esc"] + 2
+                    if col[3] - fim < 8:
+                        AVISOS.append(f"p{nn}: pouco espaço para a anotação ({col[3] - fim:.1f} mm)")
+                    pg["itens"].append({"tipo": "texto", "box": [col[0], fim, col[2], col[3]],
+                                        "paras": [(it["anotacao"], NOTA["estilo"], {"aln": aln_lado("esquerda", nn)})]})
             else:
                 x0, y0, x1, y1 = espelha(m["P2_mancha"], nn)
                 pg["itens"].append(titulo_prancha(it, x0, x1))
+                grupo = lks[k0:k0 + 2]
+                if it.get("grande") and len(grupo) == 1:
+                    lk = grupo[0]
+                    normal = min((x1 - x0) / lk["gw"], (y1 - y0) / lk["gh"])
+                    girada = min((x1 - x0) / lk["gh"], (y1 - y0) / lk["gw"])
+                    if girada > normal:
+                        pg["itens"] += imagem_item_90([x0, y0, x1, y1], lk, mescla=MESCLA)
+                        continue
+                if it.get("grande"):   # paletas: aparadas, o maior possível na mancha, bloco centralizado na altura
+                    larg = x1 - x0
+                    hs = [min(larg * lk["gh"] / lk["gw"], (y1 - y0 - m["P2_espaco"] * (len(grupo) - 1)) / len(grupo)) for lk in grupo]
+                    yy = y0 + (y1 - y0 - sum(hs) - m["P2_espaco"] * (len(grupo) - 1)) / 2
+                    for lk, h_ in zip(grupo, hs):
+                        pg["itens"] += imagem_item([x0, yy, x1, yy + h_], lk, True, mescla=MESCLA)
+                        yy += h_ + m["P2_espaco"]
+                    continue
                 alt = (y1 - y0 - m["P2_espaco"]) / 2
-                for k, lk in enumerate(lks[k0:k0 + 2]):
+                for k, lk in enumerate(grupo):
                     yy = y0 + k * (alt + m["P2_espaco"])
                     pg["itens"] += imagem_item([x0, yy, x1, yy + alt], lk, True, topo=True, mescla=MESCLA)
-    elif mod == "P3":
+    elif mod == "P3":   # tabela = PRINT da planilha original (pedido 03/12), encaixada na mancha, no topo
         m = V3["prancha"]
-        grade, largs = planilha(it["tabela"])
-        cab = it["tabela"].get("cabecalho", 2)
-        resto, primeira = grade, True
-        while resto:
-            pg = nova_pagina(m["mestre"], final if primeira else None)
-            box = espelha(m["P3_tabela"], pg["n"])
-            pg["itens"].append(titulo_prancha(it, box[0], box[2]))
-            tot = sum(largs)
-            larg_mm = [(box[2] - box[0]) * w / tot for w in largs]
-            alt, _ = alturas_linhas(resto, larg_mm)
-            disp = (box[3] - box[1]) * PT
-            k, acc = 0, 0
-            while k < len(resto) and acc + alt[k] <= disp:
-                acc += alt[k]
-                k += 1
-            if k < len(resto):   # não parte mesclagem vertical
-                while k > cab and any(c and i + c["rs"] > k for i, lin in enumerate(resto[:k]) for c in lin):
-                    k -= 1
-                if k <= cab:
-                    AVISOS.append(f"p{pg['n']}: linha da tabela maior que a página")
-                    k = len(resto)
-            parte = resto[:k]
-            pg["itens"].append({"tipo": "tabela", "box": box, "grade": parte, "larg": larg_mm, "cab": min(cab, len(parte))})
-            resto = (grade[:cab] + resto[k:]) if k < len(resto) else []
-            primeira = False
+        tb = it["tabela"]
+        lk = link(f"xls:{tb['arquivo']}#{tb['aba']}")
+        pg = nova_pagina(m["mestre"], final)
+        box = espelha(m["P3_tabela"], pg["n"])
+        pg["itens"].append(titulo_prancha(it, box[0], box[2]))
+        larg = box[2] - box[0]
+        h_ = min(larg * lk["gh"] / lk["gw"], box[3] - box[1])
+        pg["itens"] += imagem_item([box[0], box[1], box[2], box[1] + h_], lk, True, topo=True)
     else:
         raise SystemExit(f"modelo desconhecido: {mod}")
 
@@ -757,7 +845,9 @@ def previa(destino):
                 c.clipPath(pth, stroke=0, fill=0)
                 if e.get("rot"):
                     c.translate((bx[0] + bx[2]) / 2 * PT, (y_pdf(bx[1]) + y_pdf(bx[3])) / 2)
-                    if e["rot"] == "180":
+                    if e["rot"] == "90":
+                        c.rotate(90)
+                    elif e["rot"] == "180":
                         c.rotate(180)
                     else:
                         c.scale(1, -1)
@@ -765,7 +855,7 @@ def previa(destino):
                 else:
                     c.drawImage(leve(e["link"]["arq"]), ix * PT, y_pdf(iy + h), w * PT, h * PT, mask="auto")
                 c.restoreState()
-                if not e.get("rot"):
+                if e.get("rot") in (None, "90"):
                     e["ppi"] = round(e["link"]["px"][0] / (w / 25.4))
             elif e["tipo"] == "nota":
                 larg, alt, (ox, oy), cs, sn = nota_geom(e)
