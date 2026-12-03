@@ -169,3 +169,10 @@
   uma cópia espelhada (Fundo 4, papel bolinhas, Fundo 5) ou página lisa. latinha.png = adereço (p.151).
 - Gerador: fundos_por_par (espelhado na pág. esquerda), fundo "nenhum", estilo/estilos com parâmetro ({estilo_titulo|…}).
 - ETAPA 1 (pp. 160–168) → saida/Melchior_Arte_etapa1_160-168.(idml|pdf), saida/etapa1_160-168.png. Aguarda aprovação.
+
+## 03/12 — "não vamos focar nos fundos, só na diagramação dos textos e fotos"
+- `sem_fundos: true` no plano → sem fundo por página, sem cor/textura de mestre (fundos ficam com a Rayana).
+- Etapa 1 (pp. 160–168) refeita sem fundos → `saida/Melchior_Arte_etapa1_160-168.(idml|pdf)`, `saida/etapa1_160-168.png`.
+- Etapa 2 (pp. 169–178) = 1º ambiente, Túmulo de Moritz: abertura + desenho de produção (par) + ref. arquitetônicas + ref. locação
+  + planta + props + dressing + cartela + memorial (10 pp; todo ambiente abre em ímpar). Imagens > 10 MB no Drive → quadros reservados.
+  → `saida/Melchior_Arte_etapa2_169-178.(idml|pdf)`, `saida/etapa2_169-178.png`. Aguardando aprovação.

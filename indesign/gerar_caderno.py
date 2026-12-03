@@ -22,6 +22,10 @@ CAD = sys.argv[1] if len(sys.argv) > 1 else "arte"
 M = yaml.safe_load((RAIZ / "templates/modelos.yaml").read_text(encoding="utf-8"))
 P = yaml.safe_load((RAIZ / f"cadernos/{CAD}/plano.yaml").read_text(encoding="utf-8"))
 W, H = M["pagina"]["largura"], M["pagina"]["altura"]
+SEM_FUNDOS = bool(P.get("sem_fundos"))   # Rayana 03/12: "não vamos focar nos fundos" — ela faz os fundos; aqui só textos e fotos
+if SEM_FUNDOS:
+    M["paginas_mestre"] = {k: None for k in M["paginas_mestre"]}
+    M["texturas_mestre"], M["texturas_mesclagem"] = {}, {}
 SO_TEXTO = bool(P.get("so_texto"))   # arquivo só com os textos dos modelos: sem cores, fundos, texturas nem imagens
 if SO_TEXTO:
     for _e in M["estilos"].values():
@@ -118,7 +122,7 @@ def resolver():
                     fundo = espelhado(fundo)
             if isinstance(fundo, list):
                 fundo = fundo[k]
-            if fundo and fundo != "nenhum":
+            if fundo and fundo != "nenhum" and not SEM_FUNDOS:
                 sg = M["pagina"]["sangria"]
                 els.insert(0, {"tipo": "imagem", "box": [-sg, -sg, W, H + sg] if esquerda else [0, -sg, W + sg, H + sg],
                                "arquivo": "fundos/" + fundo, "d": "fundo", "camada": "fundo", "fixo": True})

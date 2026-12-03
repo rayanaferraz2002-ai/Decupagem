@@ -1,0 +1,17 @@
+# ETAPA 2 (03/12) — 1º ambiente: Túmulo de Moritz. SEM FUNDOS (Rayana 03/12).
+# Bloco do ambiente = abertura (divisão com o nome) + desenho de produção (par) + ref. arquitetônicas + ref. locação + planta + props
+# + dressing + cartela + memorial = 10 pp → todo ambiente abre em página ímpar e o desenho sempre em par de páginas.
+# Imagens nos PDFs > 10 MB → quadros reservados (a Rayana preenche).
+caderno: arte_e2
+primeira_pagina: 169
+sem_fundos: true
+paginas:
+  - {modelo: caixa_texto, titulo: "Túmulo de\rMoritz", d: ''}
+  - {modelo: desenho_producao, titulo: Túmulo de Moritz, d: Desenho de produção — Túmulo de Moritz (a preencher)}
+  - {modelo: cartela, titulo: "Referências\rArquitetônicas", d: Referências Arquitetônicas — Túmulo de Moritz (a preencher)}
+  - {modelo: cartela, titulo: "Referências\rde Locação", d: Referências de Locação — Túmulo de Moritz (a preencher)}
+  - {modelo: cartela, titulo: Planta Baixa, d: Planta Baixa — Túmulo de Moritz (a preencher)}
+  - {modelo: cartela, titulo: Props, d: Props — Túmulo de Moritz (a preencher)}
+  - {modelo: cartela, titulo: Dressing, d: Dressing — Túmulo de Moritz (a preencher)}
+  - {modelo: cartela, titulo: Cartela de Cores, d: Cartela de Cores — Túmulo de Moritz (a preencher)}
+  - {modelo: tabela, titulo: "Memorial\rDescritivo", d: '[TABELA] Memorial descritivo — Túmulo de Moritz (a preencher)'}

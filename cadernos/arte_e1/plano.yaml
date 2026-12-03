@@ -1,10 +1,9 @@
 # ETAPA 1 (03/12) — continuação da diagramação da Rayana (v2: pp. 142–159 feitas por ela, patterns/layouts_rayana_v2/).
 # pp. 160–168: Signo Plástico da Mascarada · divisão Produção de Arte · Espaços e Ambientes · ref. arquitetônicas · ref. locação · props ×4.
-# Fundos como no v2 dela: o mesmo fundo no par, espelhado na página esquerda; divisão com fundo próprio.
+# SEM FUNDOS (Rayana 03/12: ela faz os fundos; aqui só textos e fotos).
 caderno: arte_e1
 primeira_pagina: 160
-fundos_por_par: [concreto_liso.jpg, papel_bolinhas.jpg, concreto_tinta.jpg, nenhum, concreto_liso.jpg]
-fundo_do_modelo: [caixa_texto]
+sem_fundos: true
 paginas:
   - {modelo: titulo_imagens_topo, titulo: Signo Plástico, sobre: '', d: Signo plástico, imagens: [imagens/mascarada_signo_1.jpg, imagens/mascarada_signo_2.jpg], legenda: '', notas: "Nebulosidade\rTecidos turvos", estilo_titulo: Titulo-Signo}
   - {modelo: caixa_texto, titulo: "Produção\rde Arte", d: ''}
