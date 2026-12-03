@@ -50,3 +50,14 @@ Lido inteiro: ficha catalográfica, conceito de arte, moodboard, concept dos per
 - Mascarada não tem link de maquiagem (linha em branco no doc).
 - Memorial de cenografia: não há aba "Cruz Alta" (há "Geral").
 - Planilhas de memorial aparecem só com cabeçalho na leitura; confirmo ao baixar em .xlsx.
+
+## Atualização 03/12 — versões compactadas recebidas → `materiais/compactados/`
+| Arquivo | Págs | Mapa por ambiente/personagem | Maior imagem |
+|---|---|---|---|
+| desenho_producao.pdf | 2 | p2 = **um único desenho com os 6 ambientes** | 1055×1491 px |
+| plantas_baixas.pdf | 9 | p2 geral · p3–4 pontos de filmagem/13 almas · p5 Moritz · p6 Capela · p7 Cruz · p8 Cruz 1:250 · p9 Moritz 1:145 (sem Túmulo desconhecido e Jardim) | 2058×1339 |
+| dressing.pdf | 7 | p2 Túm. desconhecido (cena 1) · p3 Moritz · p4 Memorial 13 almas · p5 Cruz · p6 Capela · p7 Jardim | 1067×694 |
+| cartela_cenografia.pdf | 7 | p2 Túm. desconhecido · p3 Moritz · p4–5 Memorial 13 almas · p6 Capela · p7 Jardim (sem Cruz) | 1764×1148 |
+| moodboard_figurino.pdf | 8 | p1–4 uniformes/Moritz/Melchior · p5–6 Mascarada · p7–8 máscaras | 1200×1200 |
+| desenhos_figurino.pdf | 8 | p2–5 Melchior FM1–4 · p6–7 Moritz FMT1–2 · p8 Mascarada FMS1 | 1491×1055 |
+Resolução: em página A4 cheia essas imagens ficam ~130–250 ppi (< 300). Ainda falta: só o PDF de referência dela (20 MB) — opcional.
