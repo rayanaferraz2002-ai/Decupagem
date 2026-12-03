@@ -1,0 +1,163 @@
+======== Spreads/Spread_u43a.xml 
+  PÁG 142  mestre=C-Livre  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+  PÁG 143  mestre=C-Livre  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+   [142] Rectangle [-2.7, -5.0, 422.2, 301.9] L=Conteúdo link=file:capa_caderno_arte.jpg
+   [142] TextFrame [18.0, 198.0, 166.6, 263.0] L=Conteúdo
+        · Titulo-Capa: 'Cadernode Arte' [('$ID/[No character style]', '129', None, None, None)]
+   [143] TextFrame [110.0, 238.8, 179.0, 262.8] L=Conteúdo
+        · Titulo-Capa-Credito: 'por Maria Pastoree Rosa Albergaria'
+======== Spreads/Spread_u47d.xml 
+  PÁG 144  mestre=B-Mundo  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+  PÁG 145  mestre=A-Claro  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+   [144] Rectangle [-5.0, -5.0, 210.0, 302.0] L=Conteúdo link=file:concreto_mao.jpg
+   [144] TextFrame [25.6, 106.5, 174.1, 168.5] L=Conteúdo
+        · Titulo-Divisao: 'Conceitode Arte'
+   [144] TextFrame [36.6, 182.7, 163.1, 302.7] L=Conteúdo
+        · Texto: 'A direção de arte propõe construir o cemitério como um ambiente vivo, '
+   [145] TextFrame [24.9, 21.1, 195.0, 189.0] L=Conteúdo
+        · Texto: 'Os fungos serão utilizados para construir visualmente a relação entre '
+   [145] Rectangle [-5.0, 210.0, 215.0, 302.0] L=Conteúdo link=A%20beautiful%20old%20abandoned%20grave.jpg
+======== Spreads/Spread_u4fa.xml 
+  PÁG 146  mestre=A-Claro  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+  PÁG 147  mestre=C-Livre  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+   [147] Rectangle [0.0, -5.0, 215.0, 302.0] L=Fundo link=file:concreto_liso.jpg
+   [147] Rectangle [0.0, -5.0, 216.2, 302.0] L=Fundo link=Fundo%206.png
+   [146] TextFrame [15.0, 52.9, 163.2, 102.5] L=Conteúdo prev=u4e0
+        · Texto: 'Os fungos serão utilizados para construir visualmente a relação entre '
+   [146] Rectangle [15.0, 152.0, 163.2, 250.0] L=Conteúdo
+   [146] TextFrame [15.0, 222.0, 163.2, 228.0] L=Conteúdo
+        · Legenda: '(1) Legenda — autor/obra (ano)'
+   [147] Rectangle [-5.8, 41.3, 195.0, 325.3] L=Conteúdo link=file:moodboard_2.png
+   [147] Rectangle [-51.0, -4.2, 215.0, 342.8] L=Conteúdo rot=180.0 link=file:papel_fita_ciano.png
+   [147] TextFrame [62.4, 22.3, 188.0, 43.5] L=Conteúdo
+        · Titulo-Caixa: 'Moodboard'
+   [146] TextFrame [15.0, 118.0, 163.2, 216.0] L=Direcionais
+        · Direcional: '[IMAGEM] Imagem de referência'
+======== Spreads/Spread_u58e.xml 
+  PÁG 148  mestre=B-Mundo  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+  PÁG 149  mestre=B-Mundo  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+   [148] Rectangle [-5.0, -5.0, 210.0, 302.0] L=Fundo link=Divisao%201.png
+   [149] Rectangle [0.0, -5.0, 215.0, 302.0] L=Fundo link=Fundo%20-%20destaque.png
+   [149] TextFrame [64.1, 44.8, 189.7, 51.8] L=Conteúdo
+        · Subtitulo: 'biotipo'
+   [149] Rectangle [63.7, 52.7, 190.1, 118.3] L=Conteúdo link=file:148_biotipo_1_acervo.jpg
+   [149] TextFrame [64.1, 34.4, 189.7, 55.6] L=Conteúdo
+        · Titulo-Caixa: 'Melchior' [('$ID/[No character style]', '85', None, None, None)]
+   [149] Rectangle [63.3, 121.7, 190.5, 186.9] L=Conteúdo link=file:148_biotipo_2_teenage_smokers.jpg
+   [149] Rectangle [63.7, 191.0, 190.1, 262.2] L=Conteúdo link=file:148_biotipo_3_boxers.jpg
+   [149] TextFrame [64.3, 265.7, 190.1, 278.8] L=Conteúdo
+        · Legenda-Branca: '(1) Acervo pessoal (2) Teenage smokers (1994), de Ed Templeton (3) Box'
+   [149] TextFrame [24.9, 121.9, 67.9, 251.9] L=Conteúdo
+        · Anotacao-Branca: 'Rosto de criança, atividadesde adultoDoçura e dureza que coexistem'
+   [148] TextFrame [15.0, 118.3, 183.7, 180.3] L=Conteúdo
+        · Titulo-Divisao: 'Concept dosPersonagens'
+======== Spreads/Spread_u645.xml 
+  PÁG 150  mestre=A-Claro  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+  PÁG 151  mestre=A-Claro  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+   [150] Rectangle [-5.0, -5.0, 210.0, 302.0] L=Fundo link=Fundo%204.png
+   [151] Rectangle [0.0, -5.0, 215.0, 302.0] L=Fundo link=Fundo%204.png
+   [150] Rectangle [102.1, 20.1, 185.0, 144.3] L=Conteúdo link=file:149_lifestyle_3_42nd_street.jpg
+   [150] Rectangle [102.1, 148.5, 185.0, 252.1] L=Conteúdo link=file:149_lifestyle_1_teenager_asleep.jpg
+   [150] Rectangle [15.0, 66.3, 98.0, 190.7] L=Conteúdo link=file:149_lifestyle_2_pinterest.jpg
+   [150] Rectangle [15.0, 194.0, 97.9, 276.9] L=Conteúdo link=file:149_lifestyle_4_caio.jpg
+   [150] TextFrame [102.1, 256.7, 185.0, 276.9] L=Conteúdo
+        · Legenda: '(1) 42nd Street Series (1970-80), de Larry Clark (2) Teenager asleep ('
+   [150] TextFrame [15.0, 20.1, 98.0, 40.0] L=Conteúdo
+        · Anotacao: 'Introspecção contemplativaDinâmicas de amizade adolescente'
+   [151] Rectangle [42.1, 73.5, 178.1, 152.1] L=Conteúdo link=file:150_body_1_billy_mann.jpg
+   [151] Rectangle [42.1, 155.6, 177.9, 230.4] L=Conteúdo link=file:150_body_2_taste_of_tea.jpg
+   [151] TextFrame [42.1, 234.0, 178.1, 241.0] L=Conteúdo
+        · Legenda: '(1) Billy Mann (1963), de Larry Clark (2) The taste of tea (2004), dir'
+   [151] TextFrame [42.1, 14.1, 222.1, 64.7] L=Conteúdo
+        · Titulo-Fino-50: 'BodyLanguage' [('$ID/[No character style]', '65', None, None, None)]
+   [151] TextFrame [42.1, 247.0, 178.1, 278.0] L=Conteúdo
+        · Anotacao: 'Corpo aflito, um pouco deprimidoSe movimenta de forma ansiosa e jovial'
+   [150] TextFrame [15.0, 20.1, 98.0, 62.0] L=Conteúdo
+        · Titulo-Fino: 'Life Style' [('$ID/[No character style]', '61', None, None, None)]
+   [151] Rectangle [107.5, -5.0, 215.0, 76.0] L=Conteúdo link=latinha.png
+======== Spreads/Spread_u73f.xml 
+  PÁG 152  mestre=A-Claro  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+  PÁG 153  mestre=B-Mundo  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+   [153] Rectangle [-1.2, -5.0, 215.0, 302.0] L=Conteúdo link=Fundo%20-%20destaque.png
+   [152] Rectangle [31.9, 73.5, 167.9, 152.1] L=Conteúdo link=file:151_signo_1.jpg
+   [152] Rectangle [32.1, 155.6, 167.9, 230.4] L=Conteúdo link=file:151_signo_2.jpg
+   [152] TextFrame [10.0, 15.6, 190.0, 66.2] L=Conteúdo
+        · Titulo-Fino-50: 'Signo Plástico' [('$ID/[No character style]', '78', None, None, None)]
+   [153] Rectangle [63.7, 45.3, 190.1, 110.9] L=Conteúdo link=file:moritz_biotipo_1.jpg
+   [153] TextFrame [64.1, 25.0, 189.7, 46.2] L=Conteúdo
+        · Titulo-Caixa: 'Moritz' [('$ID/[No character style]', '86', None, None, None)]
+   [153] TextFrame [64.1, 40.2, 189.7, 47.2] L=Conteúdo
+        · Subtitulo: 'biotipo'
+   [153] Rectangle [63.3, 114.3, 190.5, 179.5] L=Conteúdo link=file:moritz_biotipo_2.jpg
+   [153] Rectangle [63.7, 183.6, 190.1, 254.8] L=Conteúdo link=file:moritz_biotipo_3.jpg
+   [153] TextFrame [64.3, 258.3, 190.1, 271.4] L=Conteúdo
+        · Legenda-Branca: '(1) Justin Pierce, para The Face Magazine, 2002 (2) Harmony Korine, po'
+   [153] TextFrame [24.9, 114.3, 67.9, 244.3] L=Conteúdo
+        · Anotacao-Branca: 'Pele acnéica, indicador de stress“Ossudo”: nariz e queixo fortesCorpo '
+======== Spreads/Spread_u80d.xml 
+  PÁG 154  mestre=A-Claro  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+  PÁG 155  mestre=A-Claro  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+   [155] Rectangle [0.0, -5.0, 215.0, 302.0] L=Fundo link=file:papel_bolinhas.jpg
+   [154] Rectangle [-1.0, -5.0, 214.0, 302.0] L=Fundo rot=180.0 link=file:papel_bolinhas.jpg
+   [154] TextFrame [15.0, 20.1, 98.0, 62.0] L=Conteúdo
+        · Titulo-Fino: 'Life Style' [('$ID/[No character style]', '61', None, None, None)]
+   [154] Rectangle [102.1, 20.1, 185.0, 144.3] L=Conteúdo link=file:moritz_lifestyle_1.jpg
+   [154] Rectangle [102.1, 148.5, 185.0, 252.1] L=Conteúdo link=file:moritz_lifestyle_3.jpg
+   [154] Rectangle [15.0, 66.3, 98.0, 190.7] L=Conteúdo link=file:moritz_lifestyle_2.jpg
+   [154] Rectangle [15.0, 194.0, 97.9, 276.9] L=Conteúdo link=file:moritz_lifestyle_4.jpg
+   [154] TextFrame [102.1, 256.7, 185.0, 276.9] L=Conteúdo
+        · Legenda: '(1) The Tree of Life, 2011, dir. Terrence Malik (2) Paranoid Park, 200'
+   [154] TextFrame [15.0, 24.0, 98.0, 43.9] L=Conteúdo
+        · Anotacao: 'Desassociação, Solidão, Tentativas falhas de Relação'
+   [155] Rectangle [42.1, 73.5, 178.1, 152.1] L=Conteúdo link=file:moritz_body_1.jpg
+   [155] Rectangle [42.1, 155.6, 177.9, 230.4] L=Conteúdo link=file:moritz_body_2.jpg
+   [155] TextFrame [42.1, 234.0, 178.1, 241.0] L=Conteúdo
+        · Legenda: '(1) Aleksandër Moisiu, como Moritz (2) The Odd Life of Timothy Green, '
+   [155] TextFrame [42.1, 247.0, 178.1, 278.0] L=Conteúdo
+        · Anotacao: 'Olhar assustado e atento\\ “Apequena-se”Timidez que chama a atençãoSens'
+   [155] TextFrame [-1.9, 15.7, 178.1, 66.3] L=Conteúdo
+        · Titulo-Fino-50: 'BodyLanguage' [('$ID/[No character style]', '65', None, None, None)]
+======== Spreads/Spread_u903.xml 
+  PÁG 156  mestre=A-Claro  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+  PÁG 157  mestre=B-Mundo  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+   [157] Rectangle [0.0, -5.0, 215.0, 302.0] L=Fundo
+   [157] Rectangle [0.0, -5.0, 215.0, 302.0] L=Fundo link=Fundo%20-%20destaque.png
+   [156] Rectangle [31.9, 73.5, 167.9, 152.1] L=Conteúdo link=file:moritz_signo_1.jpg
+   [156] Rectangle [32.1, 155.6, 167.9, 230.4] L=Conteúdo link=file:moritz_signo_2.jpg
+   [156] TextFrame [31.9, 247.0, 167.9, 278.0] L=Conteúdo
+        · Anotacao: '“um buraco sem formigas e um vazio terrível”'
+   [157] TextFrame [67.4, 40.5, 193.0, 47.5] L=Conteúdo
+        · Subtitulo: 'biotipo'
+   [157] Rectangle [74.6, 55.3, 194.4, 120.9] L=Conteúdo link=file:mascarada_biotipo_1.jpg
+   [157] Rectangle [74.2, 124.3, 194.7, 189.5] L=Conteúdo link=file:mascarada_biotipo_2.jpg
+   [157] TextFrame [38.2, 29.1, 204.1, 63.0] L=Conteúdo
+        · Titulo-Caixa: 'Mascarada' [('$ID/[No character style]', '85', None, None, None)]
+   [157] Rectangle [74.6, 193.6, 194.4, 264.8] L=Conteúdo link=file:mascarada_biotipo_3.jpg
+   [157] TextFrame [68.5, 268.3, 194.3, 281.4] L=Conteúdo
+        · Legenda-Branca: '(1) Imagem retiradas do Pinterest (2) The boy and the angel, de jj.far'
+   [157] TextFrame [24.9, 124.3, 78.7, 254.3] L=Conteúdo
+        · Anotacao-Branca: 'Biotipoindefinido, escondido pelovéu Aparição fantasmagórica'
+   [156] TextFrame [11.3, 13.6, 191.3, 64.2] L=Conteúdo
+        · Titulo-Fino-50: 'Signo Plástico' [('$ID/[No character style]', '78', None, None, None)]
+======== Spreads/Spread_u9e9.xml 
+  PÁG 158  mestre=A-Claro  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+  PÁG 159  mestre=A-Claro  marg={'Top': 21.1, 'Bottom': 22.8, 'Left': 24.9, 'Right': 15.0}
+   [158] Rectangle [-5.0, -5.0, 211.2, 301.9] L=Conteúdo link=Fundo%205.png
+   [158] Rectangle [102.1, 20.1, 185.0, 144.3] L=Conteúdo link=file:mascarada_lifestyle_1.jpg
+   [158] Rectangle [102.1, 148.5, 185.0, 252.1] L=Conteúdo link=file:mascarada_lifestyle_2.jpg
+   [158] Rectangle [15.0, 66.3, 98.0, 190.7] L=Conteúdo link=file:mascarada_lifestyle_3.jpg
+   [158] Rectangle [15.0, 194.0, 97.9, 276.9] L=Conteúdo link=file:mascarada_lifestyle_4.jpg
+   [158] TextFrame [15.0, 18.1, 98.0, 60.0] L=Conteúdo
+        · Titulo-Fino: 'Life Style' [('$ID/[No character style]', '61', None, None, None)]
+   [158] TextFrame [102.1, 256.7, 185.0, 276.9] L=Conteúdo
+        · Legenda: '(1) J.P. Bonino and Digo Studio (2) (3) (4) Imagem retiradas do Pinter'
+   [158] TextFrame [15.0, 21.1, 98.0, 41.0] L=Conteúdo
+        · Anotacao: 'Observadora Trabalho artesanal artístico'
+   [159] Rectangle [42.1, 73.5, 178.1, 152.1] L=Conteúdo link=file:mascarada_body_1.jpg
+   [159] Rectangle [42.1, 155.6, 177.9, 230.4] L=Conteúdo link=file:mascarada_body_2.jpg
+   [159] TextFrame [42.1, 234.0, 178.1, 241.0] L=Conteúdo
+        · Legenda: '(1) Michael Betzner (2) Imagem retiradas do Pinterest'
+   [159] TextFrame [42.1, 247.0, 178.1, 278.0] L=Conteúdo
+        · Anotacao: 'Movimentação teatralMistura entre fantasia e realidade'
+   [159] TextFrame [-2.1, 15.7, 177.9, 66.3] L=Conteúdo
+        · Titulo-Fino-50: 'BodyLanguage' [('$ID/[No character style]', '65', None, None, None)]

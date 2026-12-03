@@ -1,0 +1,17 @@
+# ETAPA 1 (03/12) — continuação da diagramação da Rayana (v2: pp. 142–159 feitas por ela, patterns/layouts_rayana_v2/).
+# pp. 160–168: Signo Plástico da Mascarada · divisão Produção de Arte · Espaços e Ambientes · ref. arquitetônicas · ref. locação · props ×4.
+# Fundos como no v2 dela: o mesmo fundo no par, espelhado na página esquerda; divisão com fundo próprio.
+caderno: arte_e1
+primeira_pagina: 160
+fundos_por_par: [concreto_liso.jpg, papel_bolinhas.jpg, concreto_tinta.jpg, nenhum, concreto_liso.jpg]
+fundo_do_modelo: [caixa_texto]
+paginas:
+  - {modelo: titulo_imagens_topo, titulo: Signo Plástico, sobre: '', d: Signo plástico, imagens: [imagens/mascarada_signo_1.jpg, imagens/mascarada_signo_2.jpg], legenda: '', notas: "Nebulosidade\rTecidos turvos", estilo_titulo: Titulo-Signo}
+  - {modelo: caixa_texto, titulo: "Produção\rde Arte", d: ''}
+  - {modelo: tabela, titulo: Espaços e Ambientes, d: '[TABELA] Espaço e Ambiente — da planilha (a preencher)'}
+  - {modelo: cartela, titulo: "Referências\rArquitetônicas", imagens: [imagens/pranchas/ref_arquitetonicas.png], caber: true, d: Referências arquitetônicas}
+  - {modelo: cartela, titulo: "Referências\rde Locação", imagens: [imagens/pranchas/ref_locacao.png], caber: true, d: Referências de locação}
+  - {modelo: cartela, titulo: Props, imagens: [imagens/pranchas/props_mascaras.png], caber: true, d: Props}
+  - {modelo: cartela, titulo: Props, imagens: [imagens/pranchas/props_fungos.png], caber: true, d: Props}
+  - {modelo: cartela, titulo: Props, imagens: [imagens/pranchas/props_pa_faca.png], caber: true, d: Props}
+  - {modelo: cartela, titulo: Props, imagens: [imagens/pranchas/props_placa_pote_arma.png], caber: true, d: Props}

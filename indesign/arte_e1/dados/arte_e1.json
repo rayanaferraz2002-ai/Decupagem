@@ -1,0 +1,496 @@
+[
+ {
+  "numero": 160,
+  "lado": "esquerda",
+  "modelo": "titulo_imagens_topo",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/espelhado/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     10.0,
+     15.6,
+     190.0,
+     66.2
+    ],
+    "vertical": "base",
+    "alinhamento": "centro",
+    "conteudo": "\rSigno Plástico",
+    "paragrafos": [
+     [
+      "Signo Plástico",
+      "Titulo-Signo"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     73.5,
+     167.9,
+     152.1
+    ],
+    "d": "Signo plástico 1",
+    "arquivo": "imagens/mascarada_signo_1.jpg"
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     32.099999999999994,
+     155.6,
+     167.9,
+     230.4
+    ],
+    "d": "Signo plástico 2",
+    "arquivo": "imagens/mascarada_signo_2.jpg"
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     234.0,
+     167.9,
+     241.0
+    ],
+    "estilo": "Legenda",
+    "conteudo": "",
+    "paragrafos": []
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     31.900000000000006,
+     247.0,
+     167.9,
+     278.0
+    ],
+    "estilo": "Anotacao",
+    "alinhamento": "centro",
+    "conteudo": "Nebulosidade\rTecidos turvos",
+    "paragrafos": [
+     [
+      "Nebulosidade",
+      "Anotacao"
+     ],
+     [
+      "Tecidos turvos",
+      "Anotacao"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "numero": 161,
+  "lado": "direita",
+  "modelo": "caixa_texto",
+  "mestre": "B-Mundo",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     26.3,
+     118.3,
+     195.0,
+     180.3
+    ],
+    "estilo": "Titulo-Divisao",
+    "conteudo": "Produção\rde Arte",
+    "paragrafos": [
+     [
+      "Produção",
+      "Titulo-Divisao"
+     ],
+     [
+      "de Arte",
+      "Titulo-Divisao"
+     ]
+    ]
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     46.9,
+     182.7,
+     173.4,
+     302.7
+    ],
+    "estilo": "Texto",
+    "conteudo": "",
+    "corpo": true,
+    "paragrafos": []
+   }
+  ]
+ },
+ {
+  "numero": 162,
+  "lado": "esquerda",
+  "modelo": "tabela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/espelhado/papel_bolinhas.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     10.0,
+     15.6,
+     190.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Espaços e Ambientes",
+    "paragrafos": [
+     [
+      "Espaços e Ambientes",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "box": [
+     15.300000000000011,
+     73.5,
+     184.8,
+     272.0
+    ],
+    "d": "[TABELA] Espaço e Ambiente — da planilha (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 163,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/papel_bolinhas.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     20.0,
+     15.6,
+     200.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Referências\rArquitetônicas",
+    "paragrafos": [
+     [
+      "Referências",
+      "Titulo-Body"
+     ],
+     [
+      "Arquitetônicas",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     42.1,
+     73.5,
+     178.1,
+     278.0
+    ],
+    "d": "Referências arquitetônicas",
+    "caber": true,
+    "arquivo": "imagens/pranchas/ref_arquitetonicas.png"
+   }
+  ]
+ },
+ {
+  "numero": 164,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/espelhado/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     10.0,
+     15.6,
+     190.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Referências\rde Locação",
+    "paragrafos": [
+     [
+      "Referências",
+      "Titulo-Body"
+     ],
+     [
+      "de Locação",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     73.5,
+     167.9,
+     278.0
+    ],
+    "d": "Referências de locação",
+    "caber": true,
+    "arquivo": "imagens/pranchas/ref_locacao.png"
+   }
+  ]
+ },
+ {
+  "numero": 165,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     20.0,
+     15.6,
+     200.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Props",
+    "paragrafos": [
+     [
+      "Props",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     42.1,
+     73.5,
+     178.1,
+     278.0
+    ],
+    "d": "Props",
+    "caber": true,
+    "arquivo": "imagens/pranchas/props_mascaras.png"
+   }
+  ]
+ },
+ {
+  "numero": 166,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "texto",
+    "box": [
+     10.0,
+     15.6,
+     190.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Props",
+    "paragrafos": [
+     [
+      "Props",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     73.5,
+     167.9,
+     278.0
+    ],
+    "d": "Props",
+    "caber": true,
+    "arquivo": "imagens/pranchas/props_fungos.png"
+   }
+  ]
+ },
+ {
+  "numero": 167,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "texto",
+    "box": [
+     20.0,
+     15.6,
+     200.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Props",
+    "paragrafos": [
+     [
+      "Props",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     42.1,
+     73.5,
+     178.1,
+     278.0
+    ],
+    "d": "Props",
+    "caber": true,
+    "arquivo": "imagens/pranchas/props_pa_faca.png"
+   }
+  ]
+ },
+ {
+  "numero": 168,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/espelhado/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     10.0,
+     15.6,
+     190.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Props",
+    "paragrafos": [
+     [
+      "Props",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     73.5,
+     167.9,
+     278.0
+    ],
+    "d": "Props",
+    "caber": true,
+    "arquivo": "imagens/pranchas/props_placa_pote_arma.png"
+   }
+  ]
+ }
+]

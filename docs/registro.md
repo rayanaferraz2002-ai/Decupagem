@@ -157,3 +157,15 @@
   desenho de produção (par) · ref. arquitetônicas · ref. locação · planta baixa · props · dressing · cartela · memorial → espaços reservados.
 - Caderno: 115 pp (142–256). Blocos têm 9 pp: nos que começariam em página ímpar, a ref. arquitetônicas vem ANTES do par do desenho.
 - Pranchas gerais já baixadas (ref. arquitetônicas, ref. locação, props ×4) não dizem o ambiente → ficaram antes dos blocos.
+
+## 03/12 — v2 da Rayana (Drive 10Aa10…): Melchior_Caderno_de_Arte (.indd/.idml/.pdf + Links) → patterns/layouts_rayana_v2/
+- Ela diagramou as pp. 142–159 (capa → Body Language da Mascarada). Pede para continuar dali, APROVANDO ETAPA POR ETAPA.
+- Baixado: IDML (6,8 MB), latinha.png, "A beautiful old abandoned grave.jpg". > 10 MB (não baixa): PDF 20 MB, Divisao 1.png, Fundo - destaque.png,
+  Fundo 6.png, Fundo 4/5.png (estes já temos).
+- Medido: Titulo-Capa 129 pt; divisão (p.148) título [15–183,7 × 118,3–180,3] pág. esq.; Conceito (p.144) texto [36,6–163,1 × 182,7–302,7];
+  personagem (Melchior p.149) título 85 pt [34,4–55,6], imagens descem 7,4 mm, anotações a 24,9 mm; Life Style 61 pt; Body Language 65 pt (2 linhas);
+  Signo Plástico 78 pt [10–190 × 15,6–66,2] pág. esq. → estilos Titulo-Capa/Signo/Body/LifeStyle/Personagem no modelos.yaml.
+- Fundos v2: personagem = "Fundo - destaque"; divisão = "Divisao 1"; moodboard = "Fundo 6"; demais: o MESMO fundo nas 2 páginas do par,
+  uma cópia espelhada (Fundo 4, papel bolinhas, Fundo 5) ou página lisa. latinha.png = adereço (p.151).
+- Gerador: fundos_por_par (espelhado na pág. esquerda), fundo "nenhum", estilo/estilos com parâmetro ({estilo_titulo|…}).
+- ETAPA 1 (pp. 160–168) → saida/Melchior_Arte_etapa1_160-168.(idml|pdf), saida/etapa1_160-168.png. Aguarda aprovação.

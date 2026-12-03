@@ -39,3 +39,4 @@
 - 03/12 — Maquiagem da Mascarada: entrou a frase da prancha ("Mascarada não tem maquiagem…") como página. Confirmar se fica.
 - 03/12 — Moritz não tem prancha de props de figurino no PDF → sem página de props. Confirmar.
 - 03/12 — Ficha catalográfica (no doc) não entrou no Caderno de Arte — é do livro todo? Confirmar.
+- 03/12 — Pedir pelo chat (> 10 MB no Drive): Divisao 1.png, Fundo - destaque.png, Fundo 6.png. Até lá: divisão usa concreto_mao, personagem papel bolinhas.

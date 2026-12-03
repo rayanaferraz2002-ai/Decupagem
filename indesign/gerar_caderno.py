@@ -54,6 +54,20 @@ def paragrafos_do_texto(nome, faixa):
     return ps[ini:fim]
 
 
+def espelhado(arq):
+    """Cópia espelhada na horizontal de links/fundos/<arq> (como a Rayana faz no par: frame -1 0 0 1)."""
+    if arq is None or arq == "nenhum":
+        return arq
+    from PIL import Image, ImageOps
+    base = RAIZ / "indesign" / CAD / "links" / "fundos"
+    nome = "espelhado/" + arq
+    destino = base / nome
+    if not destino.exists():
+        destino.parent.mkdir(exist_ok=True)
+        ImageOps.mirror(Image.open(base / arq)).save(destino, quality=92)
+    return nome
+
+
 def papel_quadro(e, esquerda):
     """mancha: [x0, y0, x1] em mm = onde fica o PAPEL (sem a transparência em volta); altura segue a proporção.
     Devolve o quadro da imagem inteira (PNG do tamanho de uma A4) que põe a mancha ali."""
@@ -97,9 +111,14 @@ def resolver():
             rod = P.get("fundos_rodizio")   # plano: fundos em rodízio, página a página (exceto modelos com fundo fixo)
             if rod and "fundo" not in item and item["modelo"] not in P.get("fundo_do_modelo", []):
                 fundo = rod[(n - P["primeira_pagina"]) % len(rod)]
+            par = P.get("fundos_por_par")   # Rayana 03/12 (v2): o MESMO fundo nas duas páginas do par, espelhado na página esquerda
+            if par and "fundo" not in item and item["modelo"] not in P.get("fundo_do_modelo", []):
+                fundo = par[((n - n % 2) - (P["primeira_pagina"] - P["primeira_pagina"] % 2)) // 2 % len(par)]
+                if fundo and esquerda:
+                    fundo = espelhado(fundo)
             if isinstance(fundo, list):
                 fundo = fundo[k]
-            if fundo:
+            if fundo and fundo != "nenhum":
                 sg = M["pagina"]["sangria"]
                 els.insert(0, {"tipo": "imagem", "box": [-sg, -sg, W, H + sg] if esquerda else [0, -sg, W + sg, H + sg],
                                "arquivo": "fundos/" + fundo, "d": "fundo", "camada": "fundo", "fixo": True})
@@ -112,9 +131,11 @@ def resolver():
                     e["caber"] = True   # prancha inteira no quadro (sem cortar), centrada
                 if e["tipo"] == "imagem" and imgs and not e.get("fixo"):
                     e["arquivo"] = imgs.pop(0) or None
-                for c in ("conteudo", "d"):
+                for c in ("conteudo", "d", "estilo"):
                     if c in e:
                         e[c] = preencher(e[c], item)
+                if "estilos" in e:
+                    e["estilos"] = [preencher(s, item) for s in e["estilos"]]
                 if e["tipo"] == "texto" and e.get("corpo") and item.get("texto"):
                     chave = f"{item['texto']}:{item.get('paragrafos', '1-')}"
                     e["historia"] = chave
