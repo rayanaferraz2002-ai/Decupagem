@@ -176,3 +176,5 @@
 - Etapa 2 (pp. 169–178) = 1º ambiente, Túmulo de Moritz: abertura + desenho de produção (par) + ref. arquitetônicas + ref. locação
   + planta + props + dressing + cartela + memorial (10 pp; todo ambiente abre em ímpar). Imagens > 10 MB no Drive → quadros reservados.
   → `saida/Melchior_Arte_etapa2_169-178.(idml|pdf)`, `saida/etapa2_169-178.png`. Aguardando aprovação.
+
+## 03/12 — Novo briefing em etapas (0–5). Etapa 0 = acesso → `docs/etapa0_acesso.md`.
