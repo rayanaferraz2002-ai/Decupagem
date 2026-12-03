@@ -197,3 +197,7 @@
 - Tabelas: agora são PRINTS das planilhas originais (LibreOffice → PNG 300 dpi, vinculados), não tabelas novas ("as tabelas são os prints mesmo").
 - Cartelas de cor: página aparada; cartela única girada 90° ocupando a mancha (≈1,2× maior); duas cartelas empilhadas e centralizadas.
 - Figurino: pp. 192–224 (33 pp.) acrescentadas ao IDML da Produção → `Melchior_Caderno_de_Arte_figurino.idml` (142–224). Plano `cadernos/arte_v3/figurino.yaml`.
+
+## 03/12 — Figurino aprovado + seção 3 (Mapa, Orçamento, Equipe)
+- "ignore isso, ok, aprovado": p. 198 fica como está; cartelas giradas ok.
+- Seção 3: pp. 225–228 (Mapa de Arte; Orçamento real; Orçamento de produção de arte; Equipe de Arte), prints das planilhas (planilha comprida = páginas do print emendadas). IDML acumulado `Melchior_Caderno_de_Arte_final.idml` = pp. 142–228 (87 pp.).

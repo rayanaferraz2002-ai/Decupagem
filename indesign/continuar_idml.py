@@ -138,7 +138,13 @@ def print_planilha(arq, aba, destino):
         if nome != aba:
             del wb[nome]
     ws = wb[aba]
-    ws.print_area = ws.dimensions
+    cel = [(c.row, c.column) for r in ws.iter_rows() for c in r if c.value not in (None, "")]
+    for mr in ws.merged_cells.ranges:
+        if any(mr.min_row <= r_ <= mr.max_row and mr.min_col <= c_ <= mr.max_col for r_, c_ in cel):
+            cel += [(mr.max_row, mr.max_col)]
+    r0, r1 = min(r for r, _ in cel), max(r for r, _ in cel)
+    c0, c1 = min(c for _, c in cel), max(c for _, c in cel)
+    ws.print_area = f"{get_column_letter(c0)}{r0}:{get_column_letter(c1)}{r1}"   # só a área com conteúdo
     ws.page_setup.orientation = "landscape"
     ws.page_setup.fitToWidth = 1
     ws.page_setup.fitToHeight = 0
@@ -152,10 +158,18 @@ def print_planilha(arq, aba, destino):
         subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", d, str(x)],
                        check=True, capture_output=True)
         doc = pymupdf.open(pathlib.Path(d) / "aba.pdf")
-        if len(doc) > 1:
-            AVISOS.append(f"print {arq} [{aba}]: {len(doc)} páginas — só a 1ª entrou")
-        pix = doc[0].get_pixmap(dpi=300)
-        im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+        partes = []
+        for pg in doc:   # planilha comprida: as páginas do print são emendadas na ordem
+            pix = pg.get_pixmap(dpi=300)
+            im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+            g = im.convert("L").point(lambda v: 255 if v < 250 else 0)
+            if g.getbbox():
+                partes.append(im.crop((0, g.getbbox()[1], im.width, g.getbbox()[3])))
+    im = Image.new("RGB", (partes[0].width, sum(p_.height for p_ in partes)), "white")
+    y = 0
+    for p_ in partes:
+        im.paste(p_, (0, y))
+        y += p_.height
     g = im.convert("L").point(lambda v: 255 if v < 250 else 0)
     im.crop(g.getbbox()).save(destino, "PNG", dpi=(300, 300))
 
