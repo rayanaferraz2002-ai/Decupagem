@@ -4,28 +4,88 @@
   "lado": "esquerda",
   "modelo": "branco",
   "mestre": "C-Livre",
-  "elementos": []
+  "elementos": [
+   {
+    "tipo": "texto",
+    "estilo": "Texto",
+    "conteudo": "",
+    "corpo": true,
+    "box": [
+     15,
+     21.1,
+     185.1,
+     274.2
+    ],
+    "historia": "conceito_arte:1-",
+    "paragrafos": []
+   }
+  ]
  },
  {
   "numero": 143,
   "lado": "direita",
   "modelo": "branco",
   "mestre": "C-Livre",
-  "elementos": []
+  "elementos": [
+   {
+    "tipo": "texto",
+    "estilo": "Texto",
+    "conteudo": "",
+    "corpo": true,
+    "box": [
+     24.9,
+     21.1,
+     195,
+     274.2
+    ],
+    "historia": "conceito_arte:1-",
+    "paragrafos": []
+   }
+  ]
  },
  {
   "numero": 144,
   "lado": "esquerda",
   "modelo": "branco",
   "mestre": "C-Livre",
-  "elementos": []
+  "elementos": [
+   {
+    "tipo": "texto",
+    "estilo": "Texto",
+    "conteudo": "",
+    "corpo": true,
+    "box": [
+     15,
+     21.1,
+     185.1,
+     274.2
+    ],
+    "historia": "figurino:1-",
+    "paragrafos": []
+   }
+  ]
  },
  {
   "numero": 145,
   "lado": "direita",
   "modelo": "branco",
   "mestre": "C-Livre",
-  "elementos": []
+  "elementos": [
+   {
+    "tipo": "texto",
+    "estilo": "Texto",
+    "conteudo": "",
+    "corpo": true,
+    "box": [
+     24.9,
+     21.1,
+     195,
+     274.2
+    ],
+    "historia": "figurino:1-",
+    "paragrafos": []
+   }
+  ]
  },
  {
   "numero": 146,
@@ -50,90 +110,6 @@
  },
  {
   "numero": 149,
-  "lado": "direita",
-  "modelo": "branco",
-  "mestre": "C-Livre",
-  "elementos": []
- },
- {
-  "numero": 150,
-  "lado": "esquerda",
-  "modelo": "branco",
-  "mestre": "C-Livre",
-  "elementos": []
- },
- {
-  "numero": 151,
-  "lado": "direita",
-  "modelo": "branco",
-  "mestre": "C-Livre",
-  "elementos": []
- },
- {
-  "numero": 152,
-  "lado": "esquerda",
-  "modelo": "branco",
-  "mestre": "C-Livre",
-  "elementos": []
- },
- {
-  "numero": 153,
-  "lado": "direita",
-  "modelo": "branco",
-  "mestre": "C-Livre",
-  "elementos": []
- },
- {
-  "numero": 154,
-  "lado": "esquerda",
-  "modelo": "branco",
-  "mestre": "C-Livre",
-  "elementos": []
- },
- {
-  "numero": 155,
-  "lado": "direita",
-  "modelo": "branco",
-  "mestre": "C-Livre",
-  "elementos": []
- },
- {
-  "numero": 156,
-  "lado": "esquerda",
-  "modelo": "branco",
-  "mestre": "C-Livre",
-  "elementos": []
- },
- {
-  "numero": 157,
-  "lado": "direita",
-  "modelo": "branco",
-  "mestre": "C-Livre",
-  "elementos": []
- },
- {
-  "numero": 158,
-  "lado": "esquerda",
-  "modelo": "branco",
-  "mestre": "C-Livre",
-  "elementos": []
- },
- {
-  "numero": 159,
-  "lado": "direita",
-  "modelo": "branco",
-  "mestre": "C-Livre",
-  "elementos": []
- },
- {
-  "numero": 160,
-  "lado": "esquerda",
-  "modelo": "branco",
-  "mestre": "C-Livre",
-  "elementos": []
- },
- {
-  "numero": 161,
   "lado": "direita",
   "modelo": "branco",
   "mestre": "C-Livre",

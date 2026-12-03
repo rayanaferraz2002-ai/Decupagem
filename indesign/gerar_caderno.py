@@ -50,7 +50,10 @@ def resolver():
     paginas, n = [], P["primeira_pagina"]
     for item in P["paginas"]:
         mod = M["modelos"][item["modelo"]] if item["modelo"] != "branco" else \
-            {"mestre": item.get("mestre", "C-Livre"), "elementos": []}   # página vazia (arquivo em branco)
+            {"mestre": item.get("mestre", "C-Livre"), "elementos": [] if not item.get("texto") else
+             [{"tipo": "texto", "estilo": "Texto", "conteudo": "", "corpo": True,   # caixa de texto = margens
+               "box": [M["margens"]["interna"], M["margens"]["topo"],
+                       M["pagina"]["largura"] - M["margens"]["externa"], M["pagina"]["altura"] - M["margens"]["base"]]}]}
         qtd = mod.get("paginas", 1)
         if qtd == 2 and n % 2:
             raise SystemExit(f"{item['modelo']} é par de páginas e cairia na p. {n} (ímpar). Ajuste o plano.")
