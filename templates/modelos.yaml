@@ -291,11 +291,18 @@ fundos:
     M2_divisao_texto: ["concreto_mao.jpg"]                   # p.144 (Conceito de Arte)
     M6_divisao:   ["Divisao 1.png"]                          # p.148 (Concept dos Personagens)
     M5_moodboard: ["concreto_liso.jpg", "Fundo 6.png"]       # p.147 (Moodboard)
+    P4_par: []                                               # desenho de produção sangrando no par: sem fundo
   por_mundo:                        # pranchas de cada personagem = fundo do "mundo" dele nas páginas dela
     melchior:  ["Fundo 4.png"]          # pp.150–151
     moritz:    ["papel_bolinhas.jpg"]   # pp.154–155
     mascarada: ["Fundo 5.png"]          # p.158
   # sem mundo (Produção de Arte, tabelas, equipe): só o mestre A-Claro (papel amassado), como as pp. 145–146 dela
+  intercalar:                       # pedido 03/12 "intercale os fundos": páginas sem fundo de modelo alternam, pelo nº da página,
+    - ["Fundo 4.png"]               #   entre os fundos dela (nunca dois iguais seguidos). Substitui por_mundo.
+    - []                            #   [] = só o mestre A (papel amassado)
+    - ["papel_bolinhas.jpg"]
+    - ["Fundo - destaque.png"]
+    - ["Fundo 5.png"]
   mescla_pranchas: Multiply         # branco das pranchas/prints some no papel (as imagens dela ficam direto sobre o fundo)
   arquivos_previa:                  # só para desenhar a prévia (o IDML aponta para a pasta Links dela)
     papel.jpg: indesign/arte/links/papel.jpg

@@ -616,8 +616,18 @@ def imagem_item(box, lk, caber, topo=False, mescla=None):
 def nova_pagina(mestre, final):
     pg = {"n": N[0], "final": final, "mestre": mestre, "itens": []}
     if FUNDOS:   # fundos dela: por modelo (divisão, moodboard) e por "mundo" do personagem
-        pg["fundos"] = list(M["fundos"]["por_modelo"].get(CUR.get("mod"), [])) + \
-            list(M["fundos"]["por_mundo"].get(CUR.get("it", {}).get("mundo"), []))
+        fx = M["fundos"]["por_modelo"].get(CUR.get("mod"))
+        ciclo = M["fundos"].get("intercalar")
+        ant = PAGS[-1].get("fundos") if PAGS else None
+        if fx is not None and not (ciclo and fx and list(fx) == ant):
+            pg["fundos"] = list(fx)
+        elif ciclo:   # alterna pelo nº da página (contínuo entre as seções); nunca igual à página anterior
+            k = N[0] % len(ciclo)
+            if list(ciclo[k]) == ant:
+                k = (k + 1) % len(ciclo)
+            pg["fundos"] = list(ciclo[k])
+        else:
+            pg["fundos"] = list(M["fundos"]["por_mundo"].get(CUR.get("it", {}).get("mundo"), []))
     PAGS.append(pg)
     N[0] += 1
     return pg

@@ -206,3 +206,6 @@
 - Recebido: `Melchior_Caderno_de_Arte.pdf` (18 pp., 142–159) → `patterns/layouts_rayana_v2/pdf/`. Pasta Links do Drive (Fundo 4/5/6, Divisao 1, Fundo - destaque: 10–12 MB, o conector não baixa) → as mesmas imagens foram extraídas do PDF para a prévia (`patterns/layouts_rayana_v2/fundos_do_pdf/`).
 - Regra (templates/modelos.yaml → fundos): quadros de fundo copiados das páginas dela. M2 = concreto_mao (p.144); M6 = Divisao 1 (p.148); M5 = concreto_liso + Fundo 6 (p.147); pranchas de Melchior = Fundo 4 (150–151), Moritz = papel_bolinhas (154–155), Mascarada = Fundo 5 (158); demais = mestre A (papel). Pranchas e prints em Multiply (o branco some no papel).
 - Saída: `Melchior_Caderno_de_Arte_final_fundos.idml` (142–228) + prévia 160–228.
+
+## 03/12 — "intercale os fundos"
+- Páginas sem fundo de modelo alternam pelo nº da página entre os fundos dela: Fundo 4 → papel (mestre) → papel_bolinhas → Fundo - destaque → Fundo 5; nunca dois iguais seguidos (moodboards alternam concreto_liso+Fundo 6 com o ciclo). Divisões mantêm Divisao 1 / concreto_mao; desenho de produção sem fundo. Substitui os fundos por "mundo" de personagem.
