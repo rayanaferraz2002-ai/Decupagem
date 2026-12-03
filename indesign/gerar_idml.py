@@ -205,7 +205,7 @@ def spreads():
                         itens.append(retangulo(caixa_spread(e["fundo_box"], o), "conteudo", fill=f"Color/{e['fundo']}"))
                     if e["paragrafos"]:
                         sid = story(e["paragrafos"], aln=e.get("alinhamento"))
-                        itens.append(quadro_texto(r, "conteudo", sid,
+                        itens.append(quadro_texto(r, e.get("camada", "conteudo"), sid,
                                                   vertical="BottomAlign" if e.get("vertical") == "base" else "TopAlign"))
         corpo_spreads.append((paginas, itens))
     # histórias encadeadas: um Story, quadros ligados em ordem

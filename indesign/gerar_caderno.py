@@ -22,6 +22,14 @@ CAD = sys.argv[1] if len(sys.argv) > 1 else "arte"
 M = yaml.safe_load((RAIZ / "templates/modelos.yaml").read_text(encoding="utf-8"))
 P = yaml.safe_load((RAIZ / f"cadernos/{CAD}/plano.yaml").read_text(encoding="utf-8"))
 W, H = M["pagina"]["largura"], M["pagina"]["altura"]
+SO_TEXTO = bool(P.get("so_texto"))   # arquivo só com os textos dos modelos: sem cores, fundos, texturas nem imagens
+if SO_TEXTO:
+    for _e in M["estilos"].values():
+        if _e.get("cor") != "Direcional":
+            _e["cor"] = "Black"
+    M["cores"] = {k: v for k, v in M["cores"].items() if k == "Direcional"}
+    M["paginas_mestre"] = {k: None for k in M["paginas_mestre"]}
+    M["texturas_mestre"], M["texturas_mesclagem"] = {}, {}
 
 
 # ---------------------------------------------------------------- páginas resolvidas
@@ -88,6 +96,13 @@ def resolver():
                     n_par = len(e["conteudo"].split("\r"))
                     ests = e.pop("estilos", None) or ([alt[i % len(alt)] for i in range(n_par)] if alt else [e.get("estilo")] * n_par)
                     e["paragrafos"] = [[t, s] for t, s in zip(e["conteudo"].split("\r"), ests) if t.strip()]
+            if SO_TEXTO:
+                els = [e for e in els if e["tipo"] == "texto"]
+                for e in els:
+                    e.pop("fundo", None)
+                rot = item.get("rotulo", item["modelo"]) + (f" ({k + 1}/{qtd})" if qtd > 1 else "")
+                els.append({"tipo": "texto", "estilo": "Direcional", "camada": "direcional", "alinhamento": "esquerda",
+                            "box": [15, 8, 195, 14], "paragrafos": [[rot, "Direcional"]], "conteudo": rot})
             paginas.append({"numero": n, "lado": "esquerda" if esquerda else "direita",
                             "modelo": item["modelo"], "mestre": mestres[k], "elementos": els})
             n += 1

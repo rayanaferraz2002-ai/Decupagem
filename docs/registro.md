@@ -96,3 +96,4 @@
 - Pedido: arquivo vazio com as especificações da ref. → `cadernos/branco/plano.yaml` (20 pp vazias, mestre C-Livre) → `saida/Melchior_Arte_em_branco.zip`.
 - Margens no modelos.yaml: topo 21,1 / base 22,8 / interna 24,9 — medidas da caixa de texto da página de texto do TdS (p. 157); externa 15. Agora entram como guias de margem no IDML.
 - 03/12 — Arquivo em branco passa a levar SÓ O TEXTO corrido (conceito_arte pp.142–143, figurino 144–145, quadros = margens, encadeados) + 4 pp livres.
+- 03/12 — Arquivo novo só com os TEXTOS dos modelos (so_texto: sem cores/fundos/imagens; textos em Black; rótulo L01–L14 na camada Direcionais) → saida/Melchior_Modelos_Texto.zip.
