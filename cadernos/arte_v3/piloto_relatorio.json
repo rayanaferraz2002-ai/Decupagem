@@ -13,19 +13,22 @@
      "arquivo": "mascarada_signo_2.jpg",
      "ppi_efetivo": 140
     }
-   ]
+   ],
+   "anotacoes_do_pdf": []
   },
   {
    "n": 161,
    "final": 161,
    "mestre": "B-Mundo",
-   "imagens": []
+   "imagens": [],
+   "anotacoes_do_pdf": []
   },
   {
    "n": 162,
    "final": 162,
    "mestre": "A-Claro",
-   "imagens": []
+   "imagens": [],
+   "anotacoes_do_pdf": []
   },
   {
    "n": 163,
@@ -36,6 +39,32 @@
      "arquivo": "ref_arquitetonicas_p2.jpg",
      "ppi_efetivo": 309
     }
+   ],
+   "anotacoes_do_pdf": [
+    "Modelo de cemitérios-parque",
+    "Greenwood Cemetery, Nova Iorqure",
+    "Modelo de cemitério que se populariza",
+    "na segunda metade do século XIX na",
+    "Europa e nos Estados Unidos;",
+    "Arquitetura marcada pela forma com",
+    "que integra a natureza local aos",
+    "túmulos;",
+    "Possuem túmulos e mausoléus",
+    "elaborados, comumente projetados",
+    "com estátuas humanas e imagens",
+    "religiosas;",
+    "Reflexo de uma mudança na relação",
+    "com a morte, que passa a ser",
+    "representada pela esperança da",
+    "imortalidade;",
+    "Imagens de anjos, santos,",
+    "querubins...",
+    "Skogskyrkogården, Estocolmo",
+    "Highgate Cemetery, Londres",
+    "Pere Lachaise Cemetery, Paris",
+    "Parque Cemitério Nossa Senhora",
+    "da Soledade, Belém",
+    "Mount Auburn Cemetery, Cambridge"
    ]
   },
   {
@@ -47,13 +76,15 @@
      "arquivo": "desenho_producao_p2.jpg",
      "ppi_efetivo": 181
     }
-   ]
+   ],
+   "anotacoes_do_pdf": []
   },
   {
    "n": 165,
    "final": 165,
    "mestre": "C-Livre",
-   "imagens": []
+   "imagens": [],
+   "anotacoes_do_pdf": []
   },
   {
    "n": 166,
@@ -68,25 +99,35 @@
      "arquivo": "plantas_baixas_p9.jpg",
      "ppi_efetivo": 597
     }
+   ],
+   "anotacoes_do_pdf": [
+    "Área túmulo Moritz",
+    "30 m",
+    "30 m",
+    "Planta baixa- área túmulo Moritz",
+    "1:145"
    ]
   },
   {
    "n": 167,
    "final": 193,
    "mestre": "B-Mundo",
-   "imagens": []
+   "imagens": [],
+   "anotacoes_do_pdf": []
   },
   {
    "n": 168,
    "final": 194,
    "mestre": "A-Claro",
-   "imagens": []
+   "imagens": [],
+   "anotacoes_do_pdf": []
   },
   {
    "n": 169,
    "final": 177,
    "mestre": "A-Claro",
-   "imagens": []
+   "imagens": [],
+   "anotacoes_do_pdf": []
   },
   {
    "n": 170,
@@ -101,14 +142,38 @@
      "arquivo": "papel_fita_ciano.png",
      "ppi_efetivo": null
     }
+   ],
+   "anotacoes_do_pdf": [
+    "Uniformes do Colégio Rio Branco",
+    "Uniforme escolar da rede públiva de Goiás",
+    "Uniforme escolar estilo esportivo,",
+    "composto por camiseta e bermuda",
+    "Estilizações no uniforme com",
+    "sobreposição de peças do estilo",
+    "próprio de cada um dos meninos",
+    "Uniformes da rede pública do",
+    "Paraná",
+    "Imagem retiradas do Pinterest",
+    "Imagens retiradas do Pinterest",
+    "Imagem retiradas do Pinterest"
    ]
   },
   {
    "n": 171,
    "final": 232,
    "mestre": "A-Claro",
-   "imagens": []
+   "imagens": [],
+   "anotacoes_do_pdf": []
   }
  ],
- "avisos": []
+ "avisos": [],
+ "cores_novas": [
+  "Tab 8E7CC3",
+  "Tab 351C75",
+  "Tab D9D2E9",
+  "Tab 674EA7",
+  "Tab EFEFEF",
+  "Tab 1C4587",
+  "Tab C9DAF8"
+ ]
 }

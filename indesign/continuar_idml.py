@@ -3,24 +3,28 @@
 
 Geometria: templates/modelos.yaml → modelos_v3 (medida no IDML dela; propostas P1–P5 aprovadas na Etapa 2).
 Conteúdo:  cadernos/<pasta>/<plano>.yaml
-Imagens:   VINCULADAS (não incorporadas). Os arquivos vão para <links_dir>; o vínculo aponta para a mesma pasta
-           Links dos vínculos dela — se a pasta for outra, o InDesign reconecta tudo de uma vez (ver LEIA-ME).
+Imagens:   VINCULADAS (não incorporadas), copiadas para <links_dir>; o vínculo aponta para a pasta Links dela.
+Pranchas (PDF): o texto do PDF sai da imagem e volta como TEXTO VIVO no estilo Anotacao (fonte manuscrita),
+           no mesmo lugar e no corpo proporcional ao original (pedido da Rayana, Etapa 3).
+Tabelas:   tabela real do InDesign com a formatação ORIGINAL da planilha (cores, negrito, fontes, alinhamento,
+           mesclagens, larguras) — pedido da Rayana, Etapa 3.
 
-Uso: python3 indesign/continuar_idml.py cadernos/arte_v3/piloto.yaml
+Uso: python3 indesign/continuar_idml.py cadernos/arte_v3/<plano>.yaml
 """
 import io
 import json
+import math
 import pathlib
 import re
 import shutil
-import subprocess
 import sys
-import tempfile
 import zipfile
 from xml.sax.saxutils import escape
 
 import openpyxl
+import pymupdf
 import yaml
+from openpyxl.utils import get_column_letter
 from PIL import Image
 from reportlab.lib.utils import ImageReader
 from reportlab.pdfbase import pdfmetrics
@@ -43,6 +47,7 @@ ALN = {"esquerda": "LeftAlign", "centro": "CenterAlign", "direita": "RightAlign"
 INV = {"esquerda": "direita", "direita": "esquerda"}
 SEM_CS = "CharacterStyle/$ID/[No character style]"
 AVISOS = []
+NOTA = V3["prancha"]["anotacao_pdf"]
 
 
 def f(v):
@@ -58,17 +63,18 @@ NS = 'xmlns:idPkg="http://ns.adobe.com/AdobeInDesign/idml/1.0/packaging"'
 CAB = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
 CAMADA = {m.group(2): m.group(1) for m in re.finditer(r'<Layer Self="([^"]+)" Name="([^"]+)"', DESIGN)}
 MESTRE = {}
-for n in zb.namelist():
-    if n.startswith("MasterSpreads/"):
-        t = zb.read(n).decode("utf-8")
-        m = re.search(r'<MasterSpread Self="([^"]+)"[^>]*NamePrefix="([^"]+)" BaseName="([^"]+)"', t)
-        MESTRE[f"{m.group(2)}-{m.group(3)}"] = m.group(1)
+for _n in zb.namelist():
+    if _n.startswith("MasterSpreads/"):
+        _t = zb.read(_n).decode("utf-8")
+        _m = re.search(r'<MasterSpread Self="([^"]+)"[^>]*NamePrefix="([^"]+)" BaseName="([^"]+)"', _t)
+        MESTRE[f"{_m.group(2)}-{_m.group(3)}"] = _m.group(1)
 SECAO = re.search(r'<Section Self="([^"]+)" Length="(\d+)"', DESIGN)
 SPREADS_DELA = re.findall(r'<idPkg:Spread src="([^"]+)"', DESIGN)
 ULT_Y = max(float(re.search(r'<Spread [^>]*ItemTransform="1 0 0 1 0 ([-\d.]+)"', zb.read(s).decode()).group(1))
             for s in SPREADS_DELA)
 PASSO_Y = ULT_Y / (len(SPREADS_DELA) - 1)
 PRIMEIRA = int(re.search(r'PageNumberStart="(\d+)"', DESIGN).group(1)) + int(SECAO.group(2))
+CORES_NOVAS = {}   # "Tab RRGGBB" -> (r, g, b)  (cores das planilhas originais)
 
 _n = [0]
 
@@ -78,21 +84,80 @@ def novo(p="z"):
     return f"{p}cl{_n[0]}"
 
 
+# ------------------------------------------------------------------------------------------- fontes da prévia
+F = RAIZ / "fontes"
+for _nome, _arq in [("Work Sans", "WorkSans-VF.ttf"), ("Work Sans Italic", "WorkSans-Italic-VF.ttf"),
+                    ("Alegreya", "Alegreya-VF.ttf"), ("Alegreya Italic", "Alegreya-Italic-VF.ttf"),
+                    ("Gladly Mailed", M["previa_substituta"]["Gladly Mailed/Regular"])]:
+    pdfmetrics.registerFont(TTFont(_nome, str(F / _arq)))
+
+
+def fonte(est):
+    e = EST[est]
+    nome = e["fonte"] + (" Italic" if "Italic" in e.get("estilo", "") else "")
+    return nome if nome in pdfmetrics.getRegisteredFontNames() else e["fonte"]
+
+
+def medida(est, corpo=None):
+    e = EST[est]
+    return fonte(est), (corpo or e["corpo"]), e["entrelinha"]
+
+
+def quebra(txt, fnt, corpo, larg_pt):
+    linhas = []
+    for par in txt.split("\n"):
+        atual = ""
+        for w in par.split():
+            prova = (atual + " " + w).strip()
+            if pdfmetrics.stringWidth(prova, fnt, corpo) <= larg_pt or not atual:
+                atual = prova
+            else:
+                linhas.append(atual)
+                atual = w
+        linhas.append(atual)
+    return linhas
+
+
 # ------------------------------------------------------------------------------------------- imagens (vínculos)
 def link(spec):
-    """Prepara o arquivo vinculado em LINKS e devolve (nome, largura_pt, altura_pt, formato, caminho)."""
+    """Prepara o arquivo vinculado em LINKS.
+    pdf:<arq>#<p>        página inteira a 200 dpi, SEM o texto (o texto volta como Anotacao viva)
+    pdf:<arq>#<p>!apara  página inteira a 200 dpi, só aparando a margem branca (desenho sem texto)
+    arq:<arquivo>        cópia do arquivo
+    Devolve dict(nome, gw, gh [pt], fmt, arq, px, textos=[linhas do PDF, coordenadas em pt da página])."""
     tipo, resto = spec.split(":", 1)
+    textos = []
     if tipo == "pdf":
         arq, pag = resto.split("#")
         apara = pag.endswith("!apara")
         pag = int(pag.replace("!apara", ""))
         nome = f"{pathlib.Path(arq).stem}_p{pag}.jpg"
         destino = LINKS / nome
+        doc = pymupdf.open(RAIZ / arq)
+        pg = doc[pag - 1]
+        if not apara:
+            for b in pg.get_text("dict")["blocks"]:
+                if b["type"] != 0:
+                    continue
+                for ln in b["lines"]:
+                    t = "".join(s["text"] for s in ln["spans"])
+                    if not t.strip():
+                        continue
+                    s0 = max(ln["spans"], key=lambda s: len(s["text"].strip()))
+                    cor = s0["color"]
+                    rgb = ((cor >> 16) & 255, (cor >> 8) & 255, cor & 255)
+                    textos.append({"texto": t.strip(), "origem": ln["spans"][0]["origin"], "dir": ln["dir"],
+                                   "corpo": s0["size"], "bbox": ln["bbox"], "claro": sum(rgb) / 3 > 170})
+            if not destino.exists():
+                for b in pg.get_text("dict")["blocks"]:
+                    if b["type"] == 0:
+                        for ln in b["lines"]:
+                            for s in ln["spans"]:
+                                pg.add_redact_annot(pymupdf.Rect(s["bbox"]), fill=False)
+                pg.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=0, text=0)
         if not destino.exists():
-            with tempfile.TemporaryDirectory() as tmp:
-                subprocess.run(["pdftoppm", "-r", "200", "-png", "-singlefile", "-f", str(pag), "-l", str(pag),
-                                str(RAIZ / arq), f"{tmp}/p"], check=True)
-                im = Image.open(f"{tmp}/p.png").convert("RGB")
+            pix = pg.get_pixmap(dpi=200)
+            im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
             if apara:  # tira só a margem branca da página (não corta o desenho)
                 g = im.convert("L").point(lambda v: 255 if v < 245 else 0)
                 im = im.crop(g.getbbox())
@@ -104,11 +169,11 @@ def link(spec):
         destino = LINKS / nome
         if not destino.exists():
             shutil.copy2(origem, destino)
-        im0 = Image.open(destino)
-        dpi = float((im0.info.get("dpi") or (72, 72))[0]) or 72
+        dpi = float((Image.open(destino).info.get("dpi") or (72, 72))[0]) or 72
     im = Image.open(destino)
     fmt = "$ID/Portable Network Graphics (PNG)" if nome.lower().endswith(".png") else "$ID/JPEG"
-    return nome, im.size[0] * 72 / dpi, im.size[1] * 72 / dpi, fmt, destino, dpi
+    return {"nome": nome, "gw": im.size[0] * 72 / dpi, "gh": im.size[1] * 72 / dpi, "fmt": fmt, "arq": destino,
+            "px": im.size, "textos": textos}
 
 
 # ------------------------------------------------------------------------------------------- geometria
@@ -135,6 +200,11 @@ def pt_spread(box, n, spread=False):
     return ((x0 + ox) * PT - W, y0 * PT - H / 2, (x1 + ox) * PT - W, y1 * PT - H / 2)
 
 
+def ponto_spread(x_mm, y_mm, n):
+    ox = 0 if lado(n) == "esquerda" else W_MM
+    return (x_mm + ox) * PT - W, y_mm * PT - H / 2
+
+
 def caminho(x0, y0, x1, y1):
     pts = [(x0, y0), (x0, y1), (x1, y1), (x1, y0)]
     a = "".join(f'<PathPointType Anchor="{f(x)} {f(y)}" LeftDirection="{f(x)} {f(y)}" RightDirection="{f(x)} {f(y)}"/>'
@@ -143,11 +213,30 @@ def caminho(x0, y0, x1, y1):
             '</PathPointArray></GeometryPathType></PathGeometry></Properties>')
 
 
+def colocar(box, lk, caber, topo=False):
+    """Encaixe proporcional (caber) ou preenchimento: escala (mm por pt da imagem) e canto sup. esq. em mm."""
+    x0, y0, x1, y1 = box
+    esc = (min if caber else max)((x1 - x0) / lk["gw"], (y1 - y0) / lk["gh"])
+    w, h = lk["gw"] * esc, lk["gh"] * esc
+    return esc, (x0 + x1) / 2 - w / 2, (y0 if topo else (y0 + y1) / 2 - h / 2)
+
+
+def notas_da_prancha(lk, esc, ix, iy):
+    """Texto do PDF → itens 'nota' (Anotacao viva) na posição original, corpo proporcional ao original."""
+    out = []
+    for t in lk["textos"]:
+        ox, oy = t["origem"]
+        out.append({"tipo": "nota", "texto": t["texto"], "corpo": round(t["corpo"] * esc * PT, 1),
+                    "base": (ix + ox * esc, iy + oy * esc), "dir": t["dir"], "claro": t["claro"],
+                    "larg": max(abs(t["bbox"][2] - t["bbox"][0]), abs(t["bbox"][3] - t["bbox"][1])) * esc})
+    return out
+
+
 # ------------------------------------------------------------------------------------------- textos (stories)
 STORIES = {}
 
 
-def cr(txt, attrs=""):
+def cr(txt, attrs="", props=""):
     partes = txt.split("\n")
     out = []
     for i, p in enumerate(partes):
@@ -155,15 +244,18 @@ def cr(txt, attrs=""):
             out.append(f"<Content>{escape(p)}</Content>")
         if i < len(partes) - 1:
             out.append("<Br/>")
-    return f'<CharacterStyleRange AppliedCharacterStyle="{SEM_CS}"{attrs}>{"".join(out)}</CharacterStyleRange>'
+    pr = f"<Properties>{props}</Properties>" if props else ""
+    return f'<CharacterStyleRange AppliedCharacterStyle="{SEM_CS}"{attrs}>{pr}{"".join(out)}</CharacterStyleRange>'
 
 
 def psr(paras):
-    """paras: [(texto, estilo, {justificacao, corpo})] → ParagraphStyleRanges."""
+    """paras: [(texto, estilo, {aln, corpo, cor})] → ParagraphStyleRanges."""
     out = []
     for k, (txt, est, op) in enumerate(paras):
         a = f' Justification="{ALN[op["aln"]]}"' if op.get("aln") else ""
         c = f' PointSize="{f(op["corpo"])}"' if op.get("corpo") else ""
+        if op.get("cor"):
+            c += f' FillColor="{op["cor"]}"'
         fim = f'<CharacterStyleRange AppliedCharacterStyle="{SEM_CS}"><Br/></CharacterStyleRange>' if k < len(paras) - 1 else ""
         out.append(f'<ParagraphStyleRange AppliedParagraphStyle="ParagraphStyle/{est}"{a}>{cr(txt, c)}{fim}</ParagraphStyleRange>')
     return "".join(out)
@@ -178,40 +270,52 @@ def story(miolo):
     return sid
 
 
-def quadro_texto(r, sid, camada="Conteúdo", vertical="TopAlign", prev="n", prox="n", fid=None):
+def quadro_texto(r, sid, camada="Conteúdo", vertical="TopAlign", prev="n", prox="n", fid=None, transf=None):
     return (f'<TextFrame Self="{fid or novo("tf")}" ParentStory="{sid}" PreviousTextFrame="{prev}" NextTextFrame="{prox}" '
             f'ContentType="TextType" ItemLayer="{CAMADA[camada]}" FillColor="Swatch/None" StrokeColor="Swatch/None" '
-            f'StrokeWeight="0" ItemTransform="1 0 0 1 0 0">{caminho(*r)}'
+            f'StrokeWeight="0" ItemTransform="{transf or "1 0 0 1 0 0"}">{caminho(*r)}'
             f'<TextFramePreference TextColumnCount="1" FirstBaselineOffset="CapHeight" VerticalJustification="{vertical}" '
             'InsetSpacing="0 0 0 0"/></TextFrame>')
 
 
-def quadro_imagem(r, lk, caber=True, rot180=False):
-    nome, gw, gh, fmt, _, _ = lk
-    x0, y0, x1, y1 = r
-    esc = (min if caber else max)((x1 - x0) / gw, (y1 - y0) / gh)
-    if rot180:  # quadro girado 180° em torno do centro (como o papel com fita da p.147)
+def quadro_imagem(r_frame, lk, img_tl_pt, esc_pt, rot=None, mescla=None):
+    """r_frame: quadro (pt spread); img_tl_pt: canto sup. esq. da imagem (pt spread); esc_pt: escala."""
+    x0, y0, x1, y1 = r_frame
+    if rot:   # quadro girado em torno do centro (papel com fita da p.147)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
         hw, hh = (x1 - x0) / 2, (y1 - y0) / 2
-        a = "-1" if rot180 == "180" else "1"
+        a = "-1" if rot == "180" else "1"
         geo, tr = caminho(-hw, -hh, hw, hh), f"{a} 0 0 -1 {f(cx)} {f(cy)}"
-        tx, ty = -gw * esc / 2, -gh * esc / 2
+        tx, ty = -lk["gw"] * esc_pt / 2, -lk["gh"] * esc_pt / 2
     else:
-        geo, tr = caminho(*r), "1 0 0 1 0 0"
-        tx, ty = (x0 + x1) / 2 - gw * esc / 2, (y0 + y1) / 2 - gh * esc / 2
-    img = (f'<Image Self="{novo("im")}" ItemTransform="{f(esc)} 0 0 {f(esc)} {f(tx)} {f(ty)}">'
-           f'<Properties><GraphicBounds Left="0" Top="0" Right="{f(gw)}" Bottom="{f(gh)}"/></Properties>'
-           f'<Link Self="{novo("lk")}" LinkResourceURI="{P["links_uri"]}{nome.replace(" ", "%20")}" '
-           f'LinkResourceFormat="{fmt}" StoredState="Normal" LinkClassID="35906" LinkClientID="257"/></Image>')
+        geo, tr = caminho(*r_frame), "1 0 0 1 0 0"
+        tx, ty = img_tl_pt
+    img = (f'<Image Self="{novo("im")}" ItemTransform="{f(esc_pt)} 0 0 {f(esc_pt)} {f(tx)} {f(ty)}">'
+           f'<Properties><GraphicBounds Left="0" Top="0" Right="{f(lk["gw"])}" Bottom="{f(lk["gh"])}"/></Properties>'
+           f'<Link Self="{novo("lk")}" LinkResourceURI="{P["links_uri"]}{lk["nome"].replace(" ", "%20")}" '
+           f'LinkResourceFormat="{lk["fmt"]}" StoredState="Normal" LinkClassID="35906" LinkClientID="257"/></Image>')
+    transp = f'<TransparencySetting><BlendingSetting BlendMode="{mescla}"/></TransparencySetting>' if mescla else ""
     return (f'<Rectangle Self="{novo("r")}" ItemLayer="{CAMADA["Conteúdo"]}" ContentType="GraphicType" '
-            f'FillColor="Swatch/None" StrokeColor="Swatch/None" StrokeWeight="0" ItemTransform="{tr}">{geo}'
-            f'<FrameFittingOption FittingOnEmptyFrame="{"Proportionally" if caber else "FillProportionally"}"/>{img}</Rectangle>')
+            f'FillColor="Swatch/None" StrokeColor="Swatch/None" StrokeWeight="0" ItemTransform="{tr}">{geo}{transp}{img}</Rectangle>')
 
 
-# ------------------------------------------------------------------------------------------- tabelas
+# ------------------------------------------------------------------------------------------- tabelas (formato original)
+PADRAO_FONTE = 10.0   # corpo padrão do Planilhas Google
+
+
+def cor_hex(c):
+    try:
+        v = c.rgb
+    except Exception:
+        return None
+    if not isinstance(v, str) or len(v) != 8 or v[:2] == "00":
+        return None
+    return v[2:].upper()
+
+
 def planilha(spec):
-    """Lê a aba com as mesclagens: devolve linhas [[(texto, rowspan, colspan)|None]] já sem colunas vazias."""
-    wb = openpyxl.load_workbook(RAIZ / spec["arquivo"])
+    """Lê a aba com mesclagens e formatação. Devolve (grade, larguras relativas)."""
+    wb = openpyxl.load_workbook(RAIZ / spec["arquivo"], data_only=True)
     ws = wb[spec["aba"]]
     cobre = {}
     for mr in ws.merged_cells.ranges:
@@ -228,99 +332,124 @@ def planilha(spec):
 
     linhas = [r for r in range(1, ws.max_row + 1)
               if any(txt(ws.cell(r, c).value) for c in range(1, ws.max_column + 1))]
-    if spec.get("pular_titulo"):
-        linhas = linhas[1:]   # 1ª linha = título da planilha → vira o título da página
-    # colunas que iniciam algum conteúdo (início de célula/mesclagem com texto)
-    cols = sorted({c for r in linhas for c in range(1, ws.max_column + 1)
+    if spec.get("linhas"):
+        a, b = spec["linhas"]
+        linhas = [r for r in linhas if a <= r <= b]
+    if spec.get("colunas"):
+        a, b = spec["colunas"]
+    else:
+        a, b = 1, ws.max_column
+    cols = sorted({c for r in linhas for c in range(a, b + 1)
                    if txt(ws.cell(r, c).value) and cobre.get((r, c), (r, c))[:2] == (r, c)})
+    fim_col = max([cols[-1]] + [m[3] for k, m in cobre.items() if k[0] in linhas and m[1] in cols])
+    largs = []
+    for j, c in enumerate(cols):
+        ate = cols[j + 1] - 1 if j + 1 < len(cols) else fim_col
+        largs.append(sum((ws.column_dimensions[get_column_letter(k)].width or 13) for k in range(c, ate + 1)))
     grade = []
     for r in linhas:
         lin = []
         for c in cols:
             m = cobre.get((r, c))
             if m and (m[0], m[1]) != (r, c):
-                lin.append(None)                       # coberta por mesclagem
+                lin.append(None)
                 continue
             rs = sum(1 for rr in linhas if m and m[0] <= rr <= m[2]) if m else 1
             cs = sum(1 for cc in cols if m and m[1] <= cc <= m[3]) if m else 1
-            lin.append((txt(ws.cell(r, c).value), rs, cs))
+            cel = ws.cell(r, c)
+            fundo = cor_hex(cel.fill.fgColor) if cel.fill and cel.fill.fill_type == "solid" else None
+            if fundo == "FFFFFF":
+                fundo = None
+            b_ = cel.border
+            lin.append({"t": txt(cel.value), "rs": rs, "cs": cs, "fundo": fundo,
+                        "fonte": cel.font.name or "Arial", "corpo": float(cel.font.sz or PADRAO_FONTE),
+                        "negrito": bool(cel.font.b), "italico": bool(cel.font.i),
+                        "cor": cor_hex(cel.font.color) if cel.font.color else None,
+                        "h": cel.alignment.horizontal or ("right" if isinstance(cel.value, (int, float)) else "left"),
+                        "v": cel.alignment.vertical or "bottom",
+                        "bordas": {k: bool(getattr(getattr(b_, k), "style", None)) for k in ("top", "bottom", "left", "right")}})
         grade.append(lin)
-    return grade
+    return grade, largs
 
 
-def larguras(grade, total_mm):
-    n = len(grade[0])
-    peso = [8.0] * n
-    for lin in grade:
-        for j, cel in enumerate(lin):
-            if cel and cel[2] == 1:
-                maior_palavra = max((len(w) for w in re.split(r"\s+", cel[0]) if w), default=0)
-                peso[j] = max(peso[j], min(len(cel[0]), 38), maior_palavra * 1.3)
-    s = sum(peso)
-    return [total_mm * p / s for p in peso]
+def cor_idml(hexa):
+    if not hexa:
+        return None
+    nome = f"Tab {hexa}"
+    CORES_NOVAS[nome] = tuple(int(hexa[i:i + 2], 16) for i in (0, 2, 4))
+    return f"Color/{nome}"
 
 
-def tabela_xml(grade, larg_mm, cfg):
+H_ALN = {"center": "CenterAlign", "right": "RightAlign", "left": "LeftAlign", "general": "LeftAlign",
+         "centerContinuous": "CenterAlign", "justify": "LeftJustified"}
+V_ALN = {"center": "CenterAlign", "top": "TopAlign", "bottom": "BottomAlign"}
+
+
+def tabela_xml(grade, larg_mm, cab):
     tid = novo("tb")
-    est, fio = cfg["estilo"], cfg["fio_pt"]
-    ins = f(cfg["margem_celula_mm"] * PT)
+    est = V3["prancha"]["tabela"]["estilo"]
+    ins = f(V3["prancha"]["tabela"]["margem_celula_mm"] * PT)
     linhas, cols = len(grade), len(grade[0])
     rows = "".join(f'<Row Self="{tid}Row{i}" Name="{i}" MinimumHeight="{f(4 * PT)}" AutoGrow="true"/>' for i in range(linhas))
     colx = "".join(f'<Column Self="{tid}Column{j}" Name="{j}" SingleColumnWidth="{f(w * PT)}"/>' for j, w in enumerate(larg_mm))
     cels = []
     for i, lin in enumerate(grade):
-        for j, cel in enumerate(lin):
-            if cel is None:
+        for j, c in enumerate(lin):
+            if c is None:
                 continue
-            t, rs, cs = cel
+            bd = c["bordas"]
+            borda = "".join(f'{k}EdgeStrokeWeight="{"0.5" if bd[k.lower()] else "0"}" {k}EdgeStrokeColor="Color/Black" '
+                            for k in ("Top", "Bottom", "Left", "Right"))
+            fundo = cor_idml(c["fundo"])
+            fill = f'FillColor="{fundo}" FillTint="100" ' if fundo else 'FillColor="Swatch/None" '
+            cor = cor_idml(c["cor"]) if c["cor"] and c["cor"] != "000000" else None
+            attrs = f' PointSize="{f(c["corpo"])}" Leading="{f(round(c["corpo"] * 1.2, 1))}"'
+            estilo_f = "Bold" if c["negrito"] else "Regular"
+            if c["italico"]:
+                estilo_f = "Bold Italic" if c["negrito"] else "Italic"
+            attrs += f' FontStyle="{estilo_f}"'
+            if cor:
+                attrs += f' FillColor="{cor}"'
+            props = f'<AppliedFont type="string">{escape(c["fonte"])}</AppliedFont>'
             cels.append(
-                f'<Cell Self="{tid}i{j}_{i}" Name="{j}:{i}" RowSpan="{rs}" ColumnSpan="{cs}" '
-                f'AppliedCellStyle="CellStyle/$ID/[None]" AppliedCellStylePriority="0" '
-                f'TopInset="{ins}" BottomInset="{ins}" LeftInset="{ins}" RightInset="{ins}" VerticalJustification="TopAlign" '
-                f'TopEdgeStrokeWeight="{f(fio) if i == 0 else 0}" TopEdgeStrokeColor="Color/{cfg["cor_fio"]}" '
-                f'BottomEdgeStrokeWeight="{f(fio)}" BottomEdgeStrokeColor="Color/{cfg["cor_fio"]}" '
-                'LeftEdgeStrokeWeight="0" RightEdgeStrokeWeight="0">'
-                f'<ParagraphStyleRange AppliedParagraphStyle="ParagraphStyle/{est}">{cr(t)}</ParagraphStyleRange></Cell>')
-    return (f'<Table Self="{tid}" HeaderRowCount="1" FooterRowCount="0" BodyRowCount="{linhas - 1}" ColumnCount="{cols}" '
+                f'<Cell Self="{tid}i{j}_{i}" Name="{j}:{i}" RowSpan="{c["rs"]}" ColumnSpan="{c["cs"]}" '
+                f'AppliedCellStyle="CellStyle/$ID/[None]" AppliedCellStylePriority="0" {fill}'
+                f'TopInset="{ins}" BottomInset="{ins}" LeftInset="{ins}" RightInset="{ins}" '
+                f'VerticalJustification="{V_ALN.get(c["v"], "BottomAlign")}" {borda}>'
+                f'<ParagraphStyleRange AppliedParagraphStyle="ParagraphStyle/{est}" Justification="{H_ALN.get(c["h"], "LeftAlign")}">'
+                f'{cr(c["t"], attrs, props)}</ParagraphStyleRange></Cell>')
+    return (f'<Table Self="{tid}" HeaderRowCount="{cab}" FooterRowCount="0" BodyRowCount="{linhas - cab}" ColumnCount="{cols}" '
             'AppliedTableStyle="TableStyle/$ID/[Basic Table]" TableDirection="LeftToRightDirection" '
             'TopBorderStrokeWeight="0" BottomBorderStrokeWeight="0" LeftBorderStrokeWeight="0" RightBorderStrokeWeight="0">'
             f'{rows}{colx}{"".join(cels)}</Table>')
 
 
-# ------------------------------------------------------------------------------------------- prévia: fontes e medidas
-F = RAIZ / "fontes"
-for nome, arq in [("Work Sans", "WorkSans-VF.ttf"), ("Work Sans Italic", "WorkSans-Italic-VF.ttf"),
-                  ("Alegreya", "Alegreya-VF.ttf"), ("Alegreya Italic", "Alegreya-Italic-VF.ttf"),
-                  ("Gladly Mailed", M["previa_substituta"]["Gladly Mailed/Regular"])]:
-    pdfmetrics.registerFont(TTFont(nome, str(F / arq)))
+def pdf_fonte(c):
+    """Prévia: Helvetica do reportlab no lugar de Helvetica Neue/Arial."""
+    if c["negrito"] and c["italico"]:
+        return "Helvetica-BoldOblique"
+    if c["negrito"]:
+        return "Helvetica-Bold"
+    if c["italico"]:
+        return "Helvetica-Oblique"
+    return "Helvetica"
 
 
-def fonte(est):
-    e = EST[est]
-    nome = e["fonte"] + (" Italic" if "Italic" in e.get("estilo", "") else "")
-    return nome if nome in pdfmetrics.getRegisteredFontNames() else e["fonte"]
-
-
-def medida(est, corpo=None):
-    e = EST[est]
-    c = corpo or e["corpo"]
-    lead = e["entrelinha"] if not corpo else e["entrelinha"]   # a entrelinha do estilo fica (só o corpo é local)
-    return fonte(est), c, lead
-
-
-def quebra(txt, fnt, corpo, larg_pt):
-    linhas = []
-    for par in txt.split("\n"):
-        atual = ""
-        for w in par.split():
-            prova = (atual + " " + w).strip()
-            if pdfmetrics.stringWidth(prova, fnt, corpo) <= larg_pt or not atual:
-                atual = prova
-            else:
-                linhas.append(atual)
-                atual = w
-        linhas.append(atual)
-    return linhas
+def alturas_linhas(grade, larg_mm):
+    ins = V3["prancha"]["tabela"]["margem_celula_mm"] * PT
+    xs = [0]
+    for w in larg_mm:
+        xs.append(xs[-1] + w * PT)
+    alt = []
+    for lin in grade:
+        h = 4 * PT
+        for j, c in enumerate(lin):
+            if c and c["rs"] == 1:
+                w = xs[j + c["cs"]] - xs[j] - 2 * ins
+                nl = len(quebra(c["t"], pdf_fonte(c), c["corpo"], w))
+                h = max(h, nl * c["corpo"] * 1.2 + 2 * ins)
+        alt.append(h)
+    return alt, xs
 
 
 # ------------------------------------------------------------------------------------------- resolver o plano
@@ -333,24 +462,12 @@ def historia(nome):
 
 
 HIST = {k: historia(k) for k in P.get("historias", {})}
-
-
-def linhas_historia(nome, larg_mm):
-    paras, est = HIST[nome]
-    fnt, corpo, lead = medida(est)
-    out = []
-    for p in paras:
-        ls = quebra(p, fnt, corpo, larg_mm * PT)
-        for i, ln in enumerate(ls):
-            out.append((ln, i == len(ls) - 1, p))
-    return out, fnt, corpo, lead
-PAGS = []          # [{n, mestre, itens:[...]}]
-n = PRIMEIRA
+PAGS = []
+N = [PRIMEIRA]
 
 
 def fluxo(h):
-    """Distribui o texto da história pelos quadros em ordem (ponteiro por palavra, como o InDesign encadeia).
-    Devolve ({id(item): [(linha, ultima_do_paragrafo)]}, palavras_que_sobram)."""
+    """Distribui o texto da história pelos quadros em ordem (ponteiro por palavra, como o InDesign encadeia)."""
     paras, est = HIST[h]
     fnt, corpo, lead = medida(est)
     pal = [p.split() for p in paras]
@@ -381,10 +498,6 @@ def fluxo(h):
     return saida, sobra
 
 
-def sobra_historia(h):
-    return fluxo(h)[1]
-
-
 def titulo_prancha(it, x0, x1):
     m = V3["prancha"]["titulo"]
     paras = []
@@ -394,35 +507,52 @@ def titulo_prancha(it, x0, x1):
     return {"tipo": "texto", "box": [x0, m["y"][0], x1, m["y"][1]], "paras": paras, "vertical": "base"}
 
 
+def imagem_item(box, lk, caber, topo=False, mescla=None):
+    esc, ix, iy = colocar(box, lk, caber, topo)
+    e = {"tipo": "imagem", "box": box, "link": lk, "esc": esc, "img": (ix, iy), "mescla": mescla}
+    return [e] + notas_da_prancha(lk, esc, ix, iy)
+
+
+def nova_pagina(mestre, final):
+    pg = {"n": N[0], "final": final, "mestre": mestre, "itens": []}
+    PAGS.append(pg)
+    N[0] += 1
+    return pg
+
+
+MESCLA = V3["prancha"].get("mescla")
 for it in P["paginas"]:
     mod = it["modelo"]
+    final = it.get("final")
     if mod == "P4_par":
-        if n % 2:
-            AVISOS.append(f"P4 cairia em página ímpar ({n}); o par precisa começar em página par")
+        if N[0] % 2:
+            AVISOS.append(f"P4 cairia em página ímpar ({N[0]}); o par precisa começar em página par")
         lk = link(it["imagens"][0])
         m = V3["P4_par"]
-        PAGS.append({"n": n, "final": it["final"], "mestre": m["mestre"], "itens": [
-            {"tipo": "imagem", "box": m["imagem"]["box"], "link": lk, "caber": False, "spread": True}]})
-        PAGS.append({"n": n + 1, "final": it["final"] + 1, "mestre": m["mestre"], "itens": [],
-                     "previa_extra": PAGS[-1]["itens"]})
-        n += 2
-        continue
-    pg = {"n": n, "final": it["final"], "itens": []}
-    if mod == "M10_signo":
+        b = m["imagem"]["box"]
+        esc, ix, iy = colocar(b, lk, False)
+        e = {"tipo": "imagem", "box": b, "link": lk, "esc": esc, "img": (ix, iy), "spread": True}
+        pg = nova_pagina(m["mestre"], final)
+        pg["itens"].append(e)
+        pg2 = nova_pagina(m["mestre"], final + 1 if final else None)
+        pg2["previa_extra"] = [e]
+    elif mod == "M10_signo":
         m = V3[mod]
-        pg["mestre"] = m["mestre"]
-        pg["itens"].append({"tipo": "texto", "box": espelha(m["titulo"]["box"], n), "vertical": "base",
+        pg = nova_pagina(m["mestre"], final)
+        nn = pg["n"]
+        pg["itens"].append({"tipo": "texto", "box": espelha(m["titulo"]["box"], nn), "vertical": "base",
                             "paras": [(it["titulo"], m["titulo"]["estilo"], {"corpo": m["titulo"]["corpo"], "aln": m["titulo"]["alinhamento"]})]})
         for b, src in zip(m["imagens"], it["imagens"]):
-            pg["itens"].append({"tipo": "imagem", "box": espelha(b, n), "link": link(src), "caber": False})
+            pg["itens"] += imagem_item(espelha(b, nn), link(src), False)
         if it.get("anotacao"):
             a = m["anotacao"]
-            pg["itens"].append({"tipo": "texto", "box": espelha(a["box"], n),
+            pg["itens"].append({"tipo": "texto", "box": espelha(a["box"], nn),
                                 "paras": [(it["anotacao"].replace("\r", "\n"), a["estilo"], {"aln": a["alinhamento"]})]})
     elif mod in ("M6_divisao", "P5_equipe", "M2_divisao_texto"):
         m = V3[mod]
-        pg["mestre"] = m["mestre"]
-        pg["itens"].append({"tipo": "texto", "box": espelha(m["titulo"]["box"], n),
+        pg = nova_pagina(m["mestre"], final)
+        nn = pg["n"]
+        pg["itens"].append({"tipo": "texto", "box": espelha(m["titulo"]["box"], nn),
                             "paras": [(it["titulo"].replace("\r", "\n"), m["titulo"]["estilo"], {})]})
         if mod == "P5_equipe":
             fun, nom = m["texto"]["estilos"]
@@ -431,59 +561,79 @@ for it in P["paginas"]:
                 if ":" in linha:
                     a, b = linha.split(":", 1)
                     paras += [(a + ":", fun, {}), (b.strip(), nom, {})]
-            pg["itens"].append({"tipo": "texto", "box": espelha(m["texto"]["box"], n), "paras": paras})
+            pg["itens"].append({"tipo": "texto", "box": espelha(m["texto"]["box"], nn), "paras": paras})
         if mod == "M2_divisao_texto":
-            pg["itens"].append({"tipo": "historia", "box": espelha(m["texto"]["box"], n), "historia": it["historia"]})
+            pg["itens"].append({"tipo": "historia", "box": espelha(m["texto"]["box"], nn), "historia": it["historia"]})
     elif mod == "M3_texto":
         m = V3[mod]
-        pg["mestre"] = m["mestre"]
-        pg["itens"].append({"tipo": "historia", "box": espelha(m["texto"]["box"], n), "historia": it["historia"],
-                            "continua": it.get("continua")})
+        pg = nova_pagina(m["mestre"], final)
+        pg["itens"].append({"tipo": "historia", "box": espelha(m["texto"]["box"], pg["n"]), "historia": it["historia"]})
+        while it.get("continua") and fluxo(it["historia"])[1] > 0:   # regra 5: continua no MESMO modelo
+            pg = nova_pagina(m["mestre"], None)
+            pg["itens"].append({"tipo": "historia", "box": espelha(m["texto"]["box"], pg["n"]), "historia": it["historia"]})
     elif mod == "M5_moodboard":
         m = V3[mod]
-        pg["mestre"] = m["mestre"]
-        pg["itens"].append({"tipo": "imagem", "box": espelha(m["imagem"]["box"], n), "link": link(it["imagens"][0]), "caber": True})
-        # p.147 (direita): papel girado 180°. Na esquerda, espelhar a página = girar 180° + espelhar → inverter só na vertical
-        pg["itens"].append({"tipo": "imagem", "box": espelha(m["papel"]["box"], n), "caber": False,
-                            "rot180": "180" if lado(n) == "direita" else "vertical",
-                            "link": link("arq:indesign/arte/links/fundos/" + m["papel"]["arquivo"])})
-        pg["itens"].append({"tipo": "texto", "box": espelha(m["titulo"]["box"], n),
-                            "paras": [(it["titulo"], m["titulo"]["estilo"], {"aln": aln_lado(m["titulo"]["alinhamento"], n)})]})
-    elif mod in ("P1", "P2", "P3"):
+        pg = nova_pagina(m["mestre"], final)
+        nn = pg["n"]
+        pg["itens"] += imagem_item(espelha(m["imagem"]["box"], nn), link(it["imagens"][0]), True, mescla=MESCLA)
+        # p.147 (direita): papel girado 180°. Na esquerda, espelhar a página = girar 180° + espelhar → inverter na vertical
+        lk = link("arq:indesign/arte/links/fundos/" + m["papel"]["arquivo"])
+        b = espelha(m["papel"]["box"], nn)
+        esc, ix, iy = colocar(b, lk, False)
+        pg["itens"].append({"tipo": "imagem", "box": b, "link": lk, "esc": esc, "img": (ix, iy),
+                            "rot": "180" if lado(nn) == "direita" else "vertical"})
+        pg["itens"].append({"tipo": "texto", "box": espelha(m["titulo"]["box"], nn),
+                            "paras": [(it["titulo"], m["titulo"]["estilo"], {"aln": aln_lado(m["titulo"]["alinhamento"], nn)})]})
+    elif mod in ("P1", "P2"):
         m = V3["prancha"]
-        pg["mestre"] = m["mestre"]
-        if mod == "P1":
-            col = espelha(m["P1_coluna"], n)
-            pg["itens"].append(titulo_prancha(it, col[0], col[0] + 170))
-            pg["itens"].append({"tipo": "imagem", "box": col, "link": link(it["imagens"][0]), "caber": True})
-        elif mod == "P2":
-            x0, y0, x1, y1 = espelha(m["P2_mancha"], n)
-            pg["itens"].append(titulo_prancha(it, x0, x1))
-            lks = [link(s) for s in it["imagens"]]
-            if len(lks) > 2:
-                AVISOS.append(f"p{n}: mais de 2 pranchas — dividir em outra página")
-            alt = (y1 - y0 - m["P2_espaco"]) / 2
-            for k, lk in enumerate(lks[:2]):
-                yy = y0 + k * (alt + m["P2_espaco"])
-                pg["itens"].append({"tipo": "imagem", "box": [x0, yy, x1, yy + alt], "link": lk, "caber": True, "topo": True})
-        else:
-            box = espelha(m["P3_tabela"], n)
+        lks = [link(s) for s in it["imagens"]]
+        por_pag = 1 if mod == "P1" else 2
+        for k0 in range(0, len(lks), por_pag):      # mais pranchas que o modelo comporta → nova página do MESMO modelo
+            pg = nova_pagina(m["mestre"], final if k0 == 0 else None)
+            nn = pg["n"]
+            if mod == "P1":
+                col = espelha(m["P1_coluna"], nn)
+                pg["itens"].append(titulo_prancha(it, col[0], col[0] + 170))
+                pg["itens"] += imagem_item(col, lks[k0], True, mescla=MESCLA)
+            else:
+                x0, y0, x1, y1 = espelha(m["P2_mancha"], nn)
+                pg["itens"].append(titulo_prancha(it, x0, x1))
+                alt = (y1 - y0 - m["P2_espaco"]) / 2
+                for k, lk in enumerate(lks[k0:k0 + 2]):
+                    yy = y0 + k * (alt + m["P2_espaco"])
+                    pg["itens"] += imagem_item([x0, yy, x1, yy + alt], lk, True, topo=True, mescla=MESCLA)
+    elif mod == "P3":
+        m = V3["prancha"]
+        grade, largs = planilha(it["tabela"])
+        cab = it["tabela"].get("cabecalho", 2)
+        resto, primeira = grade, True
+        while resto:
+            pg = nova_pagina(m["mestre"], final if primeira else None)
+            box = espelha(m["P3_tabela"], pg["n"])
             pg["itens"].append(titulo_prancha(it, box[0], box[2]))
-            grade = planilha(it["tabela"])
-            pg["itens"].append({"tipo": "tabela", "box": box, "grade": grade, "larg": larguras(grade, box[2] - box[0])})
+            tot = sum(largs)
+            larg_mm = [(box[2] - box[0]) * w / tot for w in largs]
+            alt, _ = alturas_linhas(resto, larg_mm)
+            disp = (box[3] - box[1]) * PT
+            k, acc = 0, 0
+            while k < len(resto) and acc + alt[k] <= disp:
+                acc += alt[k]
+                k += 1
+            if k < len(resto):   # não parte mesclagem vertical
+                while k > cab and any(c and i + c["rs"] > k for i, lin in enumerate(resto[:k]) for c in lin):
+                    k -= 1
+                if k <= cab:
+                    AVISOS.append(f"p{pg['n']}: linha da tabela maior que a página")
+                    k = len(resto)
+            parte = resto[:k]
+            pg["itens"].append({"tipo": "tabela", "box": box, "grade": parte, "larg": larg_mm, "cab": min(cab, len(parte))})
+            resto = (grade[:cab] + resto[k:]) if k < len(resto) else []
+            primeira = False
     else:
         raise SystemExit(f"modelo desconhecido: {mod}")
-    PAGS.append(pg)
-    n += 1
-    if it.get("continua"):   # regra 5: texto que não cabe continua em outra página do MESMO modelo
-        while sobra_historia(it["historia"]) > 0:
-            m = V3[mod]
-            PAGS.append({"n": n, "final": None, "mestre": m["mestre"], "itens": [
-                {"tipo": "historia", "box": espelha(m["texto"]["box"], n), "historia": it["historia"]}]})
-            n += 1
 
 
-# ------------------------------------------------------------------------------------------- prévia (e medida do texto corrido)
+# ------------------------------------------------------------------------------------------- prévia
 def leve(caminho_arq, lado_max=1400):
     im = Image.open(caminho_arq)
     im.thumbnail((lado_max, lado_max))
@@ -500,7 +650,6 @@ def y_pdf(y_mm):
 
 
 def desenha_paras(c, box, paras, vertical="topo"):
-    """Desenha parágrafos (texto, estilo, op) numa caixa; devolve altura usada (pt) e se estourou."""
     x0, y0, x1, y1 = box
     larg = (x1 - x0) * PT
     blocos = []
@@ -509,114 +658,130 @@ def desenha_paras(c, box, paras, vertical="topo"):
         for ln in quebra(txt, fnt, corpo, larg):
             blocos.append((ln, fnt, corpo, lead, op.get("aln") or EST[est].get("alinhamento")))
     if not blocos:
-        return 0, False
+        return False
     total = blocos[0][2] * 0.7 + sum(b[3] for b in blocos[1:]) + blocos[-1][2] * 0.25
-    topo = y_pdf(y0)
-    if vertical == "base":
-        topo = y_pdf(y1) + total
+    topo = y_pdf(y0) if vertical != "base" else y_pdf(y1) + total
     y = topo - blocos[0][2] * 0.7
+    c.setFillColorRGB(0, 0, 0)
     for k, (ln, fnt, corpo, lead, aln) in enumerate(blocos):
         if k:
             y -= lead
         c.setFont(fnt, corpo)
-        c.setFillColorRGB(0, 0, 0)
         if aln in ("centro", "CenterAlign"):
             c.drawCentredString((x0 + x1) / 2 * PT, y, ln)
         elif aln in ("direita", "RightAlign"):
             c.drawRightString(x1 * PT, y, ln)
         else:
             c.drawString(x0 * PT, y, ln)
-    return total, total > (y1 - y0) * PT + 0.5
+    return total > (y1 - y0) * PT + 0.5
 
 
-def desenha_tabela(c, box, grade, larg, cfg):
+def desenha_tabela(c, box, grade, larg_mm):
     x0, y0, x1, y1 = box
-    fnt, corpo, lead = medida(cfg["estilo"])
-    ins = cfg["margem_celula_mm"] * PT
-    xs = [x0 * PT]
-    for w in larg:
-        xs.append(xs[-1] + w * PT)
-    # altura de cada linha (células sem mesclagem vertical)
-    alt = []
-    for lin in grade:
-        h = 4 * PT
-        for j, cel in enumerate(lin):
-            if cel and cel[1] == 1:
-                w = xs[j + cel[2]] - xs[j] - 2 * ins
-                nl = len(quebra(cel[0], fnt, corpo, w))
-                h = max(h, nl * lead + 2 * ins)
-        alt.append(h)
+    ins = V3["prancha"]["tabela"]["margem_celula_mm"] * PT
+    alt, xs = alturas_linhas(grade, larg_mm)
+    xs = [x0 * PT + v for v in xs]
     ys = [y_pdf(y0)]
     for h in alt:
         ys.append(ys[-1] - h)
-    c.setLineWidth(cfg["fio_pt"])
-    c.setStrokeColorRGB(0, 0, 0)
     for i, lin in enumerate(grade):
         for j, cel in enumerate(lin):
             if cel is None:
                 continue
-            t, rs, cs = cel
-            topo, base = ys[i], ys[i + rs]
-            if i == 0:
-                c.line(xs[j], topo, xs[j + cs], topo)
-            c.line(xs[j], base, xs[j + cs], base)
-            yy = topo - ins - corpo * 0.75
-            for ln in quebra(t, fnt, corpo, xs[j + cs] - xs[j] - 2 * ins):
-                c.setFont(fnt, corpo)
-                c.drawString(xs[j] + ins, yy, ln)
+            topo, base = ys[i], ys[i + cel["rs"]]
+            esq, dir_ = xs[j], xs[j + cel["cs"]]
+            if cel["fundo"]:
+                c.setFillColorRGB(*[int(cel["fundo"][k:k + 2], 16) / 255 for k in (0, 2, 4)])
+                c.rect(esq, base, dir_ - esq, topo - base, fill=1, stroke=0)
+            c.setLineWidth(0.5)
+            c.setStrokeColorRGB(0, 0, 0)
+            bd = cel["bordas"]
+            if bd["top"]:
+                c.line(esq, topo, dir_, topo)
+            if bd["bottom"]:
+                c.line(esq, base, dir_, base)
+            if bd["left"]:
+                c.line(esq, base, esq, topo)
+            if bd["right"]:
+                c.line(dir_, base, dir_, topo)
+            fnt = pdf_fonte(cel)
+            ls = quebra(cel["t"], fnt, cel["corpo"], dir_ - esq - 2 * ins)
+            lead = cel["corpo"] * 1.2
+            bloco = len(ls) * lead
+            if cel["v"] == "center":
+                yy = (topo + base) / 2 + bloco / 2 - cel["corpo"] * 0.95
+            elif cel["v"] == "top":
+                yy = topo - ins - cel["corpo"] * 0.85
+            else:
+                yy = base + ins + bloco - cel["corpo"] * 0.95
+            cor = cel["cor"] or "000000"
+            c.setFillColorRGB(*[int(cor[k:k + 2], 16) / 255 for k in (0, 2, 4)])
+            c.setFont(fnt, cel["corpo"])
+            for ln in ls:
+                if cel["h"] in ("center", "centerContinuous"):
+                    c.drawCentredString((esq + dir_) / 2, yy, ln)
+                elif cel["h"] == "right":
+                    c.drawRightString(dir_ - ins, yy, ln)
+                else:
+                    c.drawString(esq + ins, yy, ln)
                 yy -= lead
-    usado = ys[0] - ys[-1]
-    return usado > (y1 - y0) * PT + 0.5
+    return (ys[0] - ys[-1]) > (y1 - y0) * PT + 0.5
+
+
+def nota_geom(e):
+    """Quadro da anotação: (largura_mm, altura_mm, canto sup. esq. em mm, cos, sin)."""
+    fnt = fonte(NOTA["estilo"])
+    larg = max(e["larg"], pdfmetrics.stringWidth(e["texto"], fnt, e["corpo"]) / PT) * NOTA["folga_largura"] + 1
+    alt = e["corpo"] * 1.35 / PT
+    cs, sn = e["dir"]
+    cap = e["corpo"] * 0.72 / PT
+    bx, by = e["base"]
+    return larg, alt, (bx + sn * cap, by - cs * cap), cs, sn
 
 
 def previa(destino):
-    global FLUXO
-    FLUXO = {h: fluxo(h) for h in HIST}
+    fl = {h: fluxo(h) for h in HIST}
     c = canvas.Canvas(str(destino), pagesize=(W, H))
-    cur = {}       # historia -> índice da próxima linha
-    frames = {}    # historia -> [(pagina, box)]
     for pg in PAGS:
-        n = pg["n"]
-        c.setFillColorRGB(1, 1, 1)
-        c.rect(0, 0, W, H, fill=1, stroke=0)
+        n_ = pg["n"]
         for e in pg["itens"] + pg.get("previa_extra", []):
             if e["tipo"] == "imagem":
-                bx = e["box"]
-                if e.get("spread"):   # metade do par que cai nesta página
-                    bx = [bx[0] - (0 if lado(n) == "esquerda" else W_MM), bx[1], bx[2] - (0 if lado(n) == "esquerda" else W_MM), bx[3]]
-                x0, y0, x1, y1 = bx
-                nome, gw, gh, fmt, arq, dpi = e["link"]
-                esc = (min if e["caber"] else max)((x1 - x0) * PT / gw, (y1 - y0) * PT / gh)
-                w, h = gw * esc, gh * esc
-                cx = (x0 + x1) / 2 * PT
-                if e.get("topo"):
-                    top = y_pdf(y0)
-                    ypos = top - h
-                else:
-                    ypos = (y_pdf(y0) + y_pdf(y1)) / 2 - h / 2
+                desloc = W_MM if (e.get("spread") and lado(n_) == "direita") else 0
+                bx = [e["box"][0] - desloc, e["box"][1], e["box"][2] - desloc, e["box"][3]]
+                esc = e["esc"]
+                w, h = e["link"]["gw"] * esc, e["link"]["gh"] * esc
+                ix, iy = e["img"][0] - desloc, e["img"][1]
                 c.saveState()
-                p = c.beginPath()
-                p.rect(x0 * PT, y_pdf(y1), (x1 - x0) * PT, (y1 - y0) * PT)
-                c.clipPath(p, stroke=0, fill=0)
-                if e.get("rot180"):
-                    c.translate(cx, (y_pdf(y0) + y_pdf(y1)) / 2)
-                    if e["rot180"] == "180":
+                pth = c.beginPath()
+                pth.rect(bx[0] * PT, y_pdf(bx[3]), (bx[2] - bx[0]) * PT, (bx[3] - bx[1]) * PT)
+                c.clipPath(pth, stroke=0, fill=0)
+                if e.get("rot"):
+                    c.translate((bx[0] + bx[2]) / 2 * PT, (y_pdf(bx[1]) + y_pdf(bx[3])) / 2)
+                    if e["rot"] == "180":
                         c.rotate(180)
                     else:
                         c.scale(1, -1)
-                    c.drawImage(leve(arq), -w / 2, -h / 2, w, h, mask="auto")
+                    c.drawImage(leve(e["link"]["arq"]), -w * PT / 2, -h * PT / 2, w * PT, h * PT, mask="auto")
                 else:
-                    c.drawImage(leve(arq), cx - w / 2, ypos, w, h, mask="auto")
+                    c.drawImage(leve(e["link"]["arq"]), ix * PT, y_pdf(iy + h), w * PT, h * PT, mask="auto")
                 c.restoreState()
-                if not e.get("rot180"):
-                    e["ppi"] = round(min(Image.open(arq).size[0] / (w / 72), Image.open(arq).size[1] / (h / 72)))
+                if not e.get("rot"):
+                    e["ppi"] = round(e["link"]["px"][0] / (w / 25.4))
+            elif e["tipo"] == "nota":
+                larg, alt, (ox, oy), cs, sn = nota_geom(e)
+                c.saveState()
+                c.translate(ox * PT, y_pdf(oy))
+                c.rotate(-math.degrees(math.atan2(sn, cs)))
+                c.setFont(fonte(NOTA["estilo"]), e["corpo"])
+                c.setFillColorRGB(*((1, 1, 1) if e["claro"] else (0, 0, 0)))
+                c.drawString(0, -e["corpo"] * 0.72, e["texto"])
+                c.restoreState()
             elif e["tipo"] == "texto":
-                _, est = desenha_paras(c, e["box"], e["paras"], e.get("vertical", "topo"))
-                if est:
-                    AVISOS.append(f"p{n}: texto não cabe na caixa ({e['paras'][0][0][:30]}…)")
+                if desenha_paras(c, e["box"], e["paras"], e.get("vertical", "topo")):
+                    AVISOS.append(f"p{n_}: texto não cabe na caixa ({e['paras'][-1][0][:30]}…)")
             elif e["tipo"] == "tabela":
-                if desenha_tabela(c, e["box"], e["grade"], e["larg"], V3["prancha"]["tabela"]):
-                    AVISOS.append(f"p{n}: tabela maior que a página → continuar na página seguinte (cabeçalho repetido)")
+                if desenha_tabela(c, e["box"], e["grade"], e["larg"]):
+                    AVISOS.append(f"p{n_}: tabela passou da margem inferior")
             elif e["tipo"] == "historia":
                 h = e["historia"]
                 x0, y0, x1, y1 = e["box"]
@@ -624,9 +789,9 @@ def previa(destino):
                 y = y_pdf(y0) - corpo * 0.7
                 c.setFont(fnt, corpo)
                 c.setFillColorRGB(0, 0, 0)
-                for ln, ultima in FLUXO[h][0].get(id(e), []):
+                for ln, ultima in fl[h][0].get(id(e), []):
                     palavras = ln.split()
-                    if not ultima and len(palavras) > 1:   # justificado
+                    if not ultima and len(palavras) > 1:
                         livre = (x1 - x0) * PT - pdfmetrics.stringWidth(ln.replace(" ", ""), fnt, corpo)
                         gap = livre / (len(palavras) - 1)
                         xx = x0 * PT
@@ -636,69 +801,75 @@ def previa(destino):
                     else:
                         c.drawString(x0 * PT, y, ln)
                     y -= lead
-                frames.setdefault(h, []).append(n)
-        # folio (dos mestres dela)
-        fb = V3["folio"][lado(n)]
+        fb = V3["folio"][lado(n_)]
         c.setFont("Work Sans", 14)
         c.setFillColorRGB(0, 0, 0)
-        (c.drawString if lado(n) == "esquerda" else lambda x, y, s: c.drawRightString(fb[2] * PT, y, s))(
-            fb[0] * PT, y_pdf(fb[1]) - 14 * 0.72, str(n))
+        if lado(n_) == "esquerda":
+            c.drawString(fb[0] * PT, y_pdf(fb[1]) - 10, str(n_))
+        else:
+            c.drawRightString(fb[2] * PT, y_pdf(fb[1]) - 10, str(n_))
         c.setFont("Work Sans", 7)
         c.setFillColorRGB(0.9, 0, 0.49)
-        c.drawString(4 * PT, H - 4 * PT, f"PILOTO · pág. final {pg['final']} · mestre {pg['mestre']} (sem fundo na prévia)")
+        c.drawString(4 * PT, H - 4 * PT, f"PRÉVIA · pág. {n_} · mestre {pg['mestre']} (fundos e mestres não aparecem)")
         c.showPage()
     c.save()
     for h in HIST:
-        if FLUXO[h][1] > 0:
-            AVISOS.append(f"história '{h}': sobram {FLUXO[h][1]} palavras (overset) depois da última página")
-    return frames
+        if fl[h][1] > 0:
+            AVISOS.append(f"história '{h}': sobram {fl[h][1]} palavras (overset)")
 
 
 # ------------------------------------------------------------------------------------------- IDML (cópia + páginas novas)
+def nota_xml(e, n_):
+    larg, alt, (ox, oy), cs, sn = nota_geom(e)
+    sx, sy = ponto_spread(ox, oy, n_)
+    est = NOTA["estilo_claro"] if e["claro"] else NOTA["estilo"]
+    op = {"corpo": e["corpo"]}
+    if e["claro"]:
+        op["cor"] = "Color/Paper"
+    sid = story(psr([(e["texto"], est, op)]))
+    tr = f"{f(cs)} {f(sn)} {f(-sn)} {f(cs)} {f(sx)} {f(sy)}"
+    return quadro_texto((0, 0, larg * PT, alt * PT), sid, transf=tr)
+
+
 def idml(destino):
-    novos_spreads, frames_hist = [], {}
-    pares = []
-    i = 0
-    if PAGS[0]["n"] % 2:      # a última página dela é ímpar (159, direita): a 1ª nova abre spread na esquerda
-        pass
-    while i < len(PAGS):
-        pares.append(PAGS[i:i + 2])
-        i += 2
-    for k, par in enumerate(pares):
+    novos, frames_hist = [], {}
+    for i in range(0, len(PAGS), 2):
+        par = PAGS[i:i + 2]
         paginas, itens = [], []
         for pg in par:
-            n = pg["n"]
-            ox = -W if lado(n) == "esquerda" else 0
+            n_ = pg["n"]
+            ox = -W if lado(n_) == "esquerda" else 0
             paginas.append(
-                f'<Page Self="{novo("pg")}" Name="{n}" AppliedAlternateLayout="{SECAO.group(1)}" AppliedMaster="{MESTRE[pg["mestre"]]}" '
+                f'<Page Self="{novo("pg")}" Name="{n_}" AppliedAlternateLayout="{SECAO.group(1)}" AppliedMaster="{MESTRE[pg["mestre"]]}" '
                 f'GeometricBounds="0 0 {f(H)} {f(W)}" ItemTransform="1 0 0 1 {f(ox)} {f(-H / 2)}" OverrideList="" '
                 f'MasterPageTransform="1 0 0 1 0 0"><MarginPreference ColumnCount="1" ColumnGutter="12" '
                 f'Top="{f(21.1 * PT)}" Bottom="{f(22.8 * PT)}" Left="{f(24.9 * PT)}" Right="{f(15.0 * PT)}"/></Page>')
             for e in pg["itens"]:
-                r = pt_spread(e["box"], n, e.get("spread"))
                 if e["tipo"] == "imagem":
-                    itens.append(quadro_imagem(r, e["link"], e["caber"], e.get("rot180")))
+                    r = pt_spread(e["box"], n_, e.get("spread"))
+                    tl = pt_spread([e["img"][0], e["img"][1], 0, 0], n_, e.get("spread"))[:2]
+                    itens.append(quadro_imagem(r, e["link"], tl, e["esc"] * PT, e.get("rot"), e.get("mescla")))
+                elif e["tipo"] == "nota":
+                    itens.append(nota_xml(e, n_))
                 elif e["tipo"] == "texto":
                     sid = story(psr(e["paras"]))
-                    itens.append(quadro_texto(r, sid, vertical="BottomAlign" if e.get("vertical") == "base" else "TopAlign"))
+                    itens.append(quadro_texto(pt_spread(e["box"], n_), sid,
+                                              vertical="BottomAlign" if e.get("vertical") == "base" else "TopAlign"))
                 elif e["tipo"] == "tabela":
-                    sid = story(f'<ParagraphStyleRange AppliedParagraphStyle="ParagraphStyle/{V3["prancha"]["tabela"]["estilo"]}">'
-                                f'<CharacterStyleRange AppliedCharacterStyle="{SEM_CS}">{tabela_xml(e["grade"], e["larg"], V3["prancha"]["tabela"])}'
+                    est = V3["prancha"]["tabela"]["estilo"]
+                    sid = story(f'<ParagraphStyleRange AppliedParagraphStyle="ParagraphStyle/{est}">'
+                                f'<CharacterStyleRange AppliedCharacterStyle="{SEM_CS}">{tabela_xml(e["grade"], e["larg"], e["cab"])}'
                                 '</CharacterStyleRange></ParagraphStyleRange>')
-                    itens.append(quadro_texto(r, sid))
+                    itens.append(quadro_texto(pt_spread(e["box"], n_), sid))
                 elif e["tipo"] == "historia":
                     fid = novo("tf")
                     frames_hist.setdefault(e["historia"], []).append(fid)
-                    itens.append(("H", e["historia"], fid, r))
-        novos_spreads.append((paginas, itens))
-    sid_h = {}
-    for h, (paras, est) in HIST.items():
-        if h in frames_hist:
-            sid_h[h] = story(psr([(p, est, {}) for p in paras]))
-    arquivos = {}
+                    itens.append(("H", e["historia"], fid, pt_spread(e["box"], n_)))
+        novos.append((paginas, itens))
+    sid_h = {h: story(psr([(p, est, {}) for p in paras])) for h, (paras, est) in HIST.items() if h in frames_hist}
+    arquivos, lista = {}, []
     y = ULT_Y
-    lista = []
-    for paginas, itens in novos_spreads:
+    for paginas, itens in novos:
         y += PASSO_Y
         xml_itens = []
         for it in itens:
@@ -725,13 +896,21 @@ def idml(destino):
     dm = dm.replace(ult_st, ult_st + "\n\t" + "\n\t".join(f'<idPkg:Story src="Stories/Story_{s}.xml" />' for s in STORIES), 1)
     tot = int(SECAO.group(2)) + len(PAGS)
     dm = re.sub(r'(<Section Self="%s" Length=")\d+(" AlternateLayoutLength=")\d+' % SECAO.group(1), rf"\g<1>{tot}\g<2>{tot}", dm)
+    graf = zb.read("Resources/Graphic.xml").decode("utf-8")
+    if CORES_NOVAS:   # cores das planilhas originais viram amostras "Tab RRGGBB"
+        novas = "".join(f'<Color Self="Color/{k}" Model="Process" Space="RGB" ColorValue="{r} {g} {b}" ColorOverride="Normal" '
+                        f'AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="{k}" ColorEditable="true" '
+                        f'ColorRemovable="true" Visible="true" SwatchCreatorID="7937" SwatchColorGroupReference="n"/>'
+                        for k, (r, g, b) in CORES_NOVAS.items())
+        i = graf.index("<Color ")
+        graf = graf[:i] + novas + graf[i:]
     with zipfile.ZipFile(destino, "w") as zo:
         zo.writestr(zipfile.ZipInfo("mimetype"), zb.read("mimetype"), compress_type=zipfile.ZIP_STORED)
         for nm in zb.namelist():
             if nm == "mimetype":
                 continue
-            dados = dm.encode("utf-8") if nm == "designmap.xml" else zb.read(nm)
-            zo.writestr(nm, dados, compress_type=zipfile.ZIP_DEFLATED)
+            dados = {"designmap.xml": dm, "Resources/Graphic.xml": graf}.get(nm)
+            zo.writestr(nm, dados.encode("utf-8") if dados is not None else zb.read(nm), compress_type=zipfile.ZIP_DEFLATED)
         for nm, xml in arquivos.items():
             zo.writestr(nm, xml.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
 
@@ -742,9 +921,10 @@ if __name__ == "__main__":
     previa(pdf)
     out = SAIDA / f"Melchior_Caderno_de_Arte_{nome}.idml"
     idml(out)
-    rel = {"paginas": [{"n": p["n"], "final": p["final"], "mestre": p["mestre"],
-                        "imagens": [{"arquivo": e["link"][0], "ppi_efetivo": e.get("ppi")} for e in p["itens"] if e["tipo"] == "imagem"]}
-                       for p in PAGS], "avisos": AVISOS}
+    rel = {"paginas": [{"n": p["n"], "final": p.get("final"), "mestre": p["mestre"],
+                        "imagens": [{"arquivo": e["link"]["nome"], "ppi_efetivo": e.get("ppi")} for e in p["itens"] if e["tipo"] == "imagem"],
+                        "anotacoes_do_pdf": [e["texto"] for e in p["itens"] if e["tipo"] == "nota"]}
+                       for p in PAGS], "avisos": AVISOS, "cores_novas": list(CORES_NOVAS)}
     (SAIDA / f"{nome}_relatorio.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(PAGS)} páginas novas ({PAGS[0]['n']}–{PAGS[-1]['n']}) → {out.relative_to(RAIZ)}")
     print(f"prévia → {pdf.relative_to(RAIZ)}")

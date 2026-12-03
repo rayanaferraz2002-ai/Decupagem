@@ -40,3 +40,10 @@
 - 03/12 — Moritz não tem prancha de props de figurino no PDF → sem página de props. Confirmar.
 - 03/12 — Ficha catalográfica (no doc) não entrou no Caderno de Arte — é do livro todo? Confirmar.
 - 03/12 — Pedir pelo chat (> 10 MB no Drive): Divisao 1.png, Fundo - destaque.png, Fundo 6.png. Até lá: divisão usa concreto_mao, personagem papel bolinhas.
+
+## Etapa 4 — Produção de Arte (03/12)
+- Planilha "Memorial 13 almas": o título da própria planilha diz "Memorial descritivo de cenografia - Túmulo Moritz" (texto original mantido). Confirmar.
+- Memorial geral: a caixa "Orçamento acadêmico de cenografia 1860" faz parte da aba Geral e entrou na tabela. Manter?
+- Tabelas usam as fontes da planilha (Helvetica Neue/Arial) — conferir se existem no computador do InDesign.
+- ppi do relatório = ppi do render (200 dpi); o real é o das fontes compactadas (ela troca pelas originais).
+- Títulos/sobretítulos das pranchas vêm do espelho (ex.: "Props", "Plantas Baixas"); conferir a grafia.

@@ -184,3 +184,9 @@
 - 03/12: Etapa 2 aprovada (P1–P5 ok; Capela-memorial e Mascarada-maquiagem pulados; nota da maquiagem como Anotacao).
   Etapa 3 (piloto) → `indesign/continuar_idml.py` acrescenta páginas a uma CÓPIA do IDML dela (DOM 22.0), imagens VINCULADAS
   (URI = pasta Links dela). Geometria nova em `modelos_v3`. Saída: `cadernos/arte_v3/`, `saida/Melchior_Arte_piloto.zip`.
+
+## 03/12 — Etapa 3 ajustada + Etapa 4 (seção Produção de Arte)
+- Pedido: "mantenha as tabelas originais, os textos dos pdfs devem entrar com a fonte manuscrita como anotacao".
+- Tabelas: formatação da planilha original (fundos, cor e corpo da fonte, negrito, alinhamento, mesclagens, larguras, título da planilha mantido, cabeçalho de 2 linhas repetido). Cores viram amostras "Tab RRGGBB".
+- Pranchas PDF: texto retirado da imagem e recolocado como texto vivo em Anotacao (Anotacao-Branca quando o original é claro), mesma posição/rotação, corpo proporcional.
+- Produção de Arte gerada: pp. 160–191 (32 pp.), `cadernos/arte_v3/producao_arte.yaml` → `Melchior_Caderno_de_Arte_producao_arte.idml` + prévia. Memorial da Capela pulado → tudo depois de 188 sobe 1 página (Figurino passa a começar em 192, página par).
