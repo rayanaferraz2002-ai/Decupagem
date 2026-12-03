@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<idPkg:Story xmlns:idPkg="http://ns.adobe.com/AdobeInDesign/idml/1.0/packaging" DOMVersion="22.0">
+	<Story Self="u528" AiGeneratedStory="false" AiModelName="$ID/" AiDigitalSourceType="$ID/" AiFirstParty="false" AiTextContent="$ID/" AppliedTOCStyle="n" UserText="true" IsEndnoteStory="false" TrackChanges="false" StoryTitle="$ID/" AppliedNamedGrid="n">
+		<StoryPreference OpticalMarginAlignment="false" OpticalMarginSize="12" FrameType="TextFrameType" StoryOrientation="Horizontal" StoryDirection="LeftToRightDirection" />
+		<InCopyExportOption IncludeGraphicProxies="true" IncludeAllResources="false" />
+		<ParagraphStyleRange AppliedParagraphStyle="ParagraphStyle/Texto">
+			<CharacterStyleRange AppliedCharacterStyle="CharacterStyle/$ID/[No character style]">
+				<Content>Em última instância, estar vivo é estar em relação com o mundo ao redor. Essa ideia atravessa a construção visual do filme e se manifesta especialmente no contraste entre Melchior e Moritz. Enquanto Melchior observa, recolhe, toca e procura estabelecer contato com o ambiente, Moritz parece ter perdido essa possibilidade. Por isso, quando tenta sair do enquadramento, encontra uma barreira que o mantém preso ao quadro: já não consegue estabelecer uma relação efetiva com o espaço. A direção de arte deve contribuir para essa distinção, construindo um ambiente com o qual os personagens possam ou não se relacionar. A entrada de Moritz na árvore, ao final, aponta para outra forma de pertencimento: sua integração à natureza e ao ciclo de transformação da matéria.</Content>
+			</CharacterStyleRange>
+		</ParagraphStyleRange>
+	</Story>
+</idPkg:Story>

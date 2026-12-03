@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?aid style="50" type="document" readerVersion="6.0" featureSet="257" product="22.0(104)" ?>
+<Document xmlns:idPkg="http://ns.adobe.com/AdobeInDesign/idml/1.0/packaging" DOMVersion="22.0" Self="d" StoryList="u14a u160 u181 u197 u1b8 u1ce u1ef u205 u226 u252 u27e u29f u2b5 u2cb u2e1 u2f7 u30d u32e u344 u35a u370 u386 u39c u3b2 u3c8 u3e9 u3ff u415 u42b u44c u462 u478 u48e u4a4 u4c5 u4db u4f1 u507 u53e u554 u56a u580 u596 u23c u268 u528 u636 u666 u70a u9b" AppliedMathMLFontSize="10" AppliedMathMLRgbColor="0 0 0" TintValue="100" PreferMathMLInEpubExport="false" Name="Melchior_Modelos_Texto" ZeroPoint="0 0" ActiveLayer="u11f" CMYKProfile="Coated FOGRA39 (ISO 12647-2:2004)" RGBProfile="sRGB IEC61966-2.1" SolidColorIntent="UseColorSettings" AfterBlendingIntent="UseColorSettings" DefaultImageIntent="UseColorSettings" RGBPolicy="PreserveEmbeddedProfiles" CMYKPolicy="CombinationOfPreserveAndSafeCmyk" AccurateLABSpots="false">
+	<Properties>
+		<AppliedMathMLSwatch type="enumeration">Nothing</AppliedMathMLSwatch>
+		<Label>
+			<KeyValuePair Key="kAdobeDPS_Version" Value="2" />
+		</Label>
+	</Properties>
+	<Language Self="Language/$ID/English%3a USA" Name="$ID/English: USA" SingleQuotes="‘’" DoubleQuotes="“”" PrimaryLanguageName="$ID/English" SublanguageName="$ID/USA" Id="269" HyphenationVendor="Hunspell" SpellingVendor="Hunspell" />
+	<Language Self="Language/$ID/Portuguese%3a Brazilian" Name="$ID/Portuguese: Brazilian" SingleQuotes="‘’" DoubleQuotes="“”" PrimaryLanguageName="$ID/Portuguese" SublanguageName="$ID/Brazilian" Id="544" HyphenationVendor="Hunspell" SpellingVendor="Hunspell" />
+	<idPkg:Graphic src="Resources/Graphic.xml" />
+	<idPkg:Fonts src="Resources/Fonts.xml" />
+	<idPkg:Styles src="Resources/Styles.xml" />
+	<NumberingList Self="NumberingList/$ID/[Default]" Name="$ID/[Default]" ContinueNumbersAcrossStories="false" ContinueNumbersAcrossDocuments="false" />
+	<NamedGrid Self="NamedGrid/$ID/[Page Grid]" Name="$ID/[Page Grid]">
+		<GridDataInformation FontStyle="Regular" PointSize="12" CharacterAki="0" LineAki="9" HorizontalScale="100" VerticalScale="100" LineAlignment="LeftOrTopLineJustify" GridAlignment="AlignEmCenter" CharacterAlignment="AlignEmCenter">
+			<Properties>
+				<AppliedFont type="string">Minion Pro</AppliedFont>
+			</Properties>
+		</GridDataInformation>
+	</NamedGrid>
+	<idPkg:Preferences src="Resources/Preferences.xml" />
+	<AdjustLayoutPreference EnableAdjustLayout="false" AllowLockedObjectsToAdjust="true" AllowFontSizeAndLeadingAdjustment="false" ImposeFontSizeRestriction="false" MinimumFontSize="6" MaximumFontSize="324" EnableAutoAdjustMargins="false" />
+	<HTMLFXLExportPreference EpubPageRange="" EpubPageRangeFormat="ExportAllPages" />
+	<PublishExportPreference PublishCover="FirstPage" CoverImageFile="" PublishPageRange="" PublishPageRangeFormat="ExportAllPages" ImageConversion="Automatic" ImageExportResolution="Ppi96" PublishDescription="" PublishFileName="" PublishFormat="PublishByPages" CoverPage="$ID/" GIFOptionsPalette="AdaptivePalette" JPEGOptionsQuality="High" PublishPdf="false" />
+	<Html5ExportPreference TextExportFormat="HtmlTag" CopyFonts="false" />
+	<EndnoteOption EndnoteTitle="Notas finais" EndnoteTitleStyle="ParagraphStyle/$ID/NormalParagraphStyle" StartEndnoteNumberAt="1" EndnoteMarkerStyle="CharacterStyle/$ID/[No character style]" EndnoteTextStyle="ParagraphStyle/$ID/NormalParagraphStyle" EndnoteSeparatorText="&#x9;" EndnotePrefix="" EndnoteSuffix="">
+		<Properties>
+			<EndnoteNumberingStyle type="enumeration">Arabic</EndnoteNumberingStyle>
+			<RestartEndnoteNumbering type="enumeration">Continuous</RestartEndnoteNumbering>
+			<EndnoteMarkerPositioning type="enumeration">SuperscriptMarker</EndnoteMarkerPositioning>
+			<ScopeValue type="enumeration">EndnoteDocumentScope</ScopeValue>
+			<FrameCreateOption type="enumeration">NewPage</FrameCreateOption>
+			<ShowEndnotePrefixSuffix type="enumeration">NoPrefixSuffix</ShowEndnotePrefixSuffix>
+		</Properties>
+	</EndnoteOption>
+	<TextFrameFootnoteOptionsObject EnableOverrides="false" SpanFootnotesAcross="false" MinimumSpacingOption="12" SpaceBetweenFootnotes="6" />
+	<LinkedStoryOption UpdateWhileSaving="false" WarnOnUpdateOfEditedStory="true" RemoveForcedLineBreaks="false" ApplyStyleMappings="false" />
+	<LinkedPageItemOption UpdateLinkWhileSaving="false" WarnOnUpdateOfEditedPageItem="true" PreserveSizeAndShape="false" PreserveAppearance="false" PreserveInteractivity="false" PreserveFrameContent="false" PreserveOthers="false" />
+	<TaggedPDFPreference StructureOrder="UseXMLStructure" />
+	<WatermarkPreference WatermarkVisibility="false" WatermarkDoPrint="false" WatermarkDrawInBack="true" WatermarkText="" WatermarkFontFamily="Minion Pro" WatermarkFontStyle="Regular" WatermarkFontPointSize="48" WatermarkOpacity="50" WatermarkRotation="0" WatermarkHorizontalPosition="WatermarkHCenter" WatermarkHorizontalOffset="0" WatermarkVerticalPosition="WatermarkVCenter" WatermarkVerticalOffset="0">
+		<Properties>
+			<WatermarkFontColor type="enumeration">Black</WatermarkFontColor>
+		</Properties>
+	</WatermarkPreference>
+	<ConditionalTextPreference ShowConditionIndicators="ShowIndicators" ActiveConditionSet="n" />
+	<idPkg:Tags src="XML/Tags.xml" />
+	<Layer Self="uc0" Name="Fundo" Visible="true" Locked="false" IgnoreWrap="false" ShowGuides="true" LockGuides="false" UI="true" Expendable="true" Printable="true">
+		<Properties>
+			<LayerColor type="enumeration">LightBlue</LayerColor>
+		</Properties>
+	</Layer>
+	<Layer Self="u11f" Name="Conteúdo" Visible="true" Locked="false" IgnoreWrap="false" ShowGuides="true" LockGuides="false" UI="true" Expendable="true" Printable="true">
+		<Properties>
+			<LayerColor type="enumeration">Red</LayerColor>
+		</Properties>
+	</Layer>
+	<Layer Self="u134" Name="Direcionais" Visible="true" Locked="false" IgnoreWrap="false" ShowGuides="true" LockGuides="false" UI="true" Expendable="true" Printable="false">
+		<Properties>
+			<LayerColor type="enumeration">Magenta</LayerColor>
+		</Properties>
+	</Layer>
+	<idPkg:MasterSpread src="MasterSpreads/MasterSpread_uc1.xml" />
+	<idPkg:MasterSpread src="MasterSpreads/MasterSpread_u175.xml" />
+	<idPkg:MasterSpread src="MasterSpreads/MasterSpread_u1ac.xml" />
+	<idPkg:Spread src="Spreads/Spread_ue8.xml" />
+	<idPkg:Spread src="Spreads/Spread_ue9.xml" />
+	<idPkg:Spread src="Spreads/Spread_uea.xml" />
+	<idPkg:Spread src="Spreads/Spread_ueb.xml" />
+	<idPkg:Spread src="Spreads/Spread_uec.xml" />
+	<idPkg:Spread src="Spreads/Spread_ued.xml" />
+	<idPkg:Spread src="Spreads/Spread_uee.xml" />
+	<idPkg:Spread src="Spreads/Spread_u119.xml" />
+	<idPkg:Spread src="Spreads/Spread_u1e3.xml" />
+	<idPkg:Spread src="Spreads/Spread_u21a.xml" />
+	<idPkg:Spread src="Spreads/Spread_u293.xml" />
+	<idPkg:Spread src="Spreads/Spread_u322.xml" />
+	<idPkg:Spread src="Spreads/Spread_u3dd.xml" />
+	<idPkg:Spread src="Spreads/Spread_u440.xml" />
+	<idPkg:Spread src="Spreads/Spread_u4b9.xml" />
+	<idPkg:Spread src="Spreads/Spread_u51c.xml" />
+	<Section Self="ub7" Length="31" AlternateLayoutLength="31" AlternateLayout="Letter V" Name="" ContinueNumbering="false" IncludeSectionPrefix="false" PageNumberStart="2" Marker="" PageStart="u10b" SectionPrefix="">
+		<Properties>
+			<PageNumberStyle type="enumeration">Arabic</PageNumberStyle>
+		</Properties>
+	</Section>
+	<DocumentUser Self="dDocumentUser0" UserName="$ID/Unknown User Name">
+		<Properties>
+			<UserColor type="enumeration">Gold</UserColor>
+		</Properties>
+	</DocumentUser>
+	<idPkg:BackingStory src="XML/BackingStory.xml" />
+	<idPkg:Story src="Stories/Story_u70a.xml" />
+	<idPkg:Story src="Stories/Story_u666.xml" />
+	<idPkg:Story src="Stories/Story_u636.xml" />
+	<idPkg:Story src="Stories/Story_u528.xml" />
+	<idPkg:Story src="Stories/Story_u268.xml" />
+	<idPkg:Story src="Stories/Story_u23c.xml" />
+	<idPkg:Story src="Stories/Story_u596.xml" />
+	<idPkg:Story src="Stories/Story_u580.xml" />
+	<idPkg:Story src="Stories/Story_u56a.xml" />
+	<idPkg:Story src="Stories/Story_u554.xml" />
+	<idPkg:Story src="Stories/Story_u53e.xml" />
+	<idPkg:Story src="Stories/Story_u507.xml" />
+	<idPkg:Story src="Stories/Story_u4f1.xml" />
+	<idPkg:Story src="Stories/Story_u4db.xml" />
+	<idPkg:Story src="Stories/Story_u4c5.xml" />
+	<idPkg:Story src="Stories/Story_u4a4.xml" />
+	<idPkg:Story src="Stories/Story_u48e.xml" />
+	<idPkg:Story src="Stories/Story_u478.xml" />
+	<idPkg:Story src="Stories/Story_u462.xml" />
+	<idPkg:Story src="Stories/Story_u44c.xml" />
+	<idPkg:Story src="Stories/Story_u42b.xml" />
+	<idPkg:Story src="Stories/Story_u415.xml" />
+	<idPkg:Story src="Stories/Story_u3ff.xml" />
+	<idPkg:Story src="Stories/Story_u3e9.xml" />
+	<idPkg:Story src="Stories/Story_u3c8.xml" />
+	<idPkg:Story src="Stories/Story_u3b2.xml" />
+	<idPkg:Story src="Stories/Story_u39c.xml" />
+	<idPkg:Story src="Stories/Story_u386.xml" />
+	<idPkg:Story src="Stories/Story_u370.xml" />
+	<idPkg:Story src="Stories/Story_u35a.xml" />
+	<idPkg:Story src="Stories/Story_u344.xml" />
+	<idPkg:Story src="Stories/Story_u32e.xml" />
+	<idPkg:Story src="Stories/Story_u30d.xml" />
+	<idPkg:Story src="Stories/Story_u2f7.xml" />
+	<idPkg:Story src="Stories/Story_u2e1.xml" />
+	<idPkg:Story src="Stories/Story_u2cb.xml" />
+	<idPkg:Story src="Stories/Story_u2b5.xml" />
+	<idPkg:Story src="Stories/Story_u29f.xml" />
+	<idPkg:Story src="Stories/Story_u27e.xml" />
+	<idPkg:Story src="Stories/Story_u252.xml" />
+	<idPkg:Story src="Stories/Story_u226.xml" />
+	<idPkg:Story src="Stories/Story_u205.xml" />
+	<idPkg:Story src="Stories/Story_u1ef.xml" />
+	<idPkg:Story src="Stories/Story_u1ce.xml" />
+	<idPkg:Story src="Stories/Story_u1b8.xml" />
+	<idPkg:Story src="Stories/Story_u197.xml" />
+	<idPkg:Story src="Stories/Story_u181.xml" />
+	<idPkg:Story src="Stories/Story_u160.xml" />
+	<idPkg:Story src="Stories/Story_u14a.xml" />
+	<IndexingSortOption Self="dIndexingSortOptionnkIndexGroup_Symbol" Name="$ID/kIndexGroup_Symbol" Include="true" Priority="0" HeaderType="Nothing" />
+	<IndexingSortOption Self="dIndexingSortOptionnkIndexGroup_Alphabet" Name="$ID/kIndexGroup_Alphabet" Include="true" Priority="1" HeaderType="BasicLatin" />
+	<IndexingSortOption Self="dIndexingSortOptionnkIndexGroup_Numeric" Name="$ID/kIndexGroup_Numeric" Include="false" Priority="2" HeaderType="Nothing" />
+	<IndexingSortOption Self="dIndexingSortOptionnkWRIndexGroup_GreekAlphabet" Name="$ID/kWRIndexGroup_GreekAlphabet" Include="false" Priority="3" HeaderType="Nothing" />
+	<IndexingSortOption Self="dIndexingSortOptionnkWRIndexGroup_CyrillicAlphabet" Name="$ID/kWRIndexGroup_CyrillicAlphabet" Include="false" Priority="4" HeaderType="Russian" />
+	<IndexingSortOption Self="dIndexingSortOptionnkIndexGroup_Kana" Name="$ID/kIndexGroup_Kana" Include="false" Priority="5" HeaderType="HiraganaAll" />
+	<IndexingSortOption Self="dIndexingSortOptionnkIndexGroup_Chinese" Name="$ID/kIndexGroup_Chinese" Include="false" Priority="6" HeaderType="ChinesePinyin" />
+	<IndexingSortOption Self="dIndexingSortOptionnkIndexGroup_Korean" Name="$ID/kIndexGroup_Korean" Include="false" Priority="7" HeaderType="KoreanConsonant" />
+	<IndexingSortOption Self="dIndexingSortOptionnkWRIndexGroup_ArabicAlphabet" Name="$ID/kWRIndexGroup_ArabicAlphabet" Include="false" Priority="8" HeaderType="Nothing" />
+	<IndexingSortOption Self="dIndexingSortOptionnkWRIndexGroup_HebrewAlphabet" Name="$ID/kWRIndexGroup_HebrewAlphabet" Include="false" Priority="9" HeaderType="Nothing" />
+	<ColorGroup Self="ColorGroup/[Root Color Group]" Name="[Root Color Group]" IsRootColorGroup="true">
+		<ColorGroupSwatch Self="u12ColorGroupSwatch0" SwatchItemRef="Swatch/None" />
+		<ColorGroupSwatch Self="u12ColorGroupSwatch1" SwatchItemRef="Color/Registration" />
+		<ColorGroupSwatch Self="u12ColorGroupSwatch2" SwatchItemRef="Color/Paper" />
+		<ColorGroupSwatch Self="u12ColorGroupSwatch3" SwatchItemRef="Color/Black" />
+		<ColorGroupSwatch Self="u12ColorGroupSwatch4" SwatchItemRef="Color/Direcional" />
+	</ColorGroup>
+	<ABullet Self="dABullet0" CharacterType="UnicodeOnly" CharacterValue="8226">
+		<Properties>
+			<BulletsFont type="string">$ID/</BulletsFont>
+			<BulletsFontStyle type="string">$ID/</BulletsFontStyle>
+		</Properties>
+	</ABullet>
+	<ABullet Self="dABullet1" CharacterType="UnicodeOnly" CharacterValue="42">
+		<Properties>
+			<BulletsFont type="string">$ID/</BulletsFont>
+			<BulletsFontStyle type="string">$ID/</BulletsFontStyle>
+		</Properties>
+	</ABullet>
+	<ABullet Self="dABullet2" CharacterType="UnicodeOnly" CharacterValue="9674">
+		<Properties>
+			<BulletsFont type="string">$ID/</BulletsFont>
+			<BulletsFontStyle type="string">$ID/</BulletsFontStyle>
+		</Properties>
+	</ABullet>
+	<ABullet Self="dABullet3" CharacterType="UnicodeWithFont" CharacterValue="187">
+		<Properties>
+			<BulletsFont type="string">Myriad Pro</BulletsFont>
+			<BulletsFontStyle type="string">$ID/Regular</BulletsFontStyle>
+		</Properties>
+	</ABullet>
+	<ABullet Self="dABullet4" CharacterType="GlyphWithFont" CharacterValue="503">
+		<Properties>
+			<BulletsFont type="string">Minion Pro</BulletsFont>
+			<BulletsFontStyle type="string">$ID/Regular</BulletsFontStyle>
+		</Properties>
+	</ABullet>
+	<Assignment Self="ucf" Name="$ID/UnassignedInCopy" UserName="$ID/" ExportOptions="AssignedSpreads" IncludeLinksWhenPackage="true" FilePath="$ID/">
+		<Properties>
+			<FrameColor type="enumeration">Nothing</FrameColor>
+		</Properties>
+	</Assignment>
+</Document>

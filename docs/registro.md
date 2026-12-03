@@ -106,3 +106,12 @@
 - Os links de cada ambiente/personagem são OS MESMOS (um PDF por categoria). Acima de 10 MB (não baixa pelo conector): Desenho de produção 19 MB, Desenhos de figurino 13 MB,
   Cartela cenografia 12 MB, Moodboards figurino 11,7 MB.
 - 03/12 — Rascunhos (SUGESTÃO, não medida) dos 12 layouts → saida/layouts_rascunhos.png (ferramentas/rascunhos_layouts.py).
+
+## 03/12 — layouts da Rayana v1 (Drive: pasta 1Gowv…) → patterns/layouts_rayana_v1/
+- Recebido: Melchior_Modelos_Texto.idml (31 pp; pp. 2–16 vazias; layouts nas pp. 17–32), Papel.png e Papel 2.png (2554×3625 px, 300 ppi, PNG transparente: papel rasgado com fita; Papel.png com manchas ciano/magenta).
+- Feitos por ela: L01 capa (imagem no par, título 113/82 com "DE ARTE" em caixa-alta, crédito 25/28 à direita); L02 divisão (Fundo.png, título 94/65, texto 54,5–145,2 × 175,2–295,2);
+  L03 NOVO "texto corrido com imagem" (texto 24,9–195 × 21,1–189; imagem sangrada no pé 210–302); L04 imagem inteira (Fundo 4.png + imagem + Papel.png com o título).
+- Não mexidos: personagem, life style, body language, desenho de produção, moodboard, referências, cartela, tabela, texto+imagem, equipe (→ desdobrar seguindo o rascunho).
+- Estilos: nenhum estilo alterado; corpos são substituições locais (113, 94, 25). Cores dos títulos nesse arquivo eram Black (arquivo só-texto) → cor real a confirmar.
+- FALTAM os vínculos: Fundo.png, Fundo 4.png, Fundo 5.png, CADERNO DE ARTE.png, Moodboard 2 arte - Melchior_.png.
+- modelos.yaml: estilos Titulo-Capa, Titulo-Capa-Credito, Titulo-Divisao; modelos abertura, caixa_texto, abertura_pagina atualizados; novo texto_base_imagem (dela).

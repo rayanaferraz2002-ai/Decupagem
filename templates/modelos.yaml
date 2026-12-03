@@ -50,6 +50,9 @@ estilos:                 # corpo/entrelinha em pt — MEDIDOS no TdS
   Subtitulo:         {fonte: Work Sans,  estilo: Regular, corpo: 20, entrelinha: 24, cor: Paper}
   Texto:             {fonte: Alegreya,  estilo: Regular, corpo: 12, entrelinha: 14, cor: Mundo-Texto, alinhamento: justificado}
   Texto-Branco:      {fonte: Alegreya,  estilo: Regular, corpo: 12, entrelinha: 14, cor: Paper, alinhamento: justificado}
+  Titulo-Capa:       {fonte: Gladly Mailed, estilo: Regular, corpo: 113, entrelinha: 82, cor: Paper, alinhamento: centro}   # MEDIDO layouts Rayana 03/12 (L01); 2ª linha em caixa-alta ("DE ARTE"); cor a confirmar
+  Titulo-Capa-Credito: {fonte: Gladly Mailed, estilo: Regular, corpo: 25, entrelinha: 28, cor: Paper, alinhamento: direita}   # MEDIDO L01; cor a confirmar
+  Titulo-Divisao:    {fonte: Gladly Mailed, estilo: Regular, corpo: 94, entrelinha: 65, cor: Paper, alinhamento: centro}   # MEDIDO L02; cor a confirmar
   Anotacao:          {fonte: Gladly Mailed, estilo: Regular, corpo: 20, entrelinha: 22, cor: Mundo-Texto}   # SEM MEDIDA — "rascunho" pedido pela Rayana 02/12 (frases das pranchas); confirmar corpo
   Anotacao-Branca:   {fonte: Gladly Mailed, estilo: Regular, corpo: 20, entrelinha: 22, cor: Paper}
   Legenda:           {fonte: Alegreya,  estilo: Italic,  corpo: 9,  entrelinha: 10.8, cor: Mundo-Texto}
@@ -82,20 +85,27 @@ modelos:
   abertura:              # par de páginas; TdS 154–155 (a imagem traz o título)
     paginas: 2           # capa vem em 2 arquivos (1.png esq., 2.png dir.) → 1 quadro por página, até a lombada
     mestre: [C-Livre, C-Livre]
-    elementos_spread:
-      - {tipo: imagem, box: [-5, -5, 210, 302], d: "{d} — página esquerda: 1.png"}
-      - {tipo: imagem, box: [210, -5, 425, 302], d: "{d} — página direita: 2.png"}
+    elementos_spread:     # MEDIDO layouts Rayana 03/12 (L01): uma imagem no par + título + crédito
+      - {tipo: imagem, box: [-2.7, -5, 422.2, 301.9], d: "{d}"}
+      - {tipo: texto,  box: [18.0, 198.0, 166.6, 263.0], estilo: Titulo-Capa, conteudo: "{titulo|Caderno\rde Arte}"}
+      - {tipo: texto,  box: [320.0, 238.8, 389.0, 262.8], estilo: Titulo-Capa-Credito, conteudo: "{credito}"}
 
   caixa_texto:           # capa de subcapítulo — MEDIDO no mockup da Rayana (02/12): fundo verde, título centrado em 2 linhas, texto em coluna estreita
     mestre: B-Mundo
     elementos:
-      - {tipo: texto,  box: [35.9, 78.0, 184.4, 140.0], estilo: Titulo-Caixa, alinhamento: centro, conteudo: "{titulo}"}
-      - {tipo: texto,  box: [56.4, 150.0, 147.1, 270.0], estilo: Texto-Branco, conteudo: "{d}", corpo: true}
+      - {tipo: texto,  box: [25.6, 99.0, 174.1, 161.0], estilo: Titulo-Divisao, conteudo: "{titulo}"}   # MEDIDO L02 Rayana 03/12
+      - {tipo: texto,  box: [54.5, 175.2, 145.2, 295.2], estilo: Texto-Branco, conteudo: "{d}", corpo: true}
 
   texto:                 # TdS 157 — página inteira de texto
     mestre: A-Claro
     elementos:
       - {tipo: texto,  box: [24.9, 21.1, 195.0, 274.2], estilo: Texto, conteudo: "{d}", corpo: true}
+
+  texto_base_imagem:     # MEDIDO L03 Rayana 03/12 — texto corrido no alto + imagem sangrada no pé da página
+    mestre: A-Claro
+    elementos:
+      - {tipo: texto,  box: [24.9, 21.1, 195.0, 189.0], estilo: Texto, conteudo: "{d}", corpo: true}
+      - {tipo: imagem, box: [-5.0, 210.0, 215.0, 302.0], d: "{imagem|Imagem sangrada}"}
 
   texto_imagem:          # TdS 158/159 — texto + imagem + legenda
     mestre: A-Claro
@@ -124,11 +134,12 @@ modelos:
       - {tipo: texto,  box: [59.8, 197.1, 200.0, 218.3], estilo: Titulo-Caixa, conteudo: "{titulo}"}
       - {tipo: texto,  box: [96.8, 221.6, 300.0, 242.8], estilo: Titulo-Abertura, conteudo: "{sub}"}
 
-  abertura_pagina:       # TdS 203 / 255 — foto sangrada + título
+  abertura_pagina:       # MEDIDO L04 Rayana 03/12 — imagem/prancha + papel com fita (Papel.png) levando o título
     mestre: C-Livre
     elementos:
-      - {tipo: imagem, box: [0, -5, 215, 302], d: "{d}"}
-      - {tipo: texto,  box: [15.0, 197.1, 195.0, 218.3], estilo: Titulo-Caixa, conteudo: "{titulo}"}
+      - {tipo: imagem, box: [9.7, 29.0, 210.5, 313.0], d: "{d}"}
+      - {tipo: imagem, box: [-12.0, -35.5, 254.0, 342.0], d: "papel com fita", arquivo_fixo: "Papel.png"}
+      - {tipo: texto,  box: [15.0, 23.2, 140.6, 44.4], estilo: Titulo-Caixa, conteudo: "{titulo}"}
 
   personagem:            # TdS 164 — personagem: nome, biotipo, 3 imagens, legendas
     mestre: B-Mundo
