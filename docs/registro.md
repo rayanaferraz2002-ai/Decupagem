@@ -97,3 +97,8 @@
 - Margens no modelos.yaml: topo 21,1 / base 22,8 / interna 24,9 — medidas da caixa de texto da página de texto do TdS (p. 157); externa 15. Agora entram como guias de margem no IDML.
 - 03/12 — Arquivo em branco passa a levar SÓ O TEXTO corrido (conceito_arte pp.142–143, figurino 144–145, quadros = margens, encadeados) + 4 pp livres.
 - 03/12 — Arquivo novo só com os TEXTOS dos modelos (so_texto: sem cores/fundos/imagens; textos em Black; rótulo L01–L14 na camada Direcionais) → saida/Melchior_Modelos_Texto.zip.
+
+## 03/12 — nova capa do Caderno de Arte (print)
+- Recebido: print da capa nova (par de páginas, 701×512 px) → `patterns/arte_capa_v2_print.png`.
+- Observado: fundo papel claro + colagem (foto, cogumelo, faixas); título "Caderno DE ARTE" em PRETO (antes branco); crédito "por Maria Pastore e Rosa Albergaria" em preto, manuscrito, à direita. Print em baixa resolução: nada medido para o modelos.yaml.
+- Falta: arquivo da capa em alta (PSD/PDF/JPG ≥ 300 ppi, 425×307 mm com sangria) para as pp. 142–143.
