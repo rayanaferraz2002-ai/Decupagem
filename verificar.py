@@ -45,6 +45,8 @@ fora = []
 for p in PAGS:
     for e in p["elementos"]:
         x0, y0, x1, y1 = e["box"]
+        if e.get("d") == "papel com fita":   # PNG transparente maior que a página: só a mancha de papel aparece
+            continue
         larg = 2 * W if e.get("spread") else W
         if x0 < -S - .01 or y0 < -S - .01 or x1 > larg + S + .01 or y1 > H + S + .01:
             fora.append(f"p{p['numero']} {e['tipo']}")

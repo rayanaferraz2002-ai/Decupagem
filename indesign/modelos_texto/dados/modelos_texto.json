@@ -7,6 +7,41 @@
   "elementos": [
    {
     "tipo": "texto",
+    "box": [
+     18.0,
+     198.0,
+     166.6,
+     263.0
+    ],
+    "estilo": "Titulo-Capa",
+    "conteudo": "Caderno\rde Arte",
+    "spread": true,
+    "paragrafos": [
+     [
+      "Caderno",
+      "Titulo-Capa"
+     ],
+     [
+      "de Arte",
+      "Titulo-Capa"
+     ]
+    ]
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     320.0,
+     238.8,
+     389.0,
+     262.8
+    ],
+    "estilo": "Titulo-Capa-Credito",
+    "conteudo": "",
+    "spread": true,
+    "paragrafos": []
+   },
+   {
+    "tipo": "texto",
     "estilo": "Direcional",
     "camada": "direcional",
     "alinhamento": "esquerda",
@@ -63,33 +98,32 @@
     "tipo": "texto",
     "box": [
      25.599999999999994,
-     78.0,
+     99.0,
      174.1,
-     140.0
+     161.0
     ],
-    "estilo": "Titulo-Caixa",
-    "alinhamento": "centro",
+    "estilo": "Titulo-Divisao",
     "conteudo": "Conceito\rde Arte",
     "paragrafos": [
      [
       "Conceito",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ],
      [
       "de Arte",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ]
     ]
    },
    {
     "tipo": "texto",
     "box": [
-     62.900000000000006,
-     150.0,
-     153.6,
-     270.0
+     54.5,
+     175.2,
+     145.2,
+     295.2
     ],
-    "estilo": "Texto-Branco",
+    "estilo": "Texto",
     "conteudo": "",
     "corpo": true,
     "historia": "conceito_arte:1",
@@ -167,11 +201,12 @@
     "tipo": "texto",
     "box": [
      15.0,
-     197.1,
-     195.0,
-     218.3
+     23.2,
+     140.6,
+     44.4
     ],
     "estilo": "Titulo-Caixa",
+    "alinhamento": "esquerda",
     "conteudo": "",
     "paragrafos": []
    },
@@ -479,12 +514,6 @@
     "estilo": "Titulo-Caixa-Cor",
     "alinhamento": "centro",
     "conteudo": "Ambiente 1",
-    "fundo_box": [
-     41.5,
-     120.7,
-     158.6,
-     174.6
-    ],
     "spread": true,
     "paragrafos": [
      [

@@ -126,3 +126,14 @@
 - modelos.yaml: Titulo-Capa, Titulo-Capa-Credito, Titulo-Divisao → cor Black; Texto → Italic e Black; caixa_texto usa Texto (escuro), não Texto-Branco.
 - O PDF mostra também, sem fundo, os layouts 21–31: Melchior (personagem), Life Style, Body Language, Ambiente 1/Desenho de produção,
   Acessórios, Referências, Cartela de Cores, Memorial Descritivo, texto, Equipe de Arte.
+
+## 03/12 — Layouts v2: desdobrados L05–L14 no estilo dela → saida/Melchior_Layouts_v2.zip
+- Achado: no IDML dela as páginas ÍMPARES ficam à ESQUERDA (folio a 15 mm da borda esquerda). L02 e L04 foram medidos em
+  página esquerda → corrigidos no modelos.yaml (espelhados para a convenção "página direita"). L03 (pág. direita) estava certo.
+- Geradores: `fundo:` por modelo/página (imagem sangrada, camada Fundo); elemento `papel` (PNG transparente com fita,
+  posicionado pela mancha de papel — medida em px no PNG dela); PNG embutido mantendo transparência; alinhamento `externa`.
+- DELA: L01 capa (CADERNO DE ARTE.png), L02 (Fundo.png), L03 (Fundo 5.png), L04 (Fundo 4.png + Moodboard 2 + Papel.png).
+- COMPLETADO (minha proposta, a aprovar): L05 personagem (papel bolinhas + papel sob o nome), L06 Life Style (concreto liso + papel),
+  L07 Body Language (concreto tinta), L08 desenho de produção (papel com fita no lugar da caixa branca), L09 6 imagens (papel Trident + papel),
+  L10 referências (concreto mão 2 + papel), L11 cartela (concreto liso + papel), L12 tabela, L13 texto+imagem (concreto tinta), L14 equipe (papel bolinhas).
+- Todos os estilos em Black (medido no PDF dela). Arquivos: indesign/arte/links/fundos/.

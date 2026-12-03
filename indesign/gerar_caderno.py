@@ -54,6 +54,20 @@ def paragrafos_do_texto(nome, faixa):
     return ps[ini:fim]
 
 
+def papel_quadro(e, esquerda):
+    """mancha: [x0, y0, x1] em mm = onde fica o PAPEL (sem a transparência em volta); altura segue a proporção.
+    Devolve o quadro da imagem inteira (PNG do tamanho de uma A4) que põe a mancha ali."""
+    pp = M["papeis"][e["arquivo"]]
+    x0, y0, x1 = e["mancha"]
+    if esquerda:
+        x0, x1 = W - x1, W - x0
+    mx0, my0, mx1, _ = pp["mancha_px"]
+    pw, ph = pp["px"]
+    s = (x1 - x0) / (mx1 - mx0)
+    return {"tipo": "imagem", "fixo": True, "arquivo": "fundos/" + e["arquivo"], "d": "papel com fita",
+            "box": [round(x0 - mx0 * s, 2), round(y0 - my0 * s, 2), round(x0 + (pw - mx0) * s, 2), round(y0 + (ph - my0) * s, 2)]}
+
+
 def resolver():
     paginas, n = [], P["primeira_pagina"]
     for item in P["paginas"]:
@@ -72,15 +86,26 @@ def resolver():
             for e in mod.get("elementos", []):
                 e = dict(e)
                 if esquerda:
-                    e["box"] = espelhar(e["box"])
+                    if "box" in e:
+                        e["box"] = espelhar(e["box"])
                     if "fundo_box" in e:
                         e["fundo_box"] = espelhar(e["fundo_box"])
                 els.append(e)
             if k == 0:  # elementos do par de páginas: coordenadas do spread, presos à página esquerda
                 els += [dict(e, spread=True) for e in mod.get("elementos_spread", [])]
+            fundo = item.get("fundo", mod.get("fundo"))   # imagem sangrada da página (links/fundos/), por baixo de tudo
+            if isinstance(fundo, list):
+                fundo = fundo[k]
+            if fundo:
+                sg = M["pagina"]["sangria"]
+                els.insert(0, {"tipo": "imagem", "box": [-sg, -sg, W, H + sg] if esquerda else [0, -sg, W + sg, H + sg],
+                               "arquivo": "fundos/" + fundo, "d": "fundo", "camada": "fundo", "fixo": True})
+            for e in els:
+                if e["tipo"] == "papel":   # papel com fita (PNG transparente): quadro calculado pela mancha de papel
+                    e.update(papel_quadro(e, esquerda and not e.get("spread")))
             imgs = list(item.get("imagens") or [])   # arquivos em indesign/<caderno>/links/, na ordem dos quadros
             for e in els:
-                if e["tipo"] == "imagem" and imgs:
+                if e["tipo"] == "imagem" and imgs and not e.get("fixo"):
                     e["arquivo"] = imgs.pop(0) or None
                 for c in ("conteudo", "d"):
                     if c in e:
@@ -91,6 +116,8 @@ def resolver():
                     HIST.setdefault(chave, {"paras": paragrafos_do_texto(item["texto"], item.get("paragrafos", "1-")),
                                             "estilo": e["estilo"]})
                     e["conteudo"] = ""
+                if e.get("alinhamento") == "externa":
+                    e["alinhamento"] = "esquerda" if esquerda else "direita"
                 if e["tipo"] == "texto":  # parágrafos (texto, estilo); parâmetro vazio = parágrafo some
                     alt = e.pop("estilos_alternados", None)
                     n_par = len(e["conteudo"].split("\r"))
@@ -100,6 +127,7 @@ def resolver():
                 els = [e for e in els if e["tipo"] == "texto"]
                 for e in els:
                     e.pop("fundo", None)
+            if SO_TEXTO or item.get("rotulo"):   # rótulo do modelo na camada Direcionais (não imprime)
                 rot = item.get("rotulo", item["modelo"]) + (f" ({k + 1}/{qtd})" if qtd > 1 else "")
                 els.append({"tipo": "texto", "estilo": "Direcional", "camada": "direcional", "alinhamento": "esquerda",
                             "box": [15, 8, 195, 14], "paragrafos": [[rot, "Direcional"]], "conteudo": rot})
@@ -231,7 +259,7 @@ JSX_CORPO = r'''
         pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: lCont, fillColor: "None",
                            strokeColor: cor("Paper"), strokeWeight: D.traco + "pt"});
       } else if (E.tipo == "imagem") {
-        var r = pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: lCont,
+        var r = pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: E.camada == "fundo" ? lFundo : lCont,
                                    contentType: ContentType.GRAPHIC_TYPE, strokeWeight: 0, fillColor: "None"});
         r.label = E.d;
         var fi = E.arquivo ? File(File($.fileName).parent + "/links/" + E.arquivo) : null;
@@ -329,7 +357,7 @@ def imagem_previa(c, b, arq):
     c.saveState()
     p = c.beginPath(); p.rect(x0 * mm, (H - y1) * mm, (x1 - x0) * mm, (y1 - y0) * mm)
     c.clipPath(p, stroke=0, fill=0)
-    c.drawImage(str(arq), ((x0 + x1) / 2 - w / 2) * mm, (H - (y0 + y1) / 2 - h / 2) * mm, w * mm, h * mm)
+    c.drawImage(str(arq), ((x0 + x1) / 2 - w / 2) * mm, (H - (y0 + y1) / 2 - h / 2) * mm, w * mm, h * mm, mask="auto")
     c.restoreState()
 
 

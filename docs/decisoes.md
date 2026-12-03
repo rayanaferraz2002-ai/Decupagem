@@ -36,3 +36,5 @@ Leitura do moodboard (referência visual; não são valores de modelo, nada entr
 
 - 02/12 — Capas de subcapítulo sempre verdes, no modelo caixa_texto (mockup da Rayana). Texto corrido 12/14 (antes 12/25, "muito distante").
 - 02/12 — Títulos em caixa baixa com iniciais maiúsculas (preposições/artigos minúsculos), pedido da Rayana; subtítulos seguem minúsculos.
+- 03/12 — O verde dos subcapítulos saiu nos layouts dela (L02 usa fundo de concreto claro): sigo os layouts dela; mestres B-Mundo
+  ficam cobertos pelos fundos. Confirmar com a Rayana se o verde volta em algum lugar.

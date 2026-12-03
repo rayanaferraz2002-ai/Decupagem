@@ -113,10 +113,29 @@ def jpg_72(caminho_arq):
     return buf.getvalue(), im.size
 
 
+def png_72(caminho_arq, lado_max=1600):
+    """PNG transparente (papel com fita) reduzido p/ rascunho, 72 ppi declarados — EMBUTIDO, mantém a transparência."""
+    import io
+    from PIL import Image
+    im = Image.open(caminho_arq).convert("RGBA")
+    if max(im.size) > lado_max:
+        k = lado_max / max(im.size)
+        im = im.resize((round(im.size[0] * k), round(im.size[1] * k)), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "PNG", dpi=(72, 72), optimize=True)
+    return buf.getvalue(), im.size
+
+
 def imagem_no_quadro(r, arq, camada="fundo", mesclagem=None):
     """Quadro com imagem EMBUTIDA (links/<arq>), preenchendo proporcionalmente e centrada."""
     import base64
-    dados, (gw, gh) = jpg_72(G.RAIZ / "indesign" / CAD / "links" / arq)
+    origem = G.RAIZ / "indesign" / CAD / "links" / arq
+    if arq.lower().endswith(".png"):
+        dados, (gw, gh) = png_72(origem)
+        formato = "$ID/Portable Network Graphics (PNG)"
+    else:
+        dados, (gw, gh) = jpg_72(origem)
+        formato = "$ID/JPEG"
     x0, y0, x1, y1 = r
     esc = max((x1 - x0) / gw, (y1 - y0) / gh)
     tx = (x0 + x1) / 2 - gw * esc / 2
@@ -125,7 +144,7 @@ def imagem_no_quadro(r, arq, camada="fundo", mesclagem=None):
     img = (f'<Image Self="{novo("im")}" ItemTransform="{f(esc)} 0 0 {f(esc)} {f(tx)} {f(ty)}">'
            f'<Properties><GraphicBounds Left="0" Top="0" Right="{f(gw)}" Bottom="{f(gh)}"/>'
            f'<Contents><![CDATA[{base64.b64encode(dados).decode()}]]></Contents></Properties>'
-           f'<Link Self="{novo("lk")}" LinkResourceURI="file:{nome}" LinkResourceFormat="$ID/JPEG" '
+           f'<Link Self="{novo("lk")}" LinkResourceURI="file:{nome}" LinkResourceFormat="{formato}" '
            'StoredState="Embedded" LinkClassID="35906" LinkClientID="257"/></Image>')
     if mesclagem:
         img = (f'<TransparencySetting><BlendingSetting BlendMode="{mesclagem}"/></TransparencySetting>') + img
@@ -187,7 +206,7 @@ def spreads():
                 o = 0 if e.get("spread") else ox
                 r = caixa_spread(e["box"], o)
                 if e["tipo"] == "imagem" and e.get("arquivo"):
-                    itens.append(imagem_no_quadro(r, e["arquivo"], "conteudo"))
+                    itens.append(imagem_no_quadro(r, e["arquivo"], e.get("camada", "conteudo")))
                 elif e["tipo"] == "imagem":
                     itens.append(retangulo(r, "conteudo", grafico=True))
                     sid = story([["[IMAGEM] " + e["d"], "Direcional"]], aln="centro")

@@ -8,24 +8,77 @@
    {
     "tipo": "imagem",
     "box": [
+     -2.7,
      -5,
-     -5,
-     210,
-     302
+     422.2,
+     301.9
     ],
-    "d": "L01 · CAPA DO CADERNO (par de páginas) — página esquerda: 1.png",
-    "spread": true
+    "d": "Capa",
+    "spread": true,
+    "arquivo": "imagens/capa_caderno_arte.jpg"
    },
    {
-    "tipo": "imagem",
+    "tipo": "texto",
     "box": [
-     210,
-     -5,
-     425,
-     302
+     18.0,
+     198.0,
+     166.6,
+     263.0
     ],
-    "d": "L01 · CAPA DO CADERNO (par de páginas) — página direita: 2.png",
-    "spread": true
+    "estilo": "Titulo-Capa",
+    "conteudo": "Caderno\rde Arte",
+    "spread": true,
+    "paragrafos": [
+     [
+      "Caderno",
+      "Titulo-Capa"
+     ],
+     [
+      "de Arte",
+      "Titulo-Capa"
+     ]
+    ]
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     320.0,
+     238.8,
+     389.0,
+     262.8
+    ],
+    "estilo": "Titulo-Capa-Credito",
+    "conteudo": "por Maria Pastore\re Rosa Albergaria",
+    "spread": true,
+    "paragrafos": [
+     [
+      "por Maria Pastore",
+      "Titulo-Capa-Credito"
+     ],
+     [
+      "e Rosa Albergaria",
+      "Titulo-Capa-Credito"
+     ]
+    ]
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L01 · Capa — DELA (1/2)",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L01 · Capa — DELA (1/2)"
    }
   ]
  },
@@ -34,7 +87,27 @@
   "lado": "direita",
   "modelo": "abertura",
   "mestre": "C-Livre",
-  "elementos": []
+  "elementos": [
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L01 · Capa — DELA (2/2)",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L01 · Capa — DELA (2/2)"
+   }
+  ]
  },
  {
   "numero": 4,
@@ -43,62 +116,135 @@
   "mestre": "B-Mundo",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
      25.599999999999994,
-     78.0,
+     99.0,
      174.1,
-     140.0
+     161.0
     ],
-    "estilo": "Titulo-Caixa",
-    "alinhamento": "centro",
+    "estilo": "Titulo-Divisao",
     "conteudo": "Conceito\rde Arte",
     "paragrafos": [
      [
       "Conceito",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ],
      [
       "de Arte",
-      "Titulo-Caixa"
+      "Titulo-Divisao"
      ]
     ]
    },
    {
     "tipo": "texto",
     "box": [
-     62.900000000000006,
-     150.0,
-     153.6,
-     270.0
+     54.5,
+     175.2,
+     145.2,
+     295.2
     ],
-    "estilo": "Texto-Branco",
+    "estilo": "Texto",
     "conteudo": "",
     "corpo": true,
     "historia": "conceito_arte:1",
     "paragrafos": []
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L02 · Divisão + texto — DELA",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L02 · Divisão + texto — DELA"
    }
   ]
  },
  {
   "numero": 5,
   "lado": "direita",
-  "modelo": "texto",
+  "modelo": "texto_base_imagem",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
      24.9,
      21.1,
      195.0,
-     274.2
+     189.0
     ],
     "estilo": "Texto",
     "conteudo": "",
     "corpo": true,
     "historia": "conceito_arte:2-5",
     "paragrafos": []
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     -5.0,
+     210.0,
+     215.0,
+     302.0
+    ],
+    "d": "Imagem sangrada"
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L03 · Texto corrido + imagem no pé — DELA",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L03 · Texto corrido + imagem no pé — DELA"
    }
   ]
  },
@@ -116,20 +262,75 @@
      210,
      302
     ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     9.699999999999989,
+     29.0,
+     210.5,
+     313.0
+    ],
     "d": "Imagem de página inteira",
-    "arquivo": "imagens/148_moodboard.jpg"
+    "arquivo": "imagens/moodboard_2.png"
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita_ciano.png",
+    "mancha": [
+     96.7,
+     -0.6,
+     207.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     -12.0,
+     -35.49,
+     254.01,
+     342.07
+    ]
    },
    {
     "tipo": "texto",
     "box": [
      15.0,
-     197.1,
-     195.0,
-     218.3
+     23.2,
+     140.6,
+     44.4
     ],
     "estilo": "Titulo-Caixa",
-    "conteudo": "",
-    "paragrafos": []
+    "alinhamento": "esquerda",
+    "conteudo": "Moodboard",
+    "paragrafos": [
+     [
+      "Moodboard",
+      "Titulo-Caixa"
+     ]
+    ]
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L04 · Imagem de página inteira — DELA",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L04 · Imagem de página inteira — DELA"
    }
   ]
  },
@@ -139,6 +340,36 @@
   "modelo": "personagem",
   "mestre": "B-Mundo",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/papel_bolinhas.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     58.0,
+     12.0,
+     196.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     39.24,
+     -31.65,
+     372.05,
+     440.73
+    ]
+   },
    {
     "tipo": "texto",
     "box": [
@@ -244,6 +475,25 @@
       "Anotacao-Branca"
      ]
     ]
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L05 · Personagem — COMPLETADO",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L05 · Personagem — COMPLETADO"
    }
   ]
  },
@@ -253,6 +503,36 @@
   "modelo": "titulo_imagens",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     108.0,
+     16.0,
+     199.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     -1.37,
+     -12.79,
+     218.09,
+     298.71
+    ]
+   },
    {
     "tipo": "texto",
     "box": [
@@ -351,6 +631,25 @@
       "Anotacao"
      ]
     ]
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L06 · Título + 4 imagens — COMPLETADO",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L06 · Título + 4 imagens — COMPLETADO"
    }
   ]
  },
@@ -360,6 +659,19 @@
   "modelo": "titulo_imagens_topo",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
@@ -438,6 +750,25 @@
       "Anotacao"
      ]
     ]
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L07 · Título no topo + 2 imagens — COMPLETADO",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L07 · Título no topo + 2 imagens — COMPLETADO"
    }
   ]
  },
@@ -459,6 +790,24 @@
     "spread": true
    },
    {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     38.0,
+     112.0,
+     162.0
+    ],
+    "spread": true,
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     21.14,
+     72.77,
+     320.19,
+     497.23
+    ]
+   },
+   {
     "tipo": "texto",
     "box": [
      41.5,
@@ -469,13 +818,6 @@
     "estilo": "Titulo-Caixa-Cor",
     "alinhamento": "centro",
     "conteudo": "Ambiente 1",
-    "fundo": "Paper",
-    "fundo_box": [
-     41.5,
-     120.7,
-     158.6,
-     174.6
-    ],
     "spread": true,
     "paragrafos": [
      [
@@ -502,6 +844,25 @@
       "Titulo-Caixa-40"
      ]
     ]
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L08 · Desenho de produção — COMPLETADO (1/2)",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L08 · Desenho de produção — COMPLETADO (1/2)"
    }
   ]
  },
@@ -510,7 +871,27 @@
   "lado": "direita",
   "modelo": "desenho_producao",
   "mestre": "C-Livre",
-  "elementos": []
+  "elementos": [
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L08 · Desenho de produção — COMPLETADO (2/2)",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L08 · Desenho de produção — COMPLETADO (2/2)"
+   }
+  ]
  },
  {
   "numero": 12,
@@ -518,6 +899,36 @@
   "modelo": "moodboard",
   "mestre": "B-Mundo",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_trident.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     108.0,
+     22.0,
+     199.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     -1.37,
+     -6.79,
+     218.09,
+     304.71
+    ]
+   },
    {
     "tipo": "texto",
     "box": [
@@ -606,6 +1017,25 @@
      268.4
     ],
     "d": "Imagem 6"
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L09 · 6 imagens — COMPLETADO",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L09 · 6 imagens — COMPLETADO"
    }
   ]
  },
@@ -615,6 +1045,36 @@
   "modelo": "elemento",
   "mestre": "B-Mundo",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao_2.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     11.0,
+     48.0,
+     111.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     -2.6,
+     16.37,
+     238.57,
+     358.67
+    ]
+   },
    {
     "tipo": "texto",
     "box": [
@@ -668,6 +1128,25 @@
      226.8
     ],
     "d": "Referência 2"
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L10 · Referências — COMPLETADO",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L10 · Referências — COMPLETADO"
    }
   ]
  },
@@ -677,6 +1156,36 @@
   "modelo": "cartela",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     50.0,
+     30.0,
+     160.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     35.04,
+     -4.8,
+     300.33,
+     371.74
+    ]
+   },
    {
     "tipo": "texto",
     "box": [
@@ -704,6 +1213,25 @@
      262.1
     ],
     "d": "[CORES] Amostras da cartela + código HEX"
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L11 · Cartela de cores — COMPLETADO",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L11 · Cartela de cores — COMPLETADO"
    }
   ]
  },
@@ -713,6 +1241,19 @@
   "modelo": "tabela",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
@@ -740,6 +1281,25 @@
      272.0
     ],
     "d": "[TABELA] da planilha original"
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L12 · Tabela — COMPLETADO",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L12 · Tabela — COMPLETADO"
    }
   ]
  },
@@ -749,6 +1309,19 @@
   "modelo": "texto_imagem",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
@@ -789,6 +1362,25 @@
       "Legenda"
      ]
     ]
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L13 · Texto + imagem — COMPLETADO",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L13 · Texto + imagem — COMPLETADO"
    }
   ]
  },
@@ -798,6 +1390,19 @@
   "modelo": "equipe",
   "mestre": "B-Mundo",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/papel_bolinhas.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
@@ -860,6 +1465,25 @@
       "Equipe-Nome"
      ]
     ]
+   },
+   {
+    "tipo": "texto",
+    "estilo": "Direcional",
+    "camada": "direcional",
+    "alinhamento": "esquerda",
+    "box": [
+     15,
+     8,
+     195,
+     14
+    ],
+    "paragrafos": [
+     [
+      "L14 · Equipe — COMPLETADO",
+      "Direcional"
+     ]
+    ],
+    "conteudo": "L14 · Equipe — COMPLETADO"
    }
   ]
  }

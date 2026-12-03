@@ -67,11 +67,24 @@
   "mestre": "B-Mundo",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
-     35.900000000000006,
+     25.599999999999994,
      99.0,
-     184.4,
+     174.1,
      161.0
     ],
     "estilo": "Titulo-Divisao",
@@ -90,9 +103,9 @@
    {
     "tipo": "texto",
     "box": [
-     64.80000000000001,
+     54.5,
      175.2,
-     155.5,
+     145.2,
      295.2
     ],
     "estilo": "Texto",
@@ -109,6 +122,19 @@
   "modelo": "texto",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
@@ -134,9 +160,22 @@
    {
     "tipo": "imagem",
     "box": [
-     -0.5,
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     9.699999999999989,
      29.0,
-     200.3,
+     210.5,
      313.0
     ],
     "d": "Moodboard geral",
@@ -144,24 +183,31 @@
    },
    {
     "tipo": "imagem",
-    "box": [
-     -44.0,
-     -35.5,
-     222.0,
-     342.0
+    "arquivo": "fundos/papel_fita_ciano.png",
+    "mancha": [
+     96.7,
+     -0.6,
+     207.0
     ],
+    "fixo": true,
     "d": "papel com fita",
-    "arquivo_fixo": "Papel.png"
+    "box": [
+     -12.0,
+     -35.49,
+     254.01,
+     342.07
+    ]
    },
    {
     "tipo": "texto",
     "box": [
-     69.4,
+     15.0,
      23.2,
-     195.0,
+     140.6,
      44.4
     ],
     "estilo": "Titulo-Caixa",
+    "alinhamento": "esquerda",
     "conteudo": "",
     "paragrafos": []
    }
@@ -174,11 +220,24 @@
   "mestre": "B-Mundo",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
-     25.6,
+     35.9,
      99.0,
-     174.1,
+     184.4,
      161.0
     ],
     "estilo": "Titulo-Divisao",
@@ -197,9 +256,9 @@
    {
     "tipo": "texto",
     "box": [
-     54.5,
+     64.8,
      175.2,
-     145.2,
+     155.5,
      295.2
     ],
     "estilo": "Texto",
@@ -215,6 +274,36 @@
   "modelo": "personagem",
   "mestre": "B-Mundo",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_bolinhas.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     58.0,
+     12.0,
+     196.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     -4.76,
+     -31.65,
+     328.05,
+     440.73
+    ]
+   },
    {
     "tipo": "texto",
     "box": [
@@ -330,6 +419,36 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     108.0,
+     16.0,
+     199.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     95.63,
+     -12.79,
+     315.09,
+     298.71
+    ]
+   },
+   {
     "tipo": "texto",
     "box": [
      112.0,
@@ -437,6 +556,19 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
      15.0,
@@ -524,6 +656,19 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
      15.0,
@@ -596,6 +741,36 @@
   "modelo": "personagem",
   "mestre": "B-Mundo",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_bolinhas.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     58.0,
+     12.0,
+     196.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     -4.76,
+     -31.65,
+     328.05,
+     440.73
+    ]
+   },
    {
     "tipo": "texto",
     "box": [
@@ -715,6 +890,36 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     108.0,
+     16.0,
+     199.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     95.63,
+     -12.79,
+     315.09,
+     298.71
+    ]
+   },
+   {
     "tipo": "texto",
     "box": [
      112.0,
@@ -818,6 +1023,19 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
      15.0,
@@ -913,6 +1131,19 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
      15.0,
@@ -990,6 +1221,36 @@
   "modelo": "personagem",
   "mestre": "B-Mundo",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_bolinhas.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     58.0,
+     12.0,
+     196.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     -4.76,
+     -31.65,
+     328.05,
+     440.73
+    ]
+   },
    {
     "tipo": "texto",
     "box": [
@@ -1105,6 +1366,36 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     108.0,
+     16.0,
+     199.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     95.63,
+     -12.79,
+     315.09,
+     298.71
+    ]
+   },
+   {
     "tipo": "texto",
     "box": [
      112.0,
@@ -1212,6 +1503,19 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
      15.0,
@@ -1299,6 +1603,19 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
      15.0,
@@ -1381,11 +1698,24 @@
   "mestre": "B-Mundo",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
-     35.900000000000006,
+     25.599999999999994,
      99.0,
-     184.4,
+     174.1,
      161.0
     ],
     "estilo": "Titulo-Divisao",
@@ -1404,9 +1734,9 @@
    {
     "tipo": "texto",
     "box": [
-     64.80000000000001,
+     54.5,
      175.2,
-     155.5,
+     145.2,
      295.2
     ],
     "estilo": "Texto",
@@ -1422,6 +1752,19 @@
   "modelo": "tabela",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
@@ -1470,6 +1813,24 @@
     "spread": true
    },
    {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     38.0,
+     112.0,
+     162.0
+    ],
+    "spread": true,
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     21.14,
+     72.77,
+     320.19,
+     497.23
+    ]
+   },
+   {
     "tipo": "texto",
     "box": [
      41.5,
@@ -1480,13 +1841,6 @@
     "estilo": "Titulo-Caixa-Cor",
     "alinhamento": "centro",
     "conteudo": "Ambiente 1",
-    "fundo": "Paper",
-    "fundo_box": [
-     41.5,
-     120.7,
-     158.6,
-     174.6
-    ],
     "spread": true,
     "paragrafos": [
      [
@@ -1529,6 +1883,36 @@
   "modelo": "elemento",
   "mestre": "B-Mundo",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao_2.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     11.0,
+     48.0,
+     111.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     85.4,
+     16.37,
+     326.57,
+     358.67
+    ]
+   },
    {
     "tipo": "texto",
     "box": [
@@ -1592,6 +1976,36 @@
   "mestre": "B-Mundo",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao_2.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     11.0,
+     48.0,
+     111.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     -2.6,
+     16.37,
+     238.57,
+     358.67
+    ]
+   },
+   {
     "tipo": "texto",
     "box": [
      15.0,
@@ -1653,6 +2067,19 @@
   "modelo": "titulo_imagens_topo",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
@@ -1729,6 +2156,36 @@
   "modelo": "titulo_imagens",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     108.0,
+     16.0,
+     199.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     95.63,
+     -12.79,
+     315.09,
+     298.71
+    ]
+   },
    {
     "tipo": "texto",
     "box": [
@@ -1824,6 +2281,36 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     108.0,
+     16.0,
+     199.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     -1.37,
+     -12.79,
+     218.09,
+     298.71
+    ]
+   },
+   {
     "tipo": "texto",
     "box": [
      15.0,
@@ -1918,6 +2405,36 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     50.0,
+     30.0,
+     160.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     35.04,
+     -4.8,
+     300.33,
+     371.74
+    ]
+   },
+   {
     "tipo": "texto",
     "box": [
      31.6,
@@ -1953,6 +2470,19 @@
   "modelo": "tabela",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
@@ -1990,11 +2520,24 @@
   "mestre": "B-Mundo",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
-     25.6,
+     35.9,
      99.0,
-     174.1,
+     184.4,
      161.0
     ],
     "estilo": "Titulo-Divisao",
@@ -2009,9 +2552,9 @@
    {
     "tipo": "texto",
     "box": [
-     54.5,
+     64.8,
      175.2,
-     145.2,
+     155.5,
      295.2
     ],
     "estilo": "Texto",
@@ -2028,11 +2571,24 @@
   "mestre": "B-Mundo",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_mao.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
-     35.900000000000006,
+     25.599999999999994,
      99.0,
-     184.4,
+     174.1,
      161.0
     ],
     "estilo": "Titulo-Divisao",
@@ -2051,9 +2607,9 @@
    {
     "tipo": "texto",
     "box": [
-     64.80000000000001,
+     54.5,
      175.2,
-     155.5,
+     145.2,
      295.2
     ],
     "estilo": "Texto",
@@ -2070,6 +2626,19 @@
   "modelo": "texto",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
@@ -2092,6 +2661,19 @@
   "modelo": "texto_imagem",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
@@ -2141,6 +2723,36 @@
   "modelo": "moodboard",
   "mestre": "B-Mundo",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/papel_trident.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     108.0,
+     22.0,
+     199.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     95.63,
+     -6.79,
+     315.09,
+     304.71
+    ]
+   },
    {
     "tipo": "texto",
     "box": [
@@ -2244,6 +2856,19 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
      15.0,
@@ -2324,6 +2949,36 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     50.0,
+     30.0,
+     160.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     35.04,
+     -4.8,
+     300.33,
+     371.74
+    ]
+   },
+   {
     "tipo": "texto",
     "box": [
      31.6,
@@ -2359,6 +3014,36 @@
   "modelo": "moodboard",
   "mestre": "B-Mundo",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_trident.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     108.0,
+     22.0,
+     199.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     -1.37,
+     -6.79,
+     218.09,
+     304.71
+    ]
+   },
    {
     "tipo": "texto",
     "box": [
@@ -2457,6 +3142,36 @@
   "mestre": "B-Mundo",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/papel_trident.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
+    "tipo": "imagem",
+    "arquivo": "fundos/papel_fita.png",
+    "mancha": [
+     108.0,
+     22.0,
+     199.0
+    ],
+    "fixo": true,
+    "d": "papel com fita",
+    "box": [
+     95.63,
+     -6.79,
+     315.09,
+     304.71
+    ]
+   },
+   {
     "tipo": "texto",
     "box": [
      112.1,
@@ -2554,6 +3269,19 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
      15.0,
@@ -2629,6 +3357,19 @@
   "modelo": "titulo_imagens_topo",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_tinta.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
@@ -2706,6 +3447,19 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
      15.300000000000011,
@@ -2741,6 +3495,19 @@
   "modelo": "tabela",
   "mestre": "A-Claro",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
@@ -2778,6 +3545,19 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
      15.300000000000011,
@@ -2814,6 +3594,19 @@
   "mestre": "A-Claro",
   "elementos": [
    {
+    "tipo": "imagem",
+    "box": [
+     0,
+     -5,
+     215,
+     302
+    ],
+    "arquivo": "fundos/concreto_liso.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
+   {
     "tipo": "texto",
     "box": [
      25.2,
@@ -2849,6 +3642,19 @@
   "modelo": "equipe",
   "mestre": "B-Mundo",
   "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     210,
+     302
+    ],
+    "arquivo": "fundos/papel_bolinhas.jpg",
+    "d": "fundo",
+    "camada": "fundo",
+    "fixo": true
+   },
    {
     "tipo": "texto",
     "box": [
