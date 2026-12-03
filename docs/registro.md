@@ -181,3 +181,6 @@
 - 03/12: recebidos 6 PDFs compactados (desenho de produção, plantas, dressing, cartela cenografia, moodboard e desenhos de figurino) → materiais/compactados/ (mapa em docs/etapa0_acesso.md).
 - 03/12: Etapa 0 aprovada; Etapa 1 (padrão) → docs/etapa1_padrao.md.
 - 03/12: Etapa 1 aprovada (corpos locais, 1ª ocorrência como medida, RGB só aviso). Etapa 2 → docs/etapa2_espelho.md; planilhas em materiais/planilhas/.
+- 03/12: Etapa 2 aprovada (P1–P5 ok; Capela-memorial e Mascarada-maquiagem pulados; nota da maquiagem como Anotacao).
+  Etapa 3 (piloto) → `indesign/continuar_idml.py` acrescenta páginas a uma CÓPIA do IDML dela (DOM 22.0), imagens VINCULADAS
+  (URI = pasta Links dela). Geometria nova em `modelos_v3`. Saída: `cadernos/arte_v3/`, `saida/Melchior_Arte_piloto.zip`.

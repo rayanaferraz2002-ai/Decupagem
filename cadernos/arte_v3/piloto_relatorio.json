@@ -1,0 +1,114 @@
+{
+ "paginas": [
+  {
+   "n": 160,
+   "final": 160,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "mascarada_signo_1.jpg",
+     "ppi_efetivo": 262
+    },
+    {
+     "arquivo": "mascarada_signo_2.jpg",
+     "ppi_efetivo": 140
+    }
+   ]
+  },
+  {
+   "n": 161,
+   "final": 161,
+   "mestre": "B-Mundo",
+   "imagens": []
+  },
+  {
+   "n": 162,
+   "final": 162,
+   "mestre": "A-Claro",
+   "imagens": []
+  },
+  {
+   "n": 163,
+   "final": 163,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "ref_arquitetonicas_p2.jpg",
+     "ppi_efetivo": 309
+    }
+   ]
+  },
+  {
+   "n": 164,
+   "final": 164,
+   "mestre": "C-Livre",
+   "imagens": [
+    {
+     "arquivo": "desenho_producao_p2.jpg",
+     "ppi_efetivo": 181
+    }
+   ]
+  },
+  {
+   "n": 165,
+   "final": 165,
+   "mestre": "C-Livre",
+   "imagens": []
+  },
+  {
+   "n": 166,
+   "final": 174,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "plantas_baixas_p5.jpg",
+     "ppi_efetivo": 597
+    },
+    {
+     "arquivo": "plantas_baixas_p9.jpg",
+     "ppi_efetivo": 597
+    }
+   ]
+  },
+  {
+   "n": 167,
+   "final": 193,
+   "mestre": "B-Mundo",
+   "imagens": []
+  },
+  {
+   "n": 168,
+   "final": 194,
+   "mestre": "A-Claro",
+   "imagens": []
+  },
+  {
+   "n": 169,
+   "final": 177,
+   "mestre": "A-Claro",
+   "imagens": []
+  },
+  {
+   "n": 170,
+   "final": 196,
+   "mestre": "C-Livre",
+   "imagens": [
+    {
+     "arquivo": "moodboard_figurino_p2.jpg",
+     "ppi_efetivo": 228
+    },
+    {
+     "arquivo": "papel_fita_ciano.png",
+     "ppi_efetivo": null
+    }
+   ]
+  },
+  {
+   "n": 171,
+   "final": 232,
+   "mestre": "A-Claro",
+   "imagens": []
+  }
+ ],
+ "avisos": []
+}
