@@ -1,0 +1,13 @@
+# VERSÃO COM FUNDOS (pedido 03/12) — mesmo conteúdo de final.yaml + fundos/identidade das páginas da Rayana (templates/modelos.yaml → fundos)
+com_fundos: true
+# ETAPA 4 — PRODUÇÃO, seção 3: MAPA DE ARTE, ORÇAMENTO, EQUIPE (espelho pp. 227–232 → 225–...).
+# Acrescentada ao IDML do Figurino (aprovado 03/12). Tabelas = prints das planilhas originais.
+base_idml: cadernos/arte_v3/Melchior_Caderno_de_Arte_figurino_fundos.idml
+prefixo_id: fnf
+links_dir: indesign/arte_v3/Links
+links_uri: "file:C:/Users/rodri/Desktop/RENAN/Pasta%20Melchior_Caderno_de_Arte/Links/"
+paginas:
+  - {modelo: P3, titulo: Mapa de Arte, tabela: {arquivo: materiais/planilhas/mapa_arte.xlsx, aba: Página1}}
+  - {modelo: P3, sobre: Orçamento real, titulo: "Orçamento de Arte\re Figurino", tabela: {arquivo: materiais/planilhas/orcamento_arte.xlsx, aba: Orçamento real}}
+  - {modelo: P3, sobre: Orçamento de produção de arte, titulo: "Orçamento de Arte\re Figurino", tabela: {arquivo: materiais/planilhas/orcamento_arte.xlsx, aba: "Orçamento produção de arte (mat"}}
+  - {modelo: P5_equipe, titulo: Equipe de Arte, equipe: {fonte: materiais/textos/equipe_arte.txt}}

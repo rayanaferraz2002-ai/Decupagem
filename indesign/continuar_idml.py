@@ -48,6 +48,10 @@ INV = {"esquerda": "direita", "direita": "esquerda"}
 SEM_CS = "CharacterStyle/$ID/[No character style]"
 AVISOS = []
 NOTA = V3["prancha"]["anotacao_pdf"]
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from fundos import Fundos  # noqa: E402
+FUNDOS = Fundos(M["fundos"]) if P.get("com_fundos") else None
+CUR = {}
 CORRECOES = P.get("correcoes", {})   # só erros de digitação que a Rayana mandou corrigir
 
 
@@ -611,14 +615,18 @@ def imagem_item(box, lk, caber, topo=False, mescla=None):
 
 def nova_pagina(mestre, final):
     pg = {"n": N[0], "final": final, "mestre": mestre, "itens": []}
+    if FUNDOS:   # fundos dela: por modelo (divisão, moodboard) e por "mundo" do personagem
+        pg["fundos"] = list(M["fundos"]["por_modelo"].get(CUR.get("mod"), [])) + \
+            list(M["fundos"]["por_mundo"].get(CUR.get("it", {}).get("mundo"), []))
     PAGS.append(pg)
     N[0] += 1
     return pg
 
 
-MESCLA = V3["prancha"].get("mescla")
+MESCLA = M["fundos"].get("mescla_pranchas") if FUNDOS else V3["prancha"].get("mescla")
 for it in P["paginas"]:
     mod = it["modelo"]
+    CUR.update(mod=mod, it=it)
     final = it.get("final")
     if mod == "P4_par":
         if N[0] % 2:
@@ -730,7 +738,7 @@ for it in P["paginas"]:
         pg["itens"].append(titulo_prancha(it, box[0], box[2]))
         larg = box[2] - box[0]
         h_ = min(larg * lk["gh"] / lk["gw"], box[3] - box[1])
-        pg["itens"] += imagem_item([box[0], box[1], box[2], box[1] + h_], lk, True, topo=True)
+        pg["itens"] += imagem_item([box[0], box[1], box[2], box[1] + h_], lk, True, topo=True, mescla=MESCLA)
     else:
         raise SystemExit(f"modelo desconhecido: {mod}")
 
@@ -844,8 +852,18 @@ def nota_geom(e):
 def previa(destino):
     fl = {h: fluxo(h) for h in HIST}
     c = canvas.Canvas(str(destino), pagesize=(W, H))
+    graf = zb.read("Resources/Graphic.xml").decode("utf-8")
+    cores = {f"Color/{m.group(1)}": tuple(int(float(v)) for v in m.group(2).split())
+             for m in re.finditer(r'<Color Self="Color/([^"]+)" Model="Process" Space="RGB" ColorValue="([^"]+)"', graf)}
     for pg in PAGS:
         n_ = pg["n"]
+        if FUNDOS:
+            bg, falta = FUNDOS.raster(lado(n_), pg["mestre"], pg.get("fundos", []), 1.6, cores)
+            buf = io.BytesIO()
+            bg.save(buf, "JPEG", quality=85)
+            buf.seek(0)
+            c.drawImage(ImageReader(buf), 0, 0, W, H)
+            pg["fundos_ausentes_previa"] = falta
         for e in pg["itens"] + pg.get("previa_extra", []):
             if e["tipo"] == "imagem":
                 desloc = W_MM if (e.get("spread") and lado(n_) == "direita") else 0
@@ -854,6 +872,8 @@ def previa(destino):
                 w, h = e["link"]["gw"] * esc, e["link"]["gh"] * esc
                 ix, iy = e["img"][0] - desloc, e["img"][1]
                 c.saveState()
+                if e.get("mescla"):
+                    c.setBlendMode(e["mescla"])
                 pth = c.beginPath()
                 pth.rect(bx[0] * PT, y_pdf(bx[3]), (bx[2] - bx[0]) * PT, (bx[3] - bx[1]) * PT)
                 c.clipPath(pth, stroke=0, fill=0)
@@ -914,7 +934,12 @@ def previa(destino):
             c.drawRightString(fb[2] * PT, y_pdf(fb[1]) - 10, str(n_))
         c.setFont("Work Sans", 7)
         c.setFillColorRGB(0.9, 0, 0.49)
-        c.drawString(4 * PT, H - 4 * PT, f"PRÉVIA · pág. {n_} · mestre {pg['mestre']} (fundos e mestres não aparecem)")
+        if FUNDOS:
+            aus = pg.get("fundos_ausentes_previa")
+            c.drawString(4 * PT, H - 4 * PT, f"PRÉVIA · pág. {n_} · mestre {pg['mestre']}" +
+                         (f" · fundo sem cópia aqui (está no IDML): {', '.join(aus)}" if aus else ""))
+        else:
+            c.drawString(4 * PT, H - 4 * PT, f"PRÉVIA · pág. {n_} · mestre {pg['mestre']} (fundos e mestres não aparecem)")
         c.showPage()
     c.save()
     for h in HIST:
@@ -948,6 +973,8 @@ def idml(destino):
                 f'GeometricBounds="0 0 {f(H)} {f(W)}" ItemTransform="1 0 0 1 {f(ox)} {f(-H / 2)}" OverrideList="" '
                 f'MasterPageTransform="1 0 0 1 0 0"><MarginPreference ColumnCount="1" ColumnGutter="12" '
                 f'Top="{f(21.1 * PT)}" Bottom="{f(22.8 * PT)}" Left="{f(24.9 * PT)}" Right="{f(15.0 * PT)}"/></Page>')
+            for nome in pg.get("fundos", []):
+                itens.append(FUNDOS.xml(nome, lado(n_), lambda: novo("fu")))
             for e in pg["itens"]:
                 if e["tipo"] == "imagem":
                     r = pt_spread(e["box"], n_, e.get("spread"))
@@ -1027,7 +1054,8 @@ if __name__ == "__main__":
     idml(out)
     rel = {"paginas": [{"n": p["n"], "final": p.get("final"), "mestre": p["mestre"],
                         "imagens": [{"arquivo": e["link"]["nome"], "ppi_efetivo": e.get("ppi")} for e in p["itens"] if e["tipo"] == "imagem"],
-                        "anotacoes_do_pdf": [e["texto"] for e in p["itens"] if e["tipo"] == "nota"]}
+                        "anotacoes_do_pdf": [e["texto"] for e in p["itens"] if e["tipo"] == "nota"],
+                        "fundos": p.get("fundos", [])}
                        for p in PAGS], "avisos": AVISOS, "cores_novas": list(CORES_NOVAS)}
     (SAIDA / f"{nome}_relatorio.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(PAGS)} páginas novas ({PAGS[0]['n']}–{PAGS[-1]['n']}) → {out.relative_to(RAIZ)}")

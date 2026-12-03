@@ -280,3 +280,31 @@ modelos_v3:
   folio:                # mestres dela: Work Sans 14, y 281,8–289,8; esq. 15–60 mm, dir. 150–195 mm (à direita)
     esquerda: [15.0, 281.8, 60.0, 289.8]
     direita:  [150.0, 281.8, 195.0, 289.8]
+
+# ---------------------------------------------------------------------------------------------------------------
+# FUNDOS / IDENTIDADE (pedido 03/12: "versão com os fundos e identidade visual que usei" + PDF dela 142–159).
+# Quadros copiados das páginas DELA (mesmo vínculo e transformação); lado que ela não usou = espelhado na lombada.
+fundos:
+  idml: patterns/layouts_rayana_v2/Melchior_Caderno_de_Arte.idml
+  tambem_na_camada_conteudo: ["concreto_mao.jpg", "Fundo - destaque.png", "Fundo 5.png"]   # ela pôs esses na camada Conteúdo
+  por_modelo:                       # como nas páginas dela
+    M2_divisao_texto: ["concreto_mao.jpg"]                   # p.144 (Conceito de Arte)
+    M6_divisao:   ["Divisao 1.png"]                          # p.148 (Concept dos Personagens)
+    M5_moodboard: ["concreto_liso.jpg", "Fundo 6.png"]       # p.147 (Moodboard)
+  por_mundo:                        # pranchas de cada personagem = fundo do "mundo" dele nas páginas dela
+    melchior:  ["Fundo 4.png"]          # pp.150–151
+    moritz:    ["papel_bolinhas.jpg"]   # pp.154–155
+    mascarada: ["Fundo 5.png"]          # p.158
+  # sem mundo (Produção de Arte, tabelas, equipe): só o mestre A-Claro (papel amassado), como as pp. 145–146 dela
+  mescla_pranchas: Multiply         # branco das pranchas/prints some no papel (as imagens dela ficam direto sobre o fundo)
+  arquivos_previa:                  # só para desenhar a prévia (o IDML aponta para a pasta Links dela)
+    papel.jpg: indesign/arte/links/papel.jpg
+    concreto.jpg: indesign/arte/links/concreto.jpg
+    concreto_liso.jpg: indesign/arte/links/fundos/concreto_liso.jpg
+    papel_bolinhas.jpg: indesign/arte/links/fundos/papel_bolinhas.jpg
+    concreto_mao.jpg: patterns/layouts_rayana_v2/fundos_do_pdf/concreto_mao.jpg     # extraídos do PDF dela (03/12)
+    Fundo 4.png: patterns/layouts_rayana_v2/fundos_do_pdf/Fundo 4.png
+    Fundo 5.png: patterns/layouts_rayana_v2/fundos_do_pdf/Fundo 5.png
+    Fundo 6.png: patterns/layouts_rayana_v2/fundos_do_pdf/Fundo 6.png
+    Divisao 1.png: patterns/layouts_rayana_v2/fundos_do_pdf/Divisao 1.png
+    Fundo - destaque.png: patterns/layouts_rayana_v2/fundos_do_pdf/Fundo - destaque.png

@@ -1,0 +1,53 @@
+{
+ "paginas": [
+  {
+   "n": 225,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "mapa_arte_P_gina1.png",
+     "ppi_efetivo": 470
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  },
+  {
+   "n": 226,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "orcamento_arte_Or_amento_real.png",
+     "ppi_efetivo": 470
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  },
+  {
+   "n": 227,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "orcamento_arte_Or_amento_produ_o_de_arte_mat.png",
+     "ppi_efetivo": 475
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  },
+  {
+   "n": 228,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  }
+ ],
+ "avisos": [],
+ "cores_novas": []
+}

@@ -1,0 +1,570 @@
+{
+ "paginas": [
+  {
+   "n": 160,
+   "final": 160,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "mascarada_signo_1.jpg",
+     "ppi_efetivo": 262
+    },
+    {
+     "arquivo": "mascarada_signo_2.jpg",
+     "ppi_efetivo": 140
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  },
+  {
+   "n": 161,
+   "final": 161,
+   "mestre": "B-Mundo",
+   "imagens": [],
+   "anotacoes_do_pdf": [],
+   "fundos": [
+    "Divisao 1.png"
+   ]
+  },
+  {
+   "n": 162,
+   "final": 162,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "tabela_ambientes_P_gina1.png",
+     "ppi_efetivo": 349
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  },
+  {
+   "n": 163,
+   "final": 163,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "ref_arquitetonicas_p2.jpg",
+     "ppi_efetivo": 309
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Modelo de cemitérios-parque",
+    "Greenwood Cemetery, Nova Iorque",
+    "Modelo de cemitério que se populariza",
+    "na segunda metade do século XIX na",
+    "Europa e nos Estados Unidos;",
+    "Arquitetura marcada pela forma com",
+    "que integra a natureza local aos",
+    "túmulos;",
+    "Possuem túmulos e mausoléus",
+    "elaborados, comumente projetados",
+    "com estátuas humanas e imagens",
+    "religiosas;",
+    "Reflexo de uma mudança na relação",
+    "com a morte, que passa a ser",
+    "representada pela esperança da",
+    "imortalidade;",
+    "Imagens de anjos, santos,",
+    "querubins...",
+    "Skogskyrkogården, Estocolmo",
+    "Highgate Cemetery, Londres",
+    "Pere Lachaise Cemetery, Paris",
+    "Parque Cemitério Nossa Senhora",
+    "da Soledade, Belém",
+    "Mount Auburn Cemetery, Cambridge"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 164,
+   "final": 164,
+   "mestre": "C-Livre",
+   "imagens": [
+    {
+     "arquivo": "desenho_producao_p2_ap.jpg",
+     "ppi_efetivo": 183
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  },
+  {
+   "n": 165,
+   "final": 165,
+   "mestre": "C-Livre",
+   "imagens": [],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  },
+  {
+   "n": 166,
+   "final": 166,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "ref_locacao_p2.jpg",
+     "ppi_efetivo": 309
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Cemitério São Pedro, Av. Francisco",
+    "Falconi, 837, Vila Alpina, São Paulo"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 167,
+   "final": 167,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "plantas_baixas_p2.jpg",
+     "ppi_efetivo": 597
+    },
+    {
+     "arquivo": "plantas_baixas_p3.jpg",
+     "ppi_efetivo": 597
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Planta baixa geral do Cemitério São Pedro",
+    "Disponibilizada pela Prefeitura de São Paulo",
+    "Pontos de filmagem no",
+    "mapa disponibilizado",
+    "pelo próprio cemitério",
+    "Cruz/altar",
+    "Túmulo Moritz",
+    "Capela 13 almas",
+    "Memorial 13 almas"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 168,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "plantas_baixas_p4.jpg",
+     "ppi_efetivo": 597
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Pontos de filmagem"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 169,
+   "final": 169,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "props_cenografia_p2.jpg",
+     "ppi_efetivo": 309
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "máscaras"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 170,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "props_cenografia_p3.jpg",
+     "ppi_efetivo": 309
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "fungos"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 171,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "props_cenografia_p4.jpg",
+     "ppi_efetivo": 309
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "pá",
+    "faca"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 172,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "props_cenografia_p5.jpg",
+     "ppi_efetivo": 309
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "placa Moritz",
+    "pote de sorvete",
+    "arma"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 173,
+   "final": 173,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "memorial_cenografia_Geral.png",
+     "ppi_efetivo": 475
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  },
+  {
+   "n": 174,
+   "final": 174,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "plantas_baixas_p5.jpg",
+     "ppi_efetivo": 597
+    },
+    {
+     "arquivo": "plantas_baixas_p9.jpg",
+     "ppi_efetivo": 597
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Área túmulo Moritz",
+    "30 m",
+    "30 m",
+    "Planta baixa- área túmulo Moritz",
+    "1:145"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 175,
+   "final": 175,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "dressing_p3.jpg",
+     "ppi_efetivo": 597
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Túmulo de Moritz",
+    "Cenas 3,5,9 e 11",
+    "Flores recém colocadas",
+    "Desenho de flores e objetos da Ilse (cont. Moritz)",
+    "Imagem retirada do Pinterest",
+    "Imagem retirada do Pinterest",
+    "Objetos pessoais",
+    "Presentes dos amigos e",
+    "brinquedos de criança",
+    "Imagem retirada do Pinterest"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 176,
+   "final": 176,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "cartela_cenografia_p3_ap.jpg",
+     "ppi_efetivo": 402
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Túmulo de Moritz"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 177,
+   "final": 177,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "memorial_cenografia_T_mulo_Moritz.png",
+     "ppi_efetivo": 356
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  },
+  {
+   "n": 178,
+   "final": 178,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "dressing_p2.jpg",
+     "ppi_efetivo": 597
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Túmulo desconhecido",
+    "Cena 1",
+    "Lápide com flores e",
+    "objetos pessoais do morto",
+    "Parque Cemitério Nossa Senhora da Soledade",
+    "Parque Cemitério Nossa Senhora da Soledade",
+    "Highgate Cemetery",
+    "Highgate Cemetery",
+    "Highgate Cemetery",
+    "Imagem retirada do Pinterest"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 179,
+   "final": 179,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "cartela_cenografia_p2_ap.jpg",
+     "ppi_efetivo": 465
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Túmulo desconhecido"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 180,
+   "final": 180,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "memorial_cenografia_T_mulo_desconhecido.png",
+     "ppi_efetivo": 356
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  },
+  {
+   "n": 181,
+   "final": 181,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "dressing_p4.jpg",
+     "ppi_efetivo": 597
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Memorial 13",
+    "almas",
+    "Cena 7",
+    "Cemitério da Vila Alpina",
+    "Rituais de oração para as",
+    "13 almas benditas",
+    "Banners com orações ou",
+    "contando a história das",
+    "13 almas benditas",
+    "13 pães, 13 velas, 13 copos de leite..."
+   ],
+   "fundos": []
+  },
+  {
+   "n": 182,
+   "final": 182,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "cartela_cenografia_p4_ap.jpg",
+     "ppi_efetivo": 481
+    },
+    {
+     "arquivo": "cartela_cenografia_p5_ap.jpg",
+     "ppi_efetivo": 561
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Memorial 13 almas",
+    "Memorial 13 almas"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 183,
+   "final": 183,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "memorial_cenografia_Memorial_13_almas.png",
+     "ppi_efetivo": 356
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  },
+  {
+   "n": 184,
+   "final": 184,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "plantas_baixas_p7.jpg",
+     "ppi_efetivo": 597
+    },
+    {
+     "arquivo": "plantas_baixas_p8.jpg",
+     "ppi_efetivo": 597
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Área cruz/altar",
+    "30 m",
+    "30 m",
+    "Planta baixa- área altar/cruz",
+    "1:250"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 185,
+   "final": 185,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "dressing_p5.jpg",
+     "ppi_efetivo": 597
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Cemitério da Vila Alpina",
+    "Cruz/altar",
+    "Cena 7",
+    "Sagrado Coração em referência",
+    "direta à personagem da máscara,",
+    "mas, também, como um símbolo da",
+    "ideia do perdão católico",
+    "Folhetos espalhados",
+    "Imagens sacras"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 186,
+   "final": 186,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "plantas_baixas_p6.jpg",
+     "ppi_efetivo": 597
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Área Capela 13 almas",
+    "30 m",
+    "30 m"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 187,
+   "final": 187,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "dressing_p6.jpg",
+     "ppi_efetivo": 597
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Capela 13 almas",
+    "Cena 7",
+    "Cemitério da Vila Alpina"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 188,
+   "final": 188,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "cartela_cenografia_p6_ap.jpg",
+     "ppi_efetivo": 459
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Capela 13 almas"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 189,
+   "final": 189,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "dressing_p7.jpg",
+     "ppi_efetivo": 597
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Jardim do cemitério (cenas 2, 4, 6, 8 e 10)",
+    "Fungos cor-de-",
+    "rosa pelas",
+    "árvores",
+    "Líquen vermelho",
+    "Leite-de-lobo",
+    "Highgate Cemetery",
+    "Cemitério Jardim da Paz",
+    "Leite-de-lobo",
+    "Cenas 2,4,6,8 e 10"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 190,
+   "final": 190,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "cartela_cenografia_p7_ap.jpg",
+     "ppi_efetivo": 417
+    }
+   ],
+   "anotacoes_do_pdf": [
+    "Jardim do cemitério"
+   ],
+   "fundos": []
+  },
+  {
+   "n": 191,
+   "final": 191,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "memorial_cenografia_Jardim_do_cemit_rio.png",
+     "ppi_efetivo": 356
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": []
+  }
+ ],
+ "avisos": [],
+ "cores_novas": []
+}

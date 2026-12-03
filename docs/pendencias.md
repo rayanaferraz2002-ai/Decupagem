@@ -56,3 +56,8 @@
 ## Etapa 4 — seção 3 (03/12)
 - Caderno de Arte = 142–228 = 87 pp. (não é múltiplo de 4; o múltiplo vale para o livro inteiro — confirmar total).
 - Orçamento real: os links da coluna de observações aparecem cortados no próprio print ("Considerando valores de m…"), como na planilha.
+
+## Versão com fundos (03/12)
+- Lado que ela não usou (ex.: Divisao 1 em página direita, Fundo 6/concreto_liso em página esquerda, Fundo 5 em página direita) = espelhado na lombada. Confirmar.
+- Pranchas/prints em Multiply: o fundo aparece através do branco; nas fotos escuras pode escurecer de leve. Alternativa: Normal (caixa branca).
+- Produção de Arte, Mapa, Orçamento, Equipe: sem fundo de "mundo" → só o mestre A (papel amassado), como 145–146.
