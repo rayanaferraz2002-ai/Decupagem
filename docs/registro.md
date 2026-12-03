@@ -100,7 +100,7 @@
 
 ## 03/12 — doc "TODOS OS TEXTOS" (Google Doc 1X4Z…, renomeado) → cadernos/arte/textos/_todos_os_textos_doc.md (export intocado)
 - Estrutura: Ficha catalográfica · Capa (2 folhas) · Conceito Arte Geral (divisão + texto) · Moodboard · Concept dos Personagens (divisão; Melchior, Moritz, Mascarada) ·
-  Produção de Arte (divisão; tabela Espaço e Ambiente; 5 ambientes: Túmulo de Moritz, Túmulo Desconhecido, 13 Almas, Cruz Alta, Capela das 13 Almas, Jardim do Cemitério —
+  Produção de Arte (divisão; tabela Espaço e Ambiente; 6 ambientes: Túmulo de Moritz, Túmulo Desconhecido, 13 Almas, Cruz Alta, Capela das 13 Almas, Jardim do Cemitério —
   cada um: desenho de produção, ref. arquitetônicas, ref. locação, planta baixa, props, dressing, cartela, memorial) · Figurino (divisão; Conceito de Figurino e Maquiagem; moodboard;
   por personagem: desenho, cartela, acessórios, props, maquiagem, kit, memorial) · Mapa de Arte · Orçamento · Equipe.
 - Os links de cada ambiente/personagem são OS MESMOS (um PDF por categoria). Acima de 10 MB (não baixa pelo conector): Desenho de produção 19 MB, Desenhos de figurino 13 MB,
