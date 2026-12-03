@@ -94,6 +94,9 @@ def resolver():
             if k == 0:  # elementos do par de páginas: coordenadas do spread, presos à página esquerda
                 els += [dict(e, spread=True) for e in mod.get("elementos_spread", [])]
             fundo = item.get("fundo", mod.get("fundo"))   # imagem sangrada da página (links/fundos/), por baixo de tudo
+            rod = P.get("fundos_rodizio")   # plano: fundos em rodízio, página a página (exceto modelos com fundo fixo)
+            if rod and "fundo" not in item and item["modelo"] not in P.get("fundo_do_modelo", []):
+                fundo = rod[(n - P["primeira_pagina"]) % len(rod)]
             if isinstance(fundo, list):
                 fundo = fundo[k]
             if fundo:
@@ -105,6 +108,8 @@ def resolver():
                     e.update(papel_quadro(e, esquerda and not e.get("spread")))
             imgs = list(item.get("imagens") or [])   # arquivos em indesign/<caderno>/links/, na ordem dos quadros
             for e in els:
+                if e["tipo"] == "imagem" and not e.get("fixo") and item.get("caber"):
+                    e["caber"] = True   # prancha inteira no quadro (sem cortar), centrada
                 if e["tipo"] == "imagem" and imgs and not e.get("fixo"):
                     e["arquivo"] = imgs.pop(0) or None
                 for c in ("conteudo", "d"):
@@ -263,7 +268,7 @@ JSX_CORPO = r'''
                                    contentType: ContentType.GRAPHIC_TYPE, strokeWeight: 0, fillColor: "None"});
         r.label = E.d;
         var fi = E.arquivo ? File(File($.fileName).parent + "/links/" + E.arquivo) : null;
-        if (fi && fi.exists) { r.place(fi); r.fit(FitOptions.FILL_PROPORTIONALLY); r.fit(FitOptions.CENTER_CONTENT); }
+        if (fi && fi.exists) { r.place(fi); r.fit(E.caber ? FitOptions.PROPORTIONALLY : FitOptions.FILL_PROPORTIONALLY); r.fit(FitOptions.CENTER_CONTENT); }
         else direcional(pg, E.box, ox, "[IMAGEM] " + E.d);
       } else if (E.tipo == "tabela") {
         var r2 = pg.rectangles.add({geometricBounds: gb(E.box, ox), itemLayer: lDir, fillColor: "None",  // só marca a área; não imprime
@@ -347,17 +352,38 @@ def textura_previa(tx, fundo, modo):
     return _TX[(tx, fundo)]
 
 
-def imagem_previa(c, b, arq):
+_LEVE = {}
+
+
+def leve(arq, lado=1000):
+    """Prévia: imagem reduzida (a prévia não é o PDF de gráfica) — o PDF fica leve. Reaproveitada entre páginas."""
+    if arq not in _LEVE:
+        from PIL import Image
+        from reportlab.lib.utils import ImageReader
+        im = Image.open(arq)
+        im = im.convert("RGBA" if im.mode in ("RGBA", "LA", "P") else "RGB")
+        im.thumbnail((lado, lado))
+        if im.mode == "RGB":   # JPEG entra no PDF sem recodificar (flate deixaria a prévia enorme)
+            import tempfile
+            tmp = pathlib.Path(tempfile.gettempdir()) / f"previa_{abs(hash(str(arq)))}.jpg"
+            im.save(tmp, "JPEG", quality=80)
+            _LEVE[arq] = str(tmp)
+        else:
+            _LEVE[arq] = ImageReader(im)
+    return _LEVE[arq]
+
+
+def imagem_previa(c, b, arq, caber=False):
     """Prévia: imagem preenchendo o quadro proporcionalmente, recortada no quadro."""
     from PIL import Image
     iw, ih = Image.open(arq).size
     x0, y0, x1, y1 = b
-    esc = max((x1 - x0) / iw, (y1 - y0) / ih)
+    esc = (min if caber else max)((x1 - x0) / iw, (y1 - y0) / ih)
     w, h = iw * esc, ih * esc
     c.saveState()
     p = c.beginPath(); p.rect(x0 * mm, (H - y1) * mm, (x1 - x0) * mm, (y1 - y0) * mm)
     c.clipPath(p, stroke=0, fill=0)
-    c.drawImage(str(arq), ((x0 + x1) / 2 - w / 2) * mm, (H - (y0 + y1) / 2 - h / 2) * mm, w * mm, h * mm, mask="auto")
+    c.drawImage(leve(arq), ((x0 + x1) / 2 - w / 2) * mm, (H - (y0 + y1) / 2 - h / 2) * mm, w * mm, h * mm, mask="auto")
     c.restoreState()
 
 
@@ -470,17 +496,18 @@ def previa(destino):
                         **({"fundo_box": [e["fundo_box"][0] + dx, e["fundo_box"][1], e["fundo_box"][2] + dx,
                                           e["fundo_box"][3]]} if "fundo_box" in e else {}))
                    for e in spread_els["els"]] + els
-        fundo = M["paginas_mestre"][pg["mestre"]]
+        tem_fundo = any(e.get("camada") == "fundo" for e in els)   # imagem de fundo cobre o mestre
+        fundo = None if tem_fundo else M["paginas_mestre"][pg["mestre"]]
         if fundo:
             rect(c, [0, 0, W, H], fill=RGB[fundo])
-        tx = M.get("texturas_mestre", {}).get(pg["mestre"])
+        tx = None if tem_fundo else M.get("texturas_mestre", {}).get(pg["mestre"])
         if tx:
             c.drawImage(textura_previa(tx, fundo, M.get("texturas_mesclagem", {}).get(pg["mestre"])), 0, 0, W * mm, H * mm,
                         preserveAspectRatio=False)
         for e in [e for e in els if e["tipo"] == "imagem"] + [e for e in els if e["tipo"] != "imagem"]:
             b = e["box"]
             if e["tipo"] == "imagem" and e.get("arquivo"):
-                imagem_previa(c, b, RAIZ / "indesign" / CAD / "links" / e["arquivo"])
+                imagem_previa(c, b, RAIZ / "indesign" / CAD / "links" / e["arquivo"], e.get("caber"))
             elif e["tipo"] == "imagem":
                 rect(c, b, fill=(0.80, 0.80, 0.80))
                 c.setStrokeColorRGB(0.6, 0.6, 0.6)

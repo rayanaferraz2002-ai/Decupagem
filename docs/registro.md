@@ -137,3 +137,17 @@
   L07 Body Language (concreto tinta), L08 desenho de produção (papel com fita no lugar da caixa branca), L09 6 imagens (papel Trident + papel),
   L10 referências (concreto mão 2 + papel), L11 cartela (concreto liso + papel), L12 tabela, L13 texto+imagem (concreto tinta), L14 equipe (papel bolinhas).
 - Todos os estilos em Black (medido no PDF dela). Arquivos: indesign/arte/links/fundos/.
+
+## 03/12 — Caderno de Arte completo (rascunho 92 pp, 142–233) — pedido: "papel só no moodboard; diagramar tudo com variação de fundo"
+- Papel com fita retirado de todos os modelos, menos abertura_pagina (moodboard). Desenho de produção volta com caixa branca (título alargado 20–180 mm).
+- Plano refeito pelo doc "TODOS OS TEXTOS": capa · Conceito (divisão + texto) · Moodboard · Concept dos Personagens (Melchior, Moritz,
+  Mascarada: biotipo, life style, body language, signo plástico) · Produção de Arte (tabela; ref. arquitetônicas; ref. locação; props ×4; dressing;
+  6 ambientes: desenho de produção + planta + cartela + memorial) · Figurino (divisão; conceito; moodboard; por personagem: desenho, cartela,
+  acessórios, props, maquiagem, kit, memorial) · Mapa de Arte · Orçamento · Equipe.
+- Baixados do Drive (refs/drive/arte/, < 10 MB): acessórios, cartelas de figurino, kit, maquiagem (MAKE), props cenografia, props figurino,
+  ref. arquitetônicas, ref. locação → ferramentas/pranchas.py → 26 pranchas PNG (200 dpi, branco transparente) em links/imagens/pranchas/.
+- Espaço reservado (Rayana preenche, 03/12): desenho de produção (19 MB), plantas baixas (14 MB), dressing (33 MB), cartela cenografia (12 MB),
+  desenhos de figurino (13 MB), moodboard figurino (11,7 MB); tabelas (planilhas).
+- Fundos em rodízio por página (plano: fundos_rodizio); divisões e moodboards mantêm os fundos dos layouts dela.
+- Modelo cartela: título virou parâmetro {titulo|Cartela de Cores} → usado para todas as pranchas (título + 1 imagem inteira, `caber: true`).
+- Prévia e IDML com imagens reduzidas (rascunho): PDF 24 MB, IDML 41 MB. Entrega: saida/Melchior_Caderno_de_Arte.zip (não versionado, 61 MB).

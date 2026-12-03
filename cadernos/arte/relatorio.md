@@ -2,7 +2,7 @@
 
 Gerado em 03/12/2026 por `verificar.py`. Estado: **rascunho**.
 
-- Páginas: 45 (142–186)
+- Páginas: 92 (142–233)
 - Resultado: 7 OK · 3 avisos · 1 falhas
 
 | | Verificação | Detalhe |
@@ -11,13 +11,13 @@ Gerado em 03/12/2026 por `verificar.py`. Estado: **rascunho**.
 | OK | Pares de páginas abrem em página esquerda (par) | [] |
 | OK | Estilos usados existem |  |
 | OK | Cores usadas existem |  |
-| FALHA | Elementos dentro do corte + sangria (5 mm) | p146 imagem |
+| FALHA | Elementos dentro do corte + sangria (5 mm) | p147 imagem, p204 imagem |
 | OK | Fonte Alegreya | arquivo em fontes/ |
 | AVISO | Fonte Gladly Mailed | Adobe Fonts: ativar no Creative Cloud; não vai no pacote; prévia usa substituta |
 | OK | Fonte Work Sans | arquivo em fontes/ |
 | AVISO | Textura concreto.jpg (B-Mundo) | 1019×1500 px → 120 ppi efetivos (mín. 300) |
 | AVISO | Textura papel.jpg (A-Claro) | 1333×2000 px → 157 ppi efetivos (mín. 300) |
-| OK | Prévia tem todas as páginas | 45 de 45 |
+| OK | Prévia tem todas as páginas | 92 de 92 |
 
 ## Ainda não verificável aqui
 - PDF/X-4 final (sai do InDesign com `exportar-pdfx4.jsx`; conferir no Acrobat > Preflight).

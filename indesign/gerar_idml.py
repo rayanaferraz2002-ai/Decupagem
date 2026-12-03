@@ -108,12 +108,15 @@ def jpg_72(caminho_arq):
     import io
     from PIL import Image
     im = Image.open(caminho_arq).convert("RGB")
+    if max(im.size) > 1400:   # rascunho: reduzido para o IDML não pesar (os originais ficam em links/)
+        k = 1400 / max(im.size)
+        im = im.resize((round(im.size[0] * k), round(im.size[1] * k)), Image.LANCZOS)
     buf = io.BytesIO()
-    im.save(buf, "JPEG", quality=92, dpi=(72, 72))
+    im.save(buf, "JPEG", quality=85, dpi=(72, 72))
     return buf.getvalue(), im.size
 
 
-def png_72(caminho_arq, lado_max=1600):
+def png_72(caminho_arq, lado_max=1400):
     """PNG transparente (papel com fita) reduzido p/ rascunho, 72 ppi declarados — EMBUTIDO, mantém a transparência."""
     import io
     from PIL import Image
@@ -126,18 +129,24 @@ def png_72(caminho_arq, lado_max=1600):
     return buf.getvalue(), im.size
 
 
-def imagem_no_quadro(r, arq, camada="fundo", mesclagem=None):
+_CACHE = {}
+
+
+def imagem_no_quadro(r, arq, camada="fundo", mesclagem=None, caber=False):
     """Quadro com imagem EMBUTIDA (links/<arq>), preenchendo proporcionalmente e centrada."""
     import base64
     origem = G.RAIZ / "indesign" / CAD / "links" / arq
-    if arq.lower().endswith(".png"):
+    if arq in _CACHE:
+        dados, (gw, gh), formato = _CACHE[arq]
+    elif arq.lower().endswith(".png"):
         dados, (gw, gh) = png_72(origem)
         formato = "$ID/Portable Network Graphics (PNG)"
     else:
         dados, (gw, gh) = jpg_72(origem)
         formato = "$ID/JPEG"
+    _CACHE[arq] = (dados, (gw, gh), formato)
     x0, y0, x1, y1 = r
-    esc = max((x1 - x0) / gw, (y1 - y0) / gh)
+    esc = (min if caber else max)((x1 - x0) / gw, (y1 - y0) / gh)
     tx = (x0 + x1) / 2 - gw * esc / 2
     ty = (y0 + y1) / 2 - gh * esc / 2
     nome = arq.split("/")[-1]
@@ -206,7 +215,7 @@ def spreads():
                 o = 0 if e.get("spread") else ox
                 r = caixa_spread(e["box"], o)
                 if e["tipo"] == "imagem" and e.get("arquivo"):
-                    itens.append(imagem_no_quadro(r, e["arquivo"], e.get("camada", "conteudo")))
+                    itens.append(imagem_no_quadro(r, e["arquivo"], e.get("camada", "conteudo"), caber=e.get("caber", False)))
                 elif e["tipo"] == "imagem":
                     itens.append(retangulo(r, "conteudo", grafico=True))
                     sid = story([["[IMAGEM] " + e["d"], "Direcional"]], aln="centro")

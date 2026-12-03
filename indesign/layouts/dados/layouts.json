@@ -354,23 +354,6 @@
     "fixo": true
    },
    {
-    "tipo": "imagem",
-    "arquivo": "fundos/papel_fita.png",
-    "mancha": [
-     58.0,
-     12.0,
-     196.0
-    ],
-    "fixo": true,
-    "d": "papel com fita",
-    "box": [
-     39.24,
-     -31.65,
-     372.05,
-     440.73
-    ]
-   },
-   {
     "tipo": "texto",
     "box": [
      64.1,
@@ -515,23 +498,6 @@
     "d": "fundo",
     "camada": "fundo",
     "fixo": true
-   },
-   {
-    "tipo": "imagem",
-    "arquivo": "fundos/papel_fita.png",
-    "mancha": [
-     108.0,
-     16.0,
-     199.0
-    ],
-    "fixo": true,
-    "d": "papel com fita",
-    "box": [
-     -1.37,
-     -12.79,
-     218.09,
-     298.71
-    ]
    },
    {
     "tipo": "texto",
@@ -790,34 +756,23 @@
     "spread": true
    },
    {
-    "tipo": "imagem",
-    "arquivo": "fundos/papel_fita.png",
-    "mancha": [
-     38.0,
-     112.0,
-     162.0
-    ],
-    "spread": true,
-    "fixo": true,
-    "d": "papel com fita",
-    "box": [
-     21.14,
-     72.77,
-     320.19,
-     497.23
-    ]
-   },
-   {
     "tipo": "texto",
     "box": [
-     41.5,
+     20.0,
      128.4,
-     158.6,
+     180.0,
      149.5
     ],
     "estilo": "Titulo-Caixa-Cor",
     "alinhamento": "centro",
     "conteudo": "Ambiente 1",
+    "fundo": "Paper",
+    "fundo_box": [
+     20.0,
+     120.7,
+     180.0,
+     174.6
+    ],
     "spread": true,
     "paragrafos": [
      [
@@ -829,9 +784,9 @@
    {
     "tipo": "texto",
     "box": [
-     41.5,
+     20.0,
      151.7,
-     158.6,
+     180.0,
      165.8
     ],
     "estilo": "Titulo-Caixa-40",
@@ -911,23 +866,6 @@
     "d": "fundo",
     "camada": "fundo",
     "fixo": true
-   },
-   {
-    "tipo": "imagem",
-    "arquivo": "fundos/papel_fita.png",
-    "mancha": [
-     108.0,
-     22.0,
-     199.0
-    ],
-    "fixo": true,
-    "d": "papel com fita",
-    "box": [
-     -1.37,
-     -6.79,
-     218.09,
-     304.71
-    ]
    },
    {
     "tipo": "texto",
@@ -1059,23 +997,6 @@
     "fixo": true
    },
    {
-    "tipo": "imagem",
-    "arquivo": "fundos/papel_fita.png",
-    "mancha": [
-     11.0,
-     48.0,
-     111.0
-    ],
-    "fixo": true,
-    "d": "papel com fita",
-    "box": [
-     -2.6,
-     16.37,
-     238.57,
-     358.67
-    ]
-   },
-   {
     "tipo": "texto",
     "box": [
      15.0,
@@ -1168,23 +1089,6 @@
     "d": "fundo",
     "camada": "fundo",
     "fixo": true
-   },
-   {
-    "tipo": "imagem",
-    "arquivo": "fundos/papel_fita.png",
-    "mancha": [
-     50.0,
-     30.0,
-     160.0
-    ],
-    "fixo": true,
-    "d": "papel com fita",
-    "box": [
-     35.04,
-     -4.8,
-     300.33,
-     371.74
-    ]
    },
    {
     "tipo": "texto",

@@ -35,3 +35,7 @@
 - Imagens dos personagens, ambientes, desenhos de produção, cartelas e planilhas: pastas vazias para o conector.
 - Estilo Anotacao (Gladly Mailed 20/22) para as frases-rascunho: corpo sem medida — confirmar.
 - 03/12 — Fundos dos layouts vieram pelo chat em ~170 ppi (compressão). Para a gráfica: originais em 300 ppi (Drive ou Empacotar .zip).
+- 03/12 — Ambientes: o doc repete os mesmos PDFs (ref. arquitetônicas, locação, props, dressing) nos 6 ambientes → entraram UMA vez. Confirmar.
+- 03/12 — Maquiagem da Mascarada: entrou a frase da prancha ("Mascarada não tem maquiagem…") como página. Confirmar se fica.
+- 03/12 — Moritz não tem prancha de props de figurino no PDF → sem página de props. Confirmar.
+- 03/12 — Ficha catalográfica (no doc) não entrou no Caderno de Arte — é do livro todo? Confirmar.
