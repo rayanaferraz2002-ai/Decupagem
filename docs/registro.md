@@ -97,3 +97,11 @@
 - Margens no modelos.yaml: topo 21,1 / base 22,8 / interna 24,9 — medidas da caixa de texto da página de texto do TdS (p. 157); externa 15. Agora entram como guias de margem no IDML.
 - 03/12 — Arquivo em branco passa a levar SÓ O TEXTO corrido (conceito_arte pp.142–143, figurino 144–145, quadros = margens, encadeados) + 4 pp livres.
 - 03/12 — Arquivo novo só com os TEXTOS dos modelos (so_texto: sem cores/fundos/imagens; textos em Black; rótulo L01–L14 na camada Direcionais) → saida/Melchior_Modelos_Texto.zip.
+
+## 03/12 — doc "TODOS OS TEXTOS" (Google Doc 1X4Z…, renomeado) → cadernos/arte/textos/_todos_os_textos_doc.md (export intocado)
+- Estrutura: Ficha catalográfica · Capa (2 folhas) · Conceito Arte Geral (divisão + texto) · Moodboard · Concept dos Personagens (divisão; Melchior, Moritz, Mascarada) ·
+  Produção de Arte (divisão; tabela Espaço e Ambiente; 5 ambientes: Túmulo de Moritz, Túmulo Desconhecido, 13 Almas, Cruz Alta, Capela das 13 Almas, Jardim do Cemitério —
+  cada um: desenho de produção, ref. arquitetônicas, ref. locação, planta baixa, props, dressing, cartela, memorial) · Figurino (divisão; Conceito de Figurino e Maquiagem; moodboard;
+  por personagem: desenho, cartela, acessórios, props, maquiagem, kit, memorial) · Mapa de Arte · Orçamento · Equipe.
+- Os links de cada ambiente/personagem são OS MESMOS (um PDF por categoria). Acima de 10 MB (não baixa pelo conector): Desenho de produção 19 MB, Desenhos de figurino 13 MB,
+  Cartela cenografia 12 MB, Moodboards figurino 11,7 MB.
