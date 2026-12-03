@@ -1,0 +1,20 @@
+# Arquivo de LAYOUTS para a Rayana desenhar no InDesign: um exemplar de cada modelo de templates/modelos.yaml,
+# com conteúdo real do Melchior. Ela ajusta, devolve o IDML e as medidas voltam para o modelos.yaml.
+# Cabeçalho rosa de cada página (camada Direcionais, não imprime) = nome do modelo.
+caderno: layouts
+primeira_pagina: 2          # par → os modelos de 2 pp abrem em página esquerda
+paginas:
+  - {modelo: abertura, d: "L01 · CAPA DO CADERNO (par de páginas)"}
+  - {modelo: caixa_texto, titulo: "Conceito\rde Arte", texto: conceito_arte, paragrafos: "1"}
+  - {modelo: texto, texto: conceito_arte, paragrafos: "2-5"}
+  - {modelo: abertura_pagina, titulo: "", d: "Imagem de página inteira", imagens: ["imagens/148_moodboard.jpg"]}
+  - {modelo: personagem, titulo: "Melchior", sub: "biotipo", d: "Biotipo", imagens: ["imagens/148_biotipo_1_acervo.jpg", "imagens/148_biotipo_2_teenage_smokers.jpg", "imagens/148_biotipo_3_boxers.jpg"], legenda: "(1) Acervo pessoal (2) Teenage smokers (1994), de Ed Templeton (3) Boxers (2001), de Nicolai Howalt", notas: "Rosto de criança, atividades de adulto\rDoçura e dureza que coexistem"}
+  - {modelo: titulo_imagens, titulo: "Life Style", sobre: "", d: "Life style", imagens: ["imagens/149_lifestyle_3_42nd_street.jpg", "imagens/149_lifestyle_1_teenager_asleep.jpg", "imagens/149_lifestyle_2_pinterest.jpg", "imagens/149_lifestyle_4_caio.jpg"], legenda: "(1) 42nd Street Series (1970-80), de Larry Clark (2) Teenager asleep (1976), de Larry Clark (3) Imagem retiradas do Pinterest (4) Caio (2024), dir. Clar Kowarick e Anita Monteiro", notas: "Introspecção contemplativa\rDinâmicas de amizade adolescente"}
+  - {modelo: titulo_imagens_topo, titulo: "Body Language", sobre: "", d: "Body language", imagens: ["imagens/150_body_1_billy_mann.jpg", "imagens/150_body_2_taste_of_tea.jpg"], legenda: "(1) Billy Mann (1963), de Larry Clark (2) The taste of tea (2004), dir. Katsuhito Ishii", notas: "Corpo aflito, um pouco deprimido\rSe movimenta de forma ansiosa e jovial"}
+  - {modelo: desenho_producao, titulo: "Ambiente 1", d: "Desenho de produção — par de páginas"}
+  - {modelo: moodboard, titulo: "Acessórios", sub: "", d: "Imagem"}
+  - {modelo: elemento, titulo: "Referências", sub: "arquitetônicas", d: "Referência"}
+  - {modelo: cartela, d: "[CORES] Amostras da cartela + código HEX"}
+  - {modelo: tabela, titulo: "Memorial Descritivo", d: "[TABELA] da planilha original"}
+  - {modelo: texto_imagem, texto: conceito_arte, paragrafos: "6-7"}
+  - {modelo: equipe, titulo: "Equipe de Arte", equipe: "Direção de arte\rMaria Pastore e Rosa Albergaria\rFigurino\rMaria Pastore e Rosa Albergaria\rAssistente de arte\rGuilherme Fonseca\rMaquiagem\rDuda Pellegrino"}

@@ -86,3 +86,8 @@
 - Imagens recortadas como nas pranchas (render 300 dpi) ou extraídas cruas → `links/imagens/moritz_*`, `mascarada_*`. Créditos e frases copiados literalmente (inclusive grafias do original).
 - Novo estilo Anotacao/Anotacao-Branca (Gladly Mailed 20/22) — SEM MEDIDA, pendência. Campo `{notas}` em personagem, titulo_imagens, titulo_imagens_topo.
 - Caderno: 45 pp (142–186).
+
+## 03/12 — recomeço estratégico
+- Rayana fez um doc com todo o material e links das imagens; vai desenhar os LAYOUTS no InDesign (fundos no Photoshop, 220×307 mm, 300 ppi).
+- Gerado arquivo de layouts: `cadernos/layouts/plano.yaml` (um exemplar de cada modelo, conteúdo real do Melchior) → `indesign/layouts/Melchior_layouts_rascunho.idml` → `saida/Melchior_Layouts.zip` (IDML + Links + Fontes + LEIA-ME).
+- Próximo: receber o IDML de layouts dela → medir e reescrever `templates/modelos.yaml` → montar o caderno a partir do doc.
