@@ -49,7 +49,8 @@ def paragrafos_do_texto(nome, faixa):
 def resolver():
     paginas, n = [], P["primeira_pagina"]
     for item in P["paginas"]:
-        mod = M["modelos"][item["modelo"]]
+        mod = M["modelos"][item["modelo"]] if item["modelo"] != "branco" else \
+            {"mestre": item.get("mestre", "C-Livre"), "elementos": []}   # página vazia (arquivo em branco)
         qtd = mod.get("paginas", 1)
         if qtd == 2 and n % 2:
             raise SystemExit(f"{item['modelo']} é par de páginas e cairia na p. {n} (ímpar). Ajuste o plano.")

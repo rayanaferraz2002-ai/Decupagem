@@ -91,3 +91,7 @@
 - Rayana fez um doc com todo o material e links das imagens; vai desenhar os LAYOUTS no InDesign (fundos no Photoshop, 220×307 mm, 300 ppi).
 - Gerado arquivo de layouts: `cadernos/layouts/plano.yaml` (um exemplar de cada modelo, conteúdo real do Melchior) → `indesign/layouts/Melchior_layouts_rascunho.idml` → `saida/Melchior_Layouts.zip` (IDML + Links + Fontes + LEIA-ME).
 - Próximo: receber o IDML de layouts dela → medir e reescrever `templates/modelos.yaml` → montar o caderno a partir do doc.
+
+## 03/12 — arquivo em branco
+- Pedido: arquivo vazio com as especificações da ref. → `cadernos/branco/plano.yaml` (20 pp vazias, mestre C-Livre) → `saida/Melchior_Arte_em_branco.zip`.
+- Margens no modelos.yaml: topo 21,1 / base 22,8 / interna 24,9 — medidas da caixa de texto da página de texto do TdS (p. 157); externa 15. Agora entram como guias de margem no IDML.

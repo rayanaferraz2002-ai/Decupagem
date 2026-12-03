@@ -35,6 +35,11 @@ def f(v):
     return f"{v:.4f}".rstrip("0").rstrip(".")
 
 
+_mg = M["margens"]  # facing pages: Left = interna, Right = externa (convenção do InDesign)
+MARG = (f'Top="{f(_mg["topo"] * PT)}" Bottom="{f(_mg["base"] * PT)}" '
+        f'Left="{f(_mg["interna"] * PT)}" Right="{f(_mg["externa"] * PT)}"')
+
+
 # ---------------------------------------------------------------- geometria
 def caminho(x0, y0, x1, y1):
     """Retângulo em coordenadas do spread (pt). Origem do spread: lombada, meio da altura."""
@@ -141,7 +146,7 @@ def mestres():
         for lado, ox in (("esquerda", 0), ("direita", G.W)):
             paginas.append(f'<Page Self="{novo("mp")}" Name="{pre}" GeometricBounds="0 0 {f(H)} {f(W)}" '
                            f'ItemTransform="1 0 0 1 {f(ox * PT - W)} {f(-H / 2)}"><MarginPreference ColumnCount="1" '
-                           'ColumnGutter="12" Top="0" Bottom="0" Left="0" Right="0"/></Page>')
+                           f'ColumnGutter="12" {MARG}/></Page>')
             sang = [-M["pagina"]["sangria"], -M["pagina"]["sangria"], G.W + M["pagina"]["sangria"], G.H + M["pagina"]["sangria"]]
             if lado == "esquerda":
                 sang[2] = G.W  # não invade a outra página
@@ -177,7 +182,7 @@ def spreads():
             ox = 0 if pg["lado"] == "esquerda" else G.W
             paginas.append(f'<Page Self="{novo("p")}" Name="{pg["numero"]}" AppliedMaster="{MESTRE_ID[pg["mestre"]]}" '
                            f'GeometricBounds="0 0 {f(H)} {f(W)}" ItemTransform="1 0 0 1 {f(ox * PT - W)} {f(-H / 2)}">'
-                           '<MarginPreference ColumnCount="1" ColumnGutter="12" Top="0" Bottom="0" Left="0" Right="0"/></Page>')
+                           f'<MarginPreference ColumnCount="1" ColumnGutter="12" {MARG}/></Page>')
             for e in pg["elementos"]:
                 o = 0 if e.get("spread") else ox
                 r = caixa_spread(e["box"], o)
@@ -284,7 +289,7 @@ def preferences():
             f'DocumentBleedOutsideOrRightOffset="{f(S)}" DocumentBleedUniformSize="true" SlugTopOffset="0" '
             'SlugBottomOffset="0" SlugInsideOrLeftOffset="0" SlugRightOrOutsideOffset="0" DocumentSlugUniformSize="true" '
             'PageBinding="LeftToRight" Intent="PrintIntent" ColumnDirection="Horizontal" AllowPageShuffle="true"/>'
-            '<MarginPreference ColumnCount="1" ColumnGutter="12" Top="0" Bottom="0" Left="0" Right="0" '
+            f'<MarginPreference ColumnCount="1" ColumnGutter="12" {MARG} '
             'ColumnDirection="Horizontal"/>'
             '<ViewPreference HorizontalMeasurementUnits="Millimeters" VerticalMeasurementUnits="Millimeters" '
             'TypographicMeasurementUnits="Points" TextSizeMeasurementUnits="Points" RulerOrigin="SpreadOrigin"/>'

@@ -17,9 +17,9 @@ saida:
   imagem_ppi_min: 300
 margens:                 # TdS não usa caixa de texto fixa; o que é constante é a externa
   externa: 15            # MEDIDO: folio, títulos e textos alinham a 15 mm da borda externa
-  topo: null
-  base: null
-  interna: null
+  topo: 21.1             # MEDIDO: caixa de texto da página de texto do TdS (p. 157) — usada como guia de margem
+  base: 22.8             # idem (297 − 274,2)
+  interna: 24.9          # idem
 folio:                   # MEDIDO TdS: Work Sans 14 pt, K100, a 15 mm da borda externa
   estilo: Folio
   y_topo_maiuscula: 281.8   # topo dos algarismos; base em 286,8
