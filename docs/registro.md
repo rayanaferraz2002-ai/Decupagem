@@ -105,3 +105,4 @@
   por personagem: desenho, cartela, acessórios, props, maquiagem, kit, memorial) · Mapa de Arte · Orçamento · Equipe.
 - Os links de cada ambiente/personagem são OS MESMOS (um PDF por categoria). Acima de 10 MB (não baixa pelo conector): Desenho de produção 19 MB, Desenhos de figurino 13 MB,
   Cartela cenografia 12 MB, Moodboards figurino 11,7 MB.
+- 03/12 — Rascunhos (SUGESTÃO, não medida) dos 12 layouts → saida/layouts_rascunhos.png (ferramentas/rascunhos_layouts.py).
