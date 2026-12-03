@@ -38,3 +38,9 @@ Leitura do moodboard (referência visual; não são valores de modelo, nada entr
 - 02/12 — Títulos em caixa baixa com iniciais maiúsculas (preposições/artigos minúsculos), pedido da Rayana; subtítulos seguem minúsculos.
 - 03/12 — O verde dos subcapítulos saiu nos layouts dela (L02 usa fundo de concreto claro): sigo os layouts dela; mestres B-Mundo
   ficam cobertos pelos fundos. Confirmar com a Rayana se o verde volta em algum lugar.
+
+## 03/12 — respostas da Rayana ("ok, pula, troco, aprovado")
+- Desenho de produção: um único par de páginas antes dos ambientes (não repetir por ambiente).
+- Ambiente sem material (planta do Túmulo desconhecido e do Jardim; cartela/memorial da Cruz Alta): **pular** a página.
+- Imagens compactadas < 300 ppi: ela troca pelos originais na arte final.
+- Etapa 0 aprovada.

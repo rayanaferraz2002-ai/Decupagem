@@ -179,3 +179,4 @@
 
 ## 03/12 — Novo briefing em etapas (0–5). Etapa 0 = acesso → `docs/etapa0_acesso.md`.
 - 03/12: recebidos 6 PDFs compactados (desenho de produção, plantas, dressing, cartela cenografia, moodboard e desenhos de figurino) → materiais/compactados/ (mapa em docs/etapa0_acesso.md).
+- 03/12: Etapa 0 aprovada; Etapa 1 (padrão) → docs/etapa1_padrao.md.
