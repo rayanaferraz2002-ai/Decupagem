@@ -3,257 +3,320 @@
   {
    "n": 1,
    "nota": "Capa do livro",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": null
   },
   {
    "n": 2,
    "nota": "S1 Ficha catalográfica",
-   "fundo_da_pagina_dela": 154
+   "fundo_da_pagina_dela": 146,
+   "mestre": "A-Claro"
   },
   {
    "n": 3,
    "nota": "S2 Formandos",
-   "fundo_da_pagina_dela": 155
+   "fundo_da_pagina_dela": 149,
+   "mestre": "B-Mundo"
   },
   {
    "n": 4,
    "nota": "Equipe",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
   },
   {
    "n": 5,
    "nota": "Índice",
-   "fundo_da_pagina_dela": 199
+   "fundo_da_pagina_dela": 151,
+   "mestre": "A-Claro"
   },
   {
    "n": 6,
    "nota": "Capa do caderno",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
   },
   {
    "n": 7,
    "nota": "Crédito",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
   },
   {
    "n": 8,
    "nota": "S1 Apresentação",
-   "fundo_da_pagina_dela": 208
+   "fundo_da_pagina_dela": 152,
+   "mestre": "A-Claro"
   },
   {
    "n": 9,
    "nota": "S1 Justificativa",
-   "fundo_da_pagina_dela": 209
+   "fundo_da_pagina_dela": 153,
+   "mestre": "B-Mundo"
   },
   {
    "n": 10,
    "nota": "Justificativa (cont.)",
-   "fundo_da_pagina_dela": 216
+   "fundo_da_pagina_dela": 154,
+   "mestre": "A-Claro"
   },
   {
    "n": 11,
    "nota": "S1 Objetivos",
-   "fundo_da_pagina_dela": 217
+   "fundo_da_pagina_dela": 155,
+   "mestre": "A-Claro"
   },
   {
    "n": 12,
    "nota": "S2 Público-alvo",
-   "fundo_da_pagina_dela": 176
+   "fundo_da_pagina_dela": 156,
+   "mestre": "A-Claro"
   },
   {
    "n": 13,
    "nota": "S2 Características",
-   "fundo_da_pagina_dela": 177
+   "fundo_da_pagina_dela": 157,
+   "mestre": "B-Mundo"
   },
   {
    "n": 14,
-   "nota": "S2 Logline",
-   "fundo_da_pagina_dela": 194
+   "nota": "S2 Logline (título na fita)",
+   "fundo_da_pagina_dela": 158,
+   "mestre": "A-Claro"
   },
   {
    "n": 15,
    "nota": "S2 Storyline",
-   "fundo_da_pagina_dela": 195
+   "fundo_da_pagina_dela": 159,
+   "mestre": "A-Claro"
   },
   {
    "n": 16,
    "nota": "S2 Sinopse",
-   "fundo_da_pagina_dela": 150
+   "fundo_da_pagina_dela": 160,
+   "mestre": "A-Claro"
   },
   {
    "n": 17,
    "nota": "S1 Argumento",
-   "fundo_da_pagina_dela": 151
+   "fundo_da_pagina_dela": 163,
+   "mestre": "A-Claro"
   },
   {
    "n": 18,
    "nota": "Argumento (cont.)",
-   "fundo_da_pagina_dela": 154
+   "fundo_da_pagina_dela": 166,
+   "mestre": "A-Claro"
   },
   {
    "n": 19,
    "nota": "PENDENTE Roteiro dramático",
-   "fundo_da_pagina_dela": 155
+   "fundo_da_pagina_dela": 165,
+   "mestre": "A-Claro"
   },
   {
    "n": 20,
    "nota": "Prancha Roteiro decupado",
-   "fundo_da_pagina_dela": 198
+   "fundo_da_pagina_dela": 170,
+   "mestre": "A-Claro"
   },
   {
    "n": 21,
    "nota": "Roteiro decupado (cont.)",
-   "fundo_da_pagina_dela": 199
+   "fundo_da_pagina_dela": 167,
+   "mestre": "A-Claro"
   },
   {
    "n": 22,
    "nota": "Roteiro decupado (cont.)",
-   "fundo_da_pagina_dela": 182
+   "fundo_da_pagina_dela": 172,
+   "mestre": "A-Claro"
   },
   {
    "n": 23,
    "nota": "Roteiro decupado (cont.)",
-   "fundo_da_pagina_dela": 183
+   "fundo_da_pagina_dela": 169,
+   "mestre": "A-Claro"
   },
   {
    "n": 24,
    "nota": "Roteiro decupado (cont.)",
-   "fundo_da_pagina_dela": 208
+   "fundo_da_pagina_dela": 174,
+   "mestre": "A-Claro"
   },
   {
    "n": 25,
    "nota": "Roteiro decupado (cont.)",
-   "fundo_da_pagina_dela": 209
+   "fundo_da_pagina_dela": 171,
+   "mestre": "A-Claro"
   },
   {
    "n": 26,
    "nota": "Roteiro decupado (cont.)",
-   "fundo_da_pagina_dela": 216
+   "fundo_da_pagina_dela": 176,
+   "mestre": "A-Claro"
   },
   {
    "n": 27,
    "nota": "Roteiro decupado (cont.)",
-   "fundo_da_pagina_dela": 217
+   "fundo_da_pagina_dela": 173,
+   "mestre": "A-Claro"
   },
   {
    "n": 28,
    "nota": "Roteiro decupado (cont.)",
-   "fundo_da_pagina_dela": 176
+   "fundo_da_pagina_dela": 178,
+   "mestre": "A-Claro"
   },
   {
    "n": 29,
    "nota": "S1 Perfil de personagens",
-   "fundo_da_pagina_dela": 177
+   "fundo_da_pagina_dela": 177,
+   "mestre": "A-Claro"
   },
   {
    "n": 30,
-   "nota": "Perfil de personagens (cont.)",
-   "fundo_da_pagina_dela": 194
+   "nota": "Perfil MELHIOR (16) (cont.)",
+   "fundo_da_pagina_dela": 182,
+   "mestre": "A-Claro"
   },
   {
    "n": 31,
-   "nota": "Perfil de personagens (cont.)",
-   "fundo_da_pagina_dela": 195
+   "nota": "Perfil MORITZ (16) - Coadju",
+   "fundo_da_pagina_dela": 179,
+   "mestre": "A-Claro"
   },
   {
    "n": 32,
-   "nota": "Perfil de personagens (cont.)",
-   "fundo_da_pagina_dela": 150
+   "nota": "Perfil MASCARADA - Coadjuva",
+   "fundo_da_pagina_dela": 184,
+   "mestre": "A-Claro"
   },
   {
    "n": 33,
    "nota": "Prancha Análise de roteiro",
-   "fundo_da_pagina_dela": 151
+   "fundo_da_pagina_dela": 181,
+   "mestre": "A-Claro"
   },
   {
    "n": 34,
    "nota": "Análise de roteiro (cont.)",
-   "fundo_da_pagina_dela": 154
+   "fundo_da_pagina_dela": 186,
+   "mestre": "A-Claro"
   },
   {
    "n": 35,
    "nota": "Análise de roteiro (cont.)",
-   "fundo_da_pagina_dela": 155
+   "fundo_da_pagina_dela": 183,
+   "mestre": "A-Claro"
   },
   {
    "n": 36,
    "nota": "Análise de roteiro (cont.)",
-   "fundo_da_pagina_dela": 198
+   "fundo_da_pagina_dela": 188,
+   "mestre": "A-Claro"
   },
   {
    "n": 37,
    "nota": "Análise de roteiro (cont.)",
-   "fundo_da_pagina_dela": 199
+   "fundo_da_pagina_dela": 185,
+   "mestre": "A-Claro"
   },
   {
    "n": 38,
    "nota": "Análise de roteiro (cont.)",
-   "fundo_da_pagina_dela": 182
+   "fundo_da_pagina_dela": 192,
+   "mestre": "A-Claro"
   },
   {
    "n": 39,
    "nota": "S1 Conceito de direção",
-   "fundo_da_pagina_dela": 183
+   "fundo_da_pagina_dela": 187,
+   "mestre": "A-Claro"
   },
   {
    "n": 40,
    "nota": "Conceito de direção (cont.)",
-   "fundo_da_pagina_dela": 208
+   "fundo_da_pagina_dela": 194,
+   "mestre": "A-Claro"
   },
   {
    "n": 41,
-   "nota": "PENDENTE Moodboard da direção",
-   "fundo_da_pagina_dela": 209
+   "nota": "Conceito de direção (cont.)",
+   "fundo_da_pagina_dela": 191,
+   "mestre": "A-Claro"
   },
   {
    "n": 42,
-   "nota": "Prancha Gráfico emocional",
-   "fundo_da_pagina_dela": 216
+   "nota": "PENDENTE Moodboard da direção",
+   "fundo_da_pagina_dela": 196,
+   "mestre": "A-Claro"
   },
   {
    "n": 43,
-   "nota": "Tabela deitada Storyboard",
-   "fundo_da_pagina_dela": null
+   "nota": "Prancha Gráfico emocional",
+   "fundo_da_pagina_dela": 195,
+   "mestre": "A-Claro"
   },
   {
    "n": 44,
    "nota": "Tabela deitada Storyboard",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 45,
    "nota": "Tabela deitada Storyboard",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 46,
    "nota": "Tabela deitada Storyboard",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 47,
    "nota": "Tabela deitada Storyboard",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 48,
    "nota": "Tabela deitada Storyboard",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 49,
    "nota": "Tabela deitada Storyboard",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 50,
    "nota": "Tabela deitada Storyboard",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 51,
+   "nota": "Tabela deitada Storyboard",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
+  },
+  {
+   "n": 52,
    "nota": "Equipe",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
+  },
+  {
+   "n": 53,
+   "nota": "Página em branco (paridade)",
+   "fundo_da_pagina_dela": 197,
+   "mestre": "A-Claro"
   }
  ],
  "medidas": [
@@ -264,102 +327,101 @@
   {
    "pagina": 20,
    "arquivo": "roteiro_decupado_01.png",
-   "ppi_efetivo": 499
+   "ppi_efetivo": 597
   },
   {
    "pagina": 21,
    "arquivo": "roteiro_decupado_02.png",
-   "ppi_efetivo": 395
+   "ppi_efetivo": 435
   },
   {
    "pagina": 22,
    "arquivo": "roteiro_decupado_03.png",
-   "ppi_efetivo": 395
+   "ppi_efetivo": 435
   },
   {
    "pagina": 23,
    "arquivo": "roteiro_decupado_04.png",
-   "ppi_efetivo": 395
+   "ppi_efetivo": 435
   },
   {
    "pagina": 24,
    "arquivo": "roteiro_decupado_05.png",
-   "ppi_efetivo": 395
+   "ppi_efetivo": 435
   },
   {
    "pagina": 25,
    "arquivo": "roteiro_decupado_06.png",
-   "ppi_efetivo": 395
+   "ppi_efetivo": 435
   },
   {
    "pagina": 26,
    "arquivo": "roteiro_decupado_07.png",
-   "ppi_efetivo": 395
+   "ppi_efetivo": 435
   },
   {
    "pagina": 27,
    "arquivo": "roteiro_decupado_08.png",
-   "ppi_efetivo": 395
+   "ppi_efetivo": 435
   },
   {
    "pagina": 28,
    "arquivo": "roteiro_decupado_09.png",
-   "ppi_efetivo": 395
+   "ppi_efetivo": 435
   },
   {
    "pagina": 33,
    "arquivo": "analise_0_capa.jpg",
-   "ppi_efetivo": 320
+   "ppi_efetivo": 383
   },
   {
    "pagina": 34,
    "arquivo": "analise_1.jpg",
-   "ppi_efetivo": 257
+   "ppi_efetivo": 277
   },
   {
    "pagina": 35,
    "arquivo": "analise_2.jpg",
-   "ppi_efetivo": 301
+   "ppi_efetivo": 324
   },
   {
    "pagina": 36,
    "arquivo": "analise_3.jpg",
-   "ppi_efetivo": 269
+   "ppi_efetivo": 290
   },
   {
    "pagina": 37,
    "arquivo": "analise_4.jpg",
-   "ppi_efetivo": 265
+   "ppi_efetivo": 285
   },
   {
    "pagina": 38,
    "arquivo": "analise_5.jpg",
-   "ppi_efetivo": 260
+   "ppi_efetivo": 280
   },
   {
-   "pagina": 42,
+   "pagina": 43,
    "arquivo": "grafico_emocional.jpg",
-   "ppi_efetivo": 288
+   "ppi_efetivo": 310
   },
   {
    "storyboard_corpo_pt": 8.6,
    "escala": 1.568
   },
   {
-   "pagina": 51,
+   "pagina": 52,
    "equipe_ultima_linha_mm": 202.6
   }
  ],
  "avisos": [
-  "p.34: scan da análise com 257 ppi efetivos (mínimo 300)",
-  "p.36: scan da análise com 269 ppi efetivos (mínimo 300)",
-  "p.37: scan da análise com 265 ppi efetivos (mínimo 300)",
-  "p.38: scan da análise com 260 ppi efetivos (mínimo 300)",
-  "p.42: gráfico emocional com 288 ppi efetivos (mínimo 300)"
+  "p.34: scan da análise com 277 ppi efetivos (mínimo 300)",
+  "p.36: scan da análise com 290 ppi efetivos (mínimo 300)",
+  "p.37: scan da análise com 285 ppi efetivos (mínimo 300)",
+  "p.38: scan da análise com 280 ppi efetivos (mínimo 300)"
  ],
- "total": 51,
+ "total": 53,
  "caderno_direcao": [
   6,
-  51
+  53
  ]
 }
