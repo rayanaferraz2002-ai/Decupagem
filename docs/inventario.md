@@ -76,3 +76,14 @@ Scans (análise de roteiro, gráfico emocional) são JPG de celular (0,6–1,4 M
 
 ## Total previsto hoje
 Pré-textuais 6 + Direção ~36 (+ ~20 se roteiros entrarem) + Arte 83 = ~125–145 pp. Os outros 5 cadernos sem material.
+
+## Atualização 04/12 (respostas da Rayana + releitura do doc da Direção)
+- Roteiros entram como imagem; nomes: vale o doc da Direção; formandos com números; baixar o que precisar.
+- O doc "Cópia de Caderno de Direção" (exportado em docx) tem **mais cadernos** depois da Direção:
+  - **Assistência de Direção**: Conceito (5 parágrafos) + links de planilhas (Ordem do dia, Plano de filmagem,
+    Tabela espaço/ambiente, Tabela personagem, Tabela de filmagem);
+  - **Fotografia**: Conceito (7 parágrafos) + 2 links de moodboard; Plantas/Equipe só como título;
+  - Produção, Arte, Som e Montagem: só títulos.
+- Roteiro dramático: **não há PDF próprio**. O único PDF ("V4- decupagem melchior") é o decupado (= doc V4). Fica pendente.
+- Análise de roteiro: 6 scans (capa V7 + págs. 1–5 anotadas), ~1.750 × 2.450 px; faltam os scans _1 e _8 da sequência do CamScanner (conferir).
+- Storyboard: a planilha já tem os desenhos (19 planos); o Canva fica de fora até chegar o arquivo.

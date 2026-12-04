@@ -241,3 +241,9 @@
 - Seções curtas: lógica do Todos os Sons → modelos S1 Seção / S2 Seção curta (propostos) em docs/padrao.md.
 - Testes refeitos: S1 Justificativa + M3 continuação + S2 Logline + Equipe Técnica.
 - 04/12: Arte também com texto corrido Regular; Equipe e Subtitulo mantêm itálico.
+
+## 04/12 — Etapa 2 (pré-textuais + Direção), após "aprovado" da Etapa 1
+- Respostas: roteiros como imagem; nomes do doc da Direção; formandos com números; baixar o necessário.
+- Baixados (materiais/direcao/dl, fora do git): docx da Direção, Perfil, Ficha, Formandos; PDF do roteiro decupado;
+  PDF da planilha Storyboard; 6 scans da análise; gráfico emocional.
+- Gerador: indesign/aprovado/livro.py (motor) + direcao.py (plano) + extrair_direcao.py (texto → cadernos/direcao/conteudo.json).

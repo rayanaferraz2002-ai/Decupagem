@@ -196,3 +196,7 @@ Seções muito curtas (Logline, Storyline) ficam sozinhas na página, num bloco 
 | 04/12 | Gladly Mailed ativa no InDesign | — |
 | 04/12 | Caderno de Arte também passa o texto corrido para **Regular** (livro uniforme) | Arte (pp. 144–146, 189–190…) |
 | 04/12 | Equipe (função/nome) e Subtitulo **continuam em itálico** | livro inteiro |
+| 04/12 | Roteiros entram no livro **como imagem** (página do PDF/scan inteira, sem recorte do conteúdo) | todos os cadernos |
+| 04/12 | Divergência de nomes entre docs: vale o **doc do caderno** (1ª opção do inventário: doc da Direção) | livro inteiro |
+| 04/12 | Formandos saem **com os números** (como no TdS) | pré-textuais |
+| 04/12 | Pode baixar do Drive o que for necessário (fora do git) | — |
