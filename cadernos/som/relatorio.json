@@ -1,0 +1,50 @@
+{
+ "paginas": [
+  {
+   "n": 134,
+   "nota": "Capa do caderno",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 135,
+   "nota": "Crédito",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 136,
+   "nota": "S1 Conceito de som",
+   "fundo_da_pagina_dela": 208
+  },
+  {
+   "n": 137,
+   "nota": "Conceito de som (cont.)",
+   "fundo_da_pagina_dela": 209
+  },
+  {
+   "n": 138,
+   "nota": "Equipe",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 139,
+   "nota": "Página em branco (paridade)",
+   "fundo_da_pagina_dela": 217
+  }
+ ],
+ "medidas": [
+  {
+   "capa_corpo": 129,
+   "capa_entrelinha": 90
+  },
+  {
+   "pagina": 138,
+   "equipe_ultima_linha_mm": 184.2
+  }
+ ],
+ "avisos": [],
+ "caderno": [
+  134,
+  139
+ ],
+ "total_livro": 139
+}
