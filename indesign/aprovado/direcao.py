@@ -37,9 +37,9 @@ PAGS = []
 
 
 def nova(sem_fundo=False, mestre="C-Livre", nota="", tipo="normal"):
-    """tipo: normal (fundo dela) | tabela (só a mestre A, como as tabelas dela) ; sem_fundo: C-Livre branca."""
+    """tipo: normal (fundo dela, sem pinceladas sobre o texto) | imagem (qualquer fundo dela) | tabela (só a mestre A, como as tabelas dela) ; sem_fundo: C-Livre branca."""
     n = len(PAGS) + 1
-    if n > 200:
+    if n > 400:
         raise SystemExit(f"páginas demais (laço?) — última nota: {PAGS[-1]['nota']}")
     pg = {"n": n, "mestre": mestre, "doadora": None, "itens": [], "xml": [], "nota": nota}
     if mestre is None or sem_fundo:
@@ -47,7 +47,7 @@ def nova(sem_fundo=False, mestre="C-Livre", nota="", tipo="normal"):
     elif tipo == "tabela":
         pg.update(mestre="A-Claro", dela=None)
     else:
-        d = FUNDOS.proxima(n)
+        d = FUNDOS.proxima(n, texto=(tipo != "imagem"))
         pg.update(mestre=D.DELA[d]["mestre"], dela=d)
         pg["xml"] += D.fundos_xml(d, X)
     PAGS.append(pg)
@@ -137,8 +137,9 @@ def corrido(pg, caixa1, paras, rotulo, arte=True, j0=0):
         p, (cs, zona) = pags[-1], specs[-1]
         y_fim = max(l[-1]["base"] for c, l in zip(caixas, lin) if l and c in cs)
         x0, x1 = L.mancha(p["n"])
-        if zona is None and cs[-1][3] - y_fim >= ZONA_MIN:
-            direcional(p, [x0 + 20, y_fim + 12, x1 - 20, cs[-1][3]], MSG_ZONA)
+        fundo_util = L.PE if len(pags) == 1 else L.PE_M3
+        if zona is None and fundo_util - y_fim >= ZONA_MIN:
+            direcional(p, [x0 + 20, y_fim + 12, x1 - 20, fundo_util], MSG_ZONA)
     return pags
 
 
@@ -266,12 +267,12 @@ def imagem_papel(pg, area, arq, rotulo):
 
 def secao_imagens(titulo, arquivos, rotulo):
     """Prancha: título S1 + 1ª imagem abaixo; as demais uma por página. Cada imagem sobre papel + fita (desdobra)."""
-    pg = nova(nota=f"Prancha {titulo}")
+    pg = nova(tipo="imagem", nota=f"Prancha {titulo}")
     y = titulo_s1(pg, titulo)
     x0, x1 = L.mancha(pg["n"])
     imagem_papel(pg, [x0 + 6, y + 14, x1 - 6, Y_PAPEL_MAX], arquivos[0], rotulo)
     for a in arquivos[1:]:
-        p = nova(nota=f"{titulo} (cont.)")
+        p = nova(tipo="imagem", nota=f"{titulo} (cont.)")
         x0, x1 = L.mancha(p["n"])
         imagem_papel(p, [x0 + 6, Y_PAPEL_MIN, x1 - 6, Y_PAPEL_MAX], a, rotulo)
 

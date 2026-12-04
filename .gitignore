@@ -20,3 +20,8 @@ saida/Melchior_Producao*
 indesign/producao/
 materiais/som/
 materiais/montagem/
+
+# livro inteiro (contém a agenda da Produção) e Montagem (formulário com e-mail pessoal)
+saida/Melchior_Livro*
+saida/Melchior_Montagem*
+indesign/montagem/

@@ -1,0 +1,69 @@
+{
+ "total": 236,
+ "multiplo_de_4": true,
+ "cadernos": [
+  {
+   "caderno": "Pré-textuais + Direção",
+   "paginas": [
+    1,
+    53
+   ]
+  },
+  {
+   "caderno": "Assistência de Direção",
+   "paginas": [
+    54,
+    73
+   ]
+  },
+  {
+   "caderno": "Fotografia",
+   "paginas": [
+    74,
+    81
+   ]
+  },
+  {
+   "caderno": "Produção",
+   "paginas": [
+    82,
+    137
+   ]
+  },
+  {
+   "caderno": "Arte (PDF aprovado dela)",
+   "paginas": [
+    138,
+    220
+   ]
+  },
+  {
+   "caderno": "Página em branco (paridade antes do Som)",
+   "paginas": [
+    221,
+    221
+   ]
+  },
+  {
+   "caderno": "Som",
+   "paginas": [
+    222,
+    227
+   ]
+  },
+  {
+   "caderno": "Montagem",
+   "paginas": [
+    228,
+    233
+   ]
+  },
+  {
+   "caderno": "Páginas finais em branco (múltiplo de 4)",
+   "paginas": [
+    234,
+    236
+   ]
+  }
+ ]
+}

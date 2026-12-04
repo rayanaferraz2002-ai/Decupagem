@@ -1,0 +1,57 @@
+{
+ "paginas": [
+  {
+   "n": 228,
+   "nota": "Capa do caderno",
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
+  },
+  {
+   "n": 229,
+   "nota": "Crédito",
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
+  },
+  {
+   "n": 230,
+   "nota": "S1 Conceito de montagem",
+   "fundo_da_pagina_dela": 146,
+   "mestre": "A-Claro"
+  },
+  {
+   "n": 231,
+   "nota": "Conceito de montagem (cont.)",
+   "fundo_da_pagina_dela": 151,
+   "mestre": "A-Claro"
+  },
+  {
+   "n": 232,
+   "nota": "Tabela Formulário de montagem",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
+  },
+  {
+   "n": 233,
+   "nota": "Tabela Formulário de montagem (cont.)",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
+  }
+ ],
+ "medidas": [
+  {
+   "capa_corpo": 86,
+   "capa_entrelinha": 60
+  },
+  {
+   "tabela": "Formulário de montagem",
+   "corpo_pt": 18.5,
+   "giro": false
+  }
+ ],
+ "avisos": [],
+ "caderno": [
+  228,
+  233
+ ],
+ "total_livro": 233
+}

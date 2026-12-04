@@ -133,7 +133,7 @@ if len(reais) % 2:      # §12 "páginas novas sempre em pares"
     reais = [p for p in PAGS if not p.get("fantasma")]
 L.previa(reais, RAIZ / "saida/Melchior_Producao_previa.pdf", AVISOS)
 X.gravar(reais, RAIZ / "saida/Melchior_Producao.idml", {"Texto": {"FontStyle": "Regular", "PointSize": "14", "Leading": "16.33"}})
-rel = {"paginas": [{"n": p["n"], "nota": p["nota"], "fundo_da_pagina_dela": p["doadora"]} for p in reais],
+rel = {"paginas": [{"n": p["n"], "nota": p["nota"], "fundo_da_pagina_dela": p.get("dela") or p["doadora"], "mestre": p["mestre"]} for p in reais],
        "medidas": REL, "avisos": AVISOS, "caderno": [reais[0]["n"], reais[-1]["n"]], "total_livro": reais[-1]["n"]}
 (RAIZ / "cadernos/producao/relatorio.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"Produção {reais[0]['n']}–{reais[-1]['n']} ({len(reais)} pp.)")

@@ -30,6 +30,7 @@ WPX, HPX = round(210 * PX), round(297 * PX)
 
 FUNDO = {"Fundo 1.png", "Fundo 4.png", "Fundo 5.png", "Fundo 6.png", "Fundo - destaque.png", "Fundo - verde.png",
          "concreto_liso.jpg", "papel_bolinhas.jpg"}
+PINCEL = {"Fundo - destaque.png", "Fundo 1.png"}   # pinceladas/arte de canto: só em página de imagem
 TIPO = {"Papel 3.png": "papel", "fita.png": "fita", "papel_fita_ciano.png": "ciano"}
 
 # receitas de papel + fita (páginas dela, papel a 91°, inteiro dentro da página); a ordem alterna a posição da fita
@@ -111,12 +112,15 @@ class Fundos:
         self.pos = {"E": inicio, "D": inicio}
         self.ult = None
 
-    def proxima(self, n):
+    def proxima(self, n, texto=True):
+        """texto=True: pula as páginas dela com pinceladas de canto (destaque, Fundo 1), que cobririam o texto."""
         s = lado(n)
         seq = SEQ[s]
         for _ in range(len(seq)):
             d = seq[self.pos[s] % len(seq)]
             self.pos[s] += 1
+            if texto and any(e["nome"] in PINCEL for e in DELA[d]["els"] if e["tipo"] == "fundo"):
+                continue
             if assinatura(d) != self.ult:
                 self.ult = assinatura(d)
                 return d

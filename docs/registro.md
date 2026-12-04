@@ -285,3 +285,9 @@
 - Estudo do IDML/PDF aprovado (pp. 142–224): mestres A/B/C por página, 15 tipos de fundo, rotações, pilhas, páginas só com a mestre; Papel 3 + fita em 15 páginas (posições da fita medidas). Regras em padrao.md §12; código `indesign/aprovado/desdobra.py`.
 - Achado: os cadernos estavam todos na mestre C-Livre (sem a base papel.jpg da A-Claro); agora cada página leva a mestre e os fundos de uma página dela.
 - Direção refeita: pp. 6–53 (48 pp.); prévia `saida/Melchior_Direcao_previa.pdf`, IDML `saida/Melchior_Direcao.idml`. Aguardando aprovação; os outros cadernos só depois.
+- Rayana: "já está aprovado, pode seguir" (Direção → main) e "faça isso em todos e está aprovado. crie o arquivo".
+- Regra nova: página de texto não recebe Fundo - destaque/Fundo 1 (pincelada sobre o texto, p.57).
+- Refeitos com o desdobramento: Direção 6–53, Assistência 54–73, Fotografia 74–81, Produção 82–137 (+2 pp.: zonas de elemento no Conceito).
+- Arte (PDF aprovado dela, inteiro) entra em 138–220 (no InDesign: iniciar numeração em 138); 221 = paridade.
+- Som 222–227. Montagem montada (doc + formulário): 228–233; crédito "por Miguel Oliveira" (autor do doc).
+- Livro: `saida/Melchior_Livro_previa.pdf`, 236 pp. (múltiplo de 4; 234–236 em branco), mapa em `cadernos/livro.json`. Fora do git (agenda da Produção; e-mail no formulário da Montagem).

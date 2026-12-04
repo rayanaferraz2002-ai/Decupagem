@@ -1,104 +1,124 @@
 {
  "paginas": [
   {
-   "n": 52,
-   "nota": "Capa do caderno",
-   "fundo_da_pagina_dela": null
-  },
-  {
-   "n": 53,
-   "nota": "Crédito",
-   "fundo_da_pagina_dela": null
-  },
-  {
    "n": 54,
-   "nota": "S1 Conceito",
-   "fundo_da_pagina_dela": 182
+   "nota": "Capa do caderno",
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
   },
   {
    "n": 55,
-   "nota": "Conceito (cont.)",
-   "fundo_da_pagina_dela": 183
+   "nota": "Crédito",
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
   },
   {
    "n": 56,
-   "nota": "Tabela deitada Ordem do dia",
-   "fundo_da_pagina_dela": null
+   "nota": "S1 Conceito",
+   "fundo_da_pagina_dela": 146,
+   "mestre": "A-Claro"
   },
   {
    "n": 57,
-   "nota": "Tabela deitada Ordem do dia",
-   "fundo_da_pagina_dela": null
+   "nota": "Conceito (cont.)",
+   "fundo_da_pagina_dela": 151,
+   "mestre": "A-Claro"
   },
   {
    "n": 58,
    "nota": "Tabela deitada Ordem do dia",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 59,
    "nota": "Tabela deitada Ordem do dia",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 60,
    "nota": "Tabela deitada Ordem do dia",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 61,
    "nota": "Tabela deitada Ordem do dia",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 62,
    "nota": "Tabela deitada Ordem do dia",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 63,
    "nota": "Tabela deitada Ordem do dia",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 64,
-   "nota": "Tabela Plano de filmagem",
-   "fundo_da_pagina_dela": 150
+   "nota": "Tabela deitada Ordem do dia",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 65,
-   "nota": "Tabela Plano de filmagem (cont.)",
-   "fundo_da_pagina_dela": 151
+   "nota": "Tabela deitada Ordem do dia",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 66,
-   "nota": "Tabela deitada Tabela de ambiente",
-   "fundo_da_pagina_dela": null
+   "nota": "Tabela Plano de filmagem",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 67,
-   "nota": "Tabela deitada Tabela de personagens",
-   "fundo_da_pagina_dela": null
+   "nota": "Tabela Plano de filmagem (cont.)",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 68,
-   "nota": "Tabela deitada Tabela de filmagem",
-   "fundo_da_pagina_dela": null
+   "nota": "Tabela deitada Tabela de ambiente",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 69,
-   "nota": "Tabela deitada Tabela de filmagem",
-   "fundo_da_pagina_dela": null
+   "nota": "Tabela deitada Tabela de personagens",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 70,
    "nota": "Tabela deitada Tabela de filmagem",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 71,
+   "nota": "Tabela deitada Tabela de filmagem",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
+  },
+  {
+   "n": 72,
+   "nota": "Tabela deitada Tabela de filmagem",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
+  },
+  {
+   "n": 73,
    "nota": "Página em branco (paridade)",
-   "fundo_da_pagina_dela": 183
+   "fundo_da_pagina_dela": 155,
+   "mestre": "A-Claro"
   }
  ],
  "medidas": [
@@ -109,7 +129,8 @@
   {
    "tabela": "Ordem do dia",
    "corpo_pt": 8.5,
-   "giro": true
+   "giro": true,
+   "blocos_de_colunas": 1
   },
   {
    "tabela": "Plano de filmagem",
@@ -119,23 +140,26 @@
   {
    "tabela": "Tabela de ambiente",
    "corpo_pt": 8.5,
-   "giro": true
+   "giro": true,
+   "blocos_de_colunas": 1
   },
   {
    "tabela": "Tabela de personagens",
    "corpo_pt": 11.5,
-   "giro": true
+   "giro": true,
+   "blocos_de_colunas": 1
   },
   {
    "tabela": "Tabela de filmagem",
    "corpo_pt": 10.9,
-   "giro": true
+   "giro": true,
+   "blocos_de_colunas": 1
   }
  ],
  "avisos": [],
  "caderno": [
-  52,
-  71
+  54,
+  73
  ],
- "total_livro": 71
+ "total_livro": 73
 }

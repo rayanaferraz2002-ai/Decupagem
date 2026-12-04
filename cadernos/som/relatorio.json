@@ -1,34 +1,40 @@
 {
  "paginas": [
   {
-   "n": 134,
+   "n": 222,
    "nota": "Capa do caderno",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
   },
   {
-   "n": 135,
+   "n": 223,
    "nota": "Crédito",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
   },
   {
-   "n": 136,
+   "n": 224,
    "nota": "S1 Conceito de som",
-   "fundo_da_pagina_dela": 208
+   "fundo_da_pagina_dela": 146,
+   "mestre": "A-Claro"
   },
   {
-   "n": 137,
+   "n": 225,
    "nota": "Conceito de som (cont.)",
-   "fundo_da_pagina_dela": 209
+   "fundo_da_pagina_dela": 151,
+   "mestre": "A-Claro"
   },
   {
-   "n": 138,
+   "n": 226,
    "nota": "Equipe",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
   },
   {
-   "n": 139,
+   "n": 227,
    "nota": "Página em branco (paridade)",
-   "fundo_da_pagina_dela": 217
+   "fundo_da_pagina_dela": 155,
+   "mestre": "A-Claro"
   }
  ],
  "medidas": [
@@ -37,14 +43,14 @@
    "capa_entrelinha": 90
   },
   {
-   "pagina": 138,
+   "pagina": 226,
    "equipe_ultima_linha_mm": 184.2
   }
  ],
  "avisos": [],
  "caderno": [
-  134,
-  139
+  222,
+  227
  ],
- "total_livro": 139
+ "total_livro": 227
 }
