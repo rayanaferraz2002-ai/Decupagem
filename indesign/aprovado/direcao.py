@@ -16,6 +16,7 @@ from PIL import Image
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import livro as L  # noqa: E402
+import desdobra as D  # noqa: E402
 
 RAIZ = L.RAIZ
 MM = L.MM
@@ -27,18 +28,28 @@ C = json.loads((RAIZ / "cadernos/direcao/conteudo.json").read_text(encoding="utf
 X = L.Idml(LINKS_URI)
 AVISOS, REL = [], []
 
-# fundos dela por spread (E, D), em ciclo; vizinhos nunca iguais no mesmo sentido (padrao.md §6)
-DOADORES = [(150, 151), (154, 155), (198, 199), (182, 183), (208, 209), (216, 217), (176, 177), (194, 195)]
+# desdobramento do Arte (desdobra.py, padrao.md §12 de 04/12): mestre + fundos de uma página dela do mesmo lado,
+# na sequência dela (pilhas, rotações e páginas só com a mestre incluídas), sem repetir a vizinha
+FUNDOS = D.Fundos()
+PAPEIS = D.Papeis()
 
 PAGS = []
 
 
-def nova(sem_fundo=False, mestre="C-Livre", nota=""):
+def nova(sem_fundo=False, mestre="C-Livre", nota="", tipo="normal"):
+    """tipo: normal (fundo dela) | tabela (só a mestre A, como as tabelas dela) ; sem_fundo: C-Livre branca."""
     n = len(PAGS) + 1
     if n > 200:
         raise SystemExit(f"páginas demais (laço?) — última nota: {PAGS[-1]['nota']}")
-    d = None if (sem_fundo or n == 1) else DOADORES[(n // 2) % len(DOADORES)][0 if n % 2 == 0 else 1]
-    pg = {"n": n, "mestre": mestre, "doadora": d, "itens": [], "xml": [], "nota": nota}
+    pg = {"n": n, "mestre": mestre, "doadora": None, "itens": [], "xml": [], "nota": nota}
+    if mestre is None or sem_fundo:
+        pass
+    elif tipo == "tabela":
+        pg.update(mestre="A-Claro", dela=None)
+    else:
+        d = FUNDOS.proxima(n)
+        pg.update(mestre=D.DELA[d]["mestre"], dela=d)
+        pg["xml"] += D.fundos_xml(d, X)
     PAGS.append(pg)
     return pg
 
@@ -61,27 +72,73 @@ def direcional(pg, caixa, msg):
     pg["xml"].append(X.quadro_texto(X.caixa_pt(pg["n"], caixa), sid, camada="Direcionais"))
 
 
-def corrido(pg, caixa1, paras, rotulo):
-    """Texto encadeado: 1ª caixa na página dada; o resto em páginas M3 novas (mancha, 21,1–253,0)."""
-    caixas, pags = [caixa1], [pg]
+# Todos os Sons (Direção, pp. 39–47): o texto corre na mancha e, a cada duas páginas, estreita a coluna no pé
+# da página para abrir espaço a um elemento artístico (lado externo); na última página, o espaço que sobra
+# vira área de elemento (como a p. 43). A área fica marcada na camada Direcionais: a Rayana põe a arte.
+ZONA_L, ZONA_GAP, ZONA_Y, ZONA_MIN = 78.0, 6.0, 150.0, 70.0
+MSG_ZONA = "[ELEMENTO ARTÍSTICO — espaço reservado para a Rayana (modelo Todos os Sons)]"
+
+
+def _caixas_pagina(pg, y0, j, pe):
+    x0, x1 = L.mancha(pg["n"])
+    if j % 2 == 0:
+        return [[x0, y0, x1, pe]], None
+    yz = max(ZONA_Y, y0 + 40)
+    if L.lado(pg["n"]) == "E":
+        zona, estreita = [x0, yz, x0 + ZONA_L, pe], [x0 + ZONA_L + ZONA_GAP, yz, x1, pe]
+    else:
+        zona, estreita = [x1 - ZONA_L, yz, x1, pe], [x0, yz, x1 - ZONA_L - ZONA_GAP, pe]
+    return [[x0, y0, x1, yz - 4], estreita], zona
+
+
+def corrido(pg, caixa1, paras, rotulo, arte=True, j0=0):
+    """Texto encadeado a partir de caixa1 (página dada); continua em páginas novas. Com arte=True, segue o TdS."""
+    pe1 = caixa1[3]
+    specs = [_caixas_pagina(pg, caixa1[1], j0, pe1) if arte else ([caixa1], None)]
+    pags = [pg]
     while True:
+        caixas = [c for cs, _ in specs for c in cs]
         lin, sobra = L.fluxo(paras, caixas)
         if sobra is None:
             break
         np_ = nova(nota=f"{rotulo} (cont.)")
-        x0, x1 = L.mancha(np_["n"])
-        caixas.append([x0, L.TOPO, x1, L.PE_M3])
         pags.append(np_)
-    ult = lin[-1]
-    folga = (caixas[-1][3] - ult[-1]["base"]) if ult else 0
+        k = len(pags) - 1 + j0
+        specs.append(_caixas_pagina(np_, L.TOPO, k, L.PE_M3) if arte else ([[*L.mancha(np_["n"])[:1], L.TOPO, L.mancha(np_["n"])[1], L.PE_M3]], None))
+    caixas = [c for cs, _ in specs for c in cs]
+    # sem linha viúva: a última página fica com pelo menos 6 linhas (a anterior termina um pouco antes)
+    for _ in range(3):
+        n_ult = sum(len(lin[caixas.index(c)]) for c in specs[-1][0])
+        if len(pags) < 2 or n_ult >= 6:
+            break
+        specs[-2][0][-1][3] -= (6 - n_ult) * 16.33 / MM
+        lin, sobra = L.fluxo(paras, caixas)
+        assert sobra is None
+    # descarta caixas finais vazias (página de zona cujo texto acabou acima da zona)
+    ult = max(k for k, l in enumerate(lin) if l)
+    folga = caixas[ult][3] - lin[ult][-1]["base"]
     if folga < 2 * 16.33 / MM:
         AVISOS.append(f"{rotulo}: última caixa com folga de {folga:.1f} mm (InDesign pode compor diferente: conferir excesso)")
     sid = X.story(paras)
-    fids = [X.novo("tf") for _ in caixas]
-    for k, (p, c, l) in enumerate(zip(pags, caixas, lin)):
+    usadas = [(p, c, l) for p, (cs, _) in zip(pags, specs) for c in cs for l in [lin[caixas.index(c)]]][:ult + 1]
+    fids = [X.novo("tf") for _ in usadas]
+    for k, (p, c, l) in enumerate(usadas):
         p["itens"].append({"t": "texto", "caixa": c, "linhas": l})
         p["xml"].append(X.quadro_texto(X.caixa_pt(p["n"], c), sid, prev=fids[k - 1] if k else "n",
                                        prox=fids[k + 1] if k + 1 < len(fids) else "n", fid=fids[k]))
+    if arte:
+        cs, zona = specs[-1]
+        if zona and not lin[caixas.index(cs[-1])]:       # texto acabou acima da zona: a área vira a do espaço livre
+            specs[-1] = (cs[:1], None)
+        for p, (cs, zona) in zip(pags, specs):
+            if zona:
+                direcional(p, zona, MSG_ZONA)
+        # última página sem zona: o espaço livre abaixo do texto vira área de elemento (TdS p. 43)
+        p, (cs, zona) = pags[-1], specs[-1]
+        y_fim = max(l[-1]["base"] for c, l in zip(caixas, lin) if l and c in cs)
+        x0, x1 = L.mancha(p["n"])
+        if zona is None and cs[-1][3] - y_fim >= ZONA_MIN:
+            direcional(p, [x0 + 20, y_fim + 12, x1 - 20, cs[-1][3]], MSG_ZONA)
     return pags
 
 
@@ -122,9 +179,35 @@ def secao_s1(titulo, paras, rotulo=None):
     return corrido(pg, [x0, y, x1, L.PE], paras, rotulo or titulo)
 
 
+CIANO_VEZ = [0]
+
+
+def titulo_ciano(pg, txt):
+    """Título na tira de papel da fita ciano (pp. 167/168 dela: elemento e quadro dela, Titulo-Fino-50 65 pt)."""
+    n_dela, quadro = D.CIANO[L.lado(pg["n"])]
+    pg["ciano"] = n_dela
+    pg["xml"] += D.ciano_xml(n_dela, X)
+    texto(pg, quadro, [L.P("Titulo-Fino-50", txt)], vertical="base")
+
+
+def cabe_ciano(txt):
+    return L.largura(txt, "gm", 65) / MM <= D.CIANO_LARG
+
+
 def secao_s2(titulo, paras):
     pg = nova(nota=f"S2 {titulo}")
     x0, x1 = L.mancha(pg["n"])
+    if cabe_ciano(titulo) and CIANO_VEZ[0] % 2 == 0:      # alterna: um S2 com o título na fita, o seguinte centrado
+        CIANO_VEZ[0] += 1
+        pg["nota"] += " (título na fita)"
+        titulo_ciano(pg, titulo)
+        cx = (x0 + x1) / 2
+        h_txt, _ = L.altura_bloco(paras, L.COL_S2)
+        y = (60 + L.PE) / 2 - h_txt / 2
+        texto(pg, [cx - L.COL_S2 / 2, y, cx + L.COL_S2 / 2, L.PE], paras)
+        return [pg]
+    if cabe_ciano(titulo):
+        CIANO_VEZ[0] += 1
     est, lns = linhas_titulo(titulo, x1 - x0)
     cx = (x0 + x1) / 2
     col = [cx - L.COL_S2 / 2, cx + L.COL_S2 / 2]
@@ -169,16 +252,28 @@ def imagem(pg, caixa, arq, alinha="centro", rotulo=""):
     pg["xml"].append(X.quadro_imagem(rp, arq.name, im.width, im.height, (rp[0], rp[1]), esc))
 
 
+# imagem sobre papel + fita (padrao.md §12, 04/12): o papel não pode cobrir o fólio (mestre) nem passar da página
+Y_PAPEL_MAX = 270.0 - D.MARGEM_PAPEL[3]
+Y_PAPEL_MIN = 12.0 + D.MARGEM_PAPEL[1]
+
+
+def imagem_papel(pg, area, arq, rotulo):
+    im = Image.open(arq)
+    r = L.encaixe(im.width, im.height, area, "centro")
+    PAPEIS.sob(pg, r, X)
+    imagem(pg, r, arq, "centro", rotulo)
+
+
 def secao_imagens(titulo, arquivos, rotulo):
-    """Prancha: título S1 + 1ª imagem inteira abaixo; as demais inteiras na mancha, uma por página."""
+    """Prancha: título S1 + 1ª imagem abaixo; as demais uma por página. Cada imagem sobre papel + fita (desdobra)."""
     pg = nova(nota=f"Prancha {titulo}")
     y = titulo_s1(pg, titulo)
     x0, x1 = L.mancha(pg["n"])
-    imagem(pg, [x0, y, x1, L.PE], arquivos[0], "topo", rotulo)
+    imagem_papel(pg, [x0 + 6, y + 14, x1 - 6, Y_PAPEL_MAX], arquivos[0], rotulo)
     for a in arquivos[1:]:
         p = nova(nota=f"{titulo} (cont.)")
         x0, x1 = L.mancha(p["n"])
-        imagem(p, [x0, L.TOPO, x1, L.PE], a, "centro", rotulo)
+        imagem_papel(p, [x0 + 6, Y_PAPEL_MIN, x1 - 6, Y_PAPEL_MAX], a, rotulo)
 
 
 def pendente(titulo, msg):
@@ -275,7 +370,7 @@ def storyboard(titulo):
         i = 0
         while i < len(blocos):
             if pg is None:
-                pg = nova(sem_fundo=True, nota=f"Tabela deitada {titulo}")
+                pg = nova(tipo="tabela", nota=f"Tabela deitada {titulo}")
                 X0 = L.mancha(pg["n"])[0]
                 primeira = k_img == 0
                 if primeira:     # faixa do título: 40 mm, base junto da tabela (ajuste 3, como a p.175)
@@ -353,8 +448,17 @@ secao("Argumento", [Ptx(p) for p in C["argumento"]])
 pendente("Roteiro dramático", "[ROTEIRO DRAMÁTICO — falta o PDF. No doc: 'olhar no docs nao consegui por aqui ta em pdf'. "
                               "O único PDF de roteiro na pasta é o decupado (V4), que entra na seção seguinte]")
 secao_imagens("Roteiro decupado", roteiro_png(), "roteiro decupado")
-perfil = [L.P("Subtitulo", runs=p["runs"], quebra=k > 0) if p["personagem"] else Ptx(p) for k, p in enumerate(C["perfil"])]
-secao_s1("Perfil de personagens", perfil)
+# Perfil: como no TdS (pp. 38–48), cada personagem abre página nova; o 1º vem logo abaixo do título da seção
+grupos = []
+for p in C["perfil"]:
+    if p["personagem"] or not grupos:
+        grupos.append([])
+    grupos[-1].append(L.P("Subtitulo", runs=p["runs"]) if p["personagem"] else Ptx(p))
+secao_s1("Perfil de personagens", grupos[0], "Perfil " + "".join(t for t, _ in grupos[0][0]["runs"])[:12])
+for g in grupos[1:]:
+    pg = nova(nota="Perfil " + "".join(t for t, _ in g[0]["runs"])[:20])
+    x0, x1 = L.mancha(pg["n"])
+    corrido(pg, [x0, L.TOPO, x1, L.PE], g, "Perfil")
 secao_imagens("Análise de roteiro", analise_png(), "scan da análise")
 secao("Conceito de direção", [Ptx(p) for p in C["conceito"]])
 pendente("Moodboard da direção", "[MOODBOARD — está só no Canva (link no doc). Preciso do arquivo exportado (PNG/PDF)]")
@@ -372,11 +476,11 @@ destino_pdf = RAIZ / "saida/Melchior_Direcao_previa.pdf"
 destino_idml = RAIZ / "saida/Melchior_Direcao.idml"
 L.previa(PAGS, destino_pdf, AVISOS)
 X.gravar(PAGS, destino_idml, {"Texto": {"FontStyle": "Regular", "PointSize": "14", "Leading": "16.33"}})
-rel = {"paginas": [{"n": p["n"], "nota": p["nota"], "fundo_da_pagina_dela": p["doadora"]} for p in PAGS],
+rel = {"paginas": [{"n": p["n"], "nota": p["nota"], "fundo_da_pagina_dela": p.get("dela") or p["doadora"], "mestre": p["mestre"]} for p in PAGS],
        "medidas": REL, "avisos": AVISOS, "total": len(PAGS), "caderno_direcao": [cad[0]["n"], cad[-1]["n"]]}
 (RAIZ / "cadernos/direcao/relatorio.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"{len(PAGS)} páginas; Direção {cad[0]['n']}–{cad[-1]['n']} ({len(cad)} pp.)")
 for p in PAGS:
-    print(p["n"], p["nota"], p["doadora"])
+    print(p["n"], p["nota"], p.get("dela"), p["mestre"])
 for a in AVISOS:
     print("AVISO:", a)

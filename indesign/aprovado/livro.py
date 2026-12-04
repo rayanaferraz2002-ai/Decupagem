@@ -131,11 +131,14 @@ def quebra_linhas(par, larg_pt):
 
 
 def _quebra(par, larg_pt):
-    est = par["est"]
+    return _quebra_pals(_palavras(par), par["est"], larg_pt)
+
+
+def _quebra_pals(pals, est, larg_pt):
     corpo = EST[est][1]
     esp = largura(" ", EST[est][0], corpo)
     linhas, cur, w = [], [], 0
-    for pal in _palavras(par):
+    for pal in pals:
         lw = _larg_pal(pal, est, corpo)
         if cur and w + esp + lw > larg_pt + 0.01:
             linhas.append(cur)
@@ -160,9 +163,13 @@ def fluxo(paras, caixas, vertical="topo"):
         if par["quebra"] and li == 0 and out[ci]:
             ci += 1
             continue
+        larg = (x1 - x0) * MM
         if pi not in cache:
-            cache[pi] = quebra_linhas(par, (x1 - x0) * MM)
-        lns = cache[pi]
+            cache[pi] = (quebra_linhas(par, larg), larg)
+        elif abs(cache[pi][1] - larg) > 0.01:                # parágrafo continua em caixa de outra largura: requebra o resto
+            feitas, resto = cache[pi][0][:li], [p for l in cache[pi][0][li:] for p in l]
+            cache[pi] = (feitas + _quebra_pals(resto, par["est"], larg), larg)
+        lns = cache[pi][0]
         fnt, corpo, lead, _ = EST[par["est"]]
         if out[ci]:
             base = out[ci][-1]["base"] + lead / MM
@@ -197,6 +204,7 @@ def altura_bloco(paras, larg_mm):
 
 # ---------------------------------------------------------------- prévia (PDF)
 PDF_DELA = None
+FUNDO_PG = None     # desdobra.fundo_png, registrado ao importar desdobra
 
 
 def _pdf_dela():
@@ -302,8 +310,13 @@ def previa(paginas, destino, avisos):
     out = pymupdf.open()
     for pg in paginas:
         n = pg["n"]
-        d = pagina_base(pg.get("doadora"))
-        p = d[0]
+        if "dela" in pg and FUNDO_PG:          # desdobramento (desdobra.py): mestre + fundos + papel/fita compostos
+            d = pymupdf.open()
+            p = d.new_page(width=W, height=H)
+            p.insert_image(p.rect, stream=FUNDO_PG(pg))
+        else:
+            d = pagina_base(pg.get("doadora"))
+            p = d[0]
         for it in pg["itens"]:
             if it["t"] == "img":
                 r = it["r"]

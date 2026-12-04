@@ -102,8 +102,8 @@ Elementos colados por cima:
 - **papel_fita_ciano.png**: papel com fita, em página de Moodboard/Props.
 - **latinha.png**: latinha sangrando pelo topo (pp. 151, 165).
 
-Esses elementos ficam a critério da composição dela. **Não acrescento em página nova sem um modelo que
-mostre o mesmo caso.**
+Esses elementos ficam a critério da composição dela. **Regras do desdobramento (04/12): ver §12** (fundos na
+sequência dela, papel + fita sob imagens, título na fita ciano, latinha só no Arte).
 
 ## 7. Tipos de página (modelos) e quando usar
 
@@ -205,3 +205,8 @@ Seções muito curtas (Logline, Storyline) ficam sozinhas na página, num bloco 
 | 04/12 | **Substitui a grade acima**: todo moodboard sai **como os de Arte (pp. 206–207): colagem**, imagens sobrepostas e **sem fundo branco** (sem prints de slide/colagem com fundo branco); papel + fita com "Moodboard" (Titulo-Caixa) na página E como a 206; **todo texto do moodboard em fonte manuscrita** (Anotacao, Gladly Mailed; rótulos 29,2 pt como "Tênis / desgastado") | moodboards de todos os cadernos |
 | 04/12 | **Planilhas como as originais, sem mudar nada** (todas as colunas e linhas); **8 pt é o mínimo**: se nem deitada chega a 8 pt, sai em 8 pt e continua em blocos de colunas (cortes entre colunas), como impressão de planilha larga | todas as tabelas |
 | 04/12 | Material que falta (capa, crédito etc.): **deixar o espaço** com a nota Direcional (camada que não imprime); a Rayana completa depois | livro inteiro |
+| 04/12 | **Desdobramento do Arte** (estudo do IDML aprovado): cada página nova recebe a **mestre + fundos de uma página dela do mesmo lado (E/D), na sequência dela** — A-Claro (papel.jpg) na maioria, B-Mundo (concreto) em parte, fundos sobrepostos com as rotações dela, pilhas de dois fundos e páginas só com a mestre, como ela fez; nunca igual à vizinha. Capa/crédito/moodboard: C-Livre. Tabelas: A-Claro sem fundo extra (como 171/175/178…). Código: `indesign/aprovado/desdobra.py` | todos os cadernos |
+| 04/12 | **Papel + fita (Papel 3 + fita.png) sob as imagens**, "para não deixar a imagem direto no fundo" (Rayana). Receitas = páginas dela (173, 191, 200, 213, 205, 186, 202, 179, 211; fita no canto de baixo, centro de baixo, canto de cima ou sem fita), em rodízio; o papel envolve o conteúdo (margens ~11–15 mm) e a fita vai presa no mesmo ponto do papel, sem mudar de tamanho. **Texto corrido nunca vai sobre papel** | imagens/pranchas de todos os cadernos |
+| 04/12 | **Título na fita ciano** (papel_fita_ciano, pp. 167/168 dela: elemento e quadro dela, Titulo-Fino-50 65 pt) quando o título cabe na tira (≤ 72 mm) e para quebrar a repetição (S2 alternados) | títulos curtos |
+| 04/12 | **Texto no modelo Todos os Sons (Direção, pp. 39–47)**: a cada duas páginas de texto a coluna estreita no pé (zona de 78 mm no lado externo, a partir de y 150) e abre **espaço para elemento artístico**; na última página, o espaço livre (≥ 70 mm) vira área de elemento (TdS p. 43). Áreas marcadas na camada Direcionais: **a Rayana coloca a arte**. Sem linha viúva: a última página tem ≥ 6 linhas. Perfil: cada personagem abre página | textos corridos de todos os cadernos |
+| 04/12 | Latinha **só no Arte** | outros cadernos |
