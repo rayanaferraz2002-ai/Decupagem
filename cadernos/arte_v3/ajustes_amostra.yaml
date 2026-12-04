@@ -1,0 +1,24 @@
+# AMOSTRA DOS 4 AJUSTES (pedido 04/12, arte aprovada) — só para aprovação; NÃO é a entrega.
+com_fundos: true
+ajustes: true
+base_idml: patterns/layouts_rayana_v2/Melchior_Caderno_de_Arte.idml
+prefixo_id: aj
+links_dir: indesign/arte_v3/Links
+correcoes: {"Iorqure": "Iorque", "públiva": "pública", "hitória": "história", "Línquen": "Líquen", "Máscarada": "Mascarada", "Imagem retiradas": "Imagens retiradas", "Protótiipo": "Protótipo"}
+remover: ["Title"]
+links_uri: "file:C:/Users/rodri/Desktop/RENAN/Pasta%20Melchior_Caderno_de_Arte/Links/"
+historias:
+  figurino: {fonte: materiais/textos/todos_os_textos.txt, de: "A proposta visual para o figurino", ate: "MOODBOARD", estilo: Texto}
+paginas:
+  # ajuste 4 — Signo Plástico do Melchior: as 2 que ela usou (p.152) + as 5 que faltavam, inteiras, com legenda
+  - {modelo: M10_signo, titulo: Signo Plástico, fundos: [],
+     imagens: ["arq:indesign/arte/links/imagens/signo_completo/signo_mel_7.png", "arq:indesign/arte/links/imagens/signo_completo/signo_mel_6.png",
+               "arq:indesign/arte/links/imagens/signo_completo/signo_mel_1.png", "arq:indesign/arte/links/imagens/signo_completo/signo_mel_2.png",
+               "arq:indesign/arte/links/imagens/signo_completo/signo_mel_3.png",
+               "arq:indesign/arte/links/imagens/signo_completo/signo_mel_4.png", "arq:indesign/arte/links/imagens/signo_completo/signo_mel_5.png"],
+     por_pagina: [2, 2, 1, 1, 1], sobre_paginas: [null, null, null, Aplicação, Aplicação]}
+  # ajuste 2 — texto corrido 14/16,33 (continua em página do mesmo modelo)
+  - {modelo: M2_divisao_texto, titulo: Figurino, historia: figurino}
+  - {modelo: M3_texto, historia: figurino, continua: true}
+  # ajuste 3 — tabela ≥ 8 pt (girada 90° se precisar)
+  - {modelo: P3, sobre: Túmulo de Moritz, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_cenografia.xlsx, aba: Túmulo Moritz}}

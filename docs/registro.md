@@ -209,3 +209,9 @@
 
 ## 03/12 — "intercale os fundos"
 - Páginas sem fundo de modelo alternam pelo nº da página entre os fundos dela: Fundo 4 → papel (mestre) → papel_bolinhas → Fundo - destaque → Fundo 5; nunca dois iguais seguidos (moodboards alternam concreto_liso+Fundo 6 com o ciclo). Divisões mantêm Divisao 1 / concreto_mao; desenho de produção sem fundo. Substitui os fundos por "mundo" de personagem.
+
+## 04/12 — Ajustes pós-aprovação da arte (amostra para aprovação)
+- Pedido: legendas sobre a imagem; Texto 14/16,33; tabelas ≥ 8 pt (girar 90°); signo com TODAS as imagens.
+- Regras em `templates/modelos.yaml → ajustes_aprovacao`. Amostra: `cadernos/arte_v3/ajustes_amostra.yaml` → `saida/Melchior_Arte_ajustes_amostra.pdf`.
+- Signo: faltavam Melchior 5 (mel_1–5), Moritz 6 (mor_3–8), Mascarada 2 (mas_3–4) → `indesign/arte/links/imagens/signo_completo/`.
+- Aguardando "aprovado".

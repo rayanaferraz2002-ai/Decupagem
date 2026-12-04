@@ -315,3 +315,19 @@ fundos:
     Fundo 6.png: patterns/layouts_rayana_v2/fundos_do_pdf/Fundo 6.png
     Divisao 1.png: patterns/layouts_rayana_v2/fundos_do_pdf/Divisao 1.png
     Fundo - destaque.png: patterns/layouts_rayana_v2/fundos_do_pdf/Fundo - destaque.png
+
+ajustes_aprovacao:        # pedido da cliente 04/12 (arte aprovada; só estes 4 ajustes — sem mudar cores, fontes, grid, composição)
+  estilos:
+    Texto: {corpo: 14, entrelinha: 16.33}   # 12/14 → 14/16,33 (mesma proporção 1,1667)
+  legenda_sobreposta:     # MESMA regra no projeto inteiro
+    estilo: Legenda       # Alegreya Italic 9/10,8 (estilo dela, sem mudança)
+    fundo: Color/Fundo-Claro   # etiqueta na cor de fundo do mestre A-Claro (swatch dela)
+    canto: inferior-esquerdo
+    recuo_mm: 2.0         # da borda da imagem
+    respiro_mm: 1.2       # entre a borda da etiqueta e o texto
+    sem_legenda: "Imagem retirada do Pinterest"
+  tabela:
+    corpo_min_pt: 8
+    escala_max: 1.6       # não ampliar o print além disso
+    deitada_titulo_mm: 40     # faixa do título na página deitada (largura = altura da mancha, 253,1 mm)
+    deitada_tabela_y_mm: 46   # tabela começa 46 mm abaixo da borda do título (na leitura deitada)

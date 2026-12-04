@@ -1,0 +1,152 @@
+{
+ "paginas": [
+  {
+   "n": 160,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "signo_mel_7.png",
+     "ppi_efetivo": 190
+    },
+    {
+     "arquivo": "signo_mel_6.png",
+     "ppi_efetivo": 140
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": [],
+   "corpo_tabela_pt": null,
+   "legendas": [
+    "Imagem retirada do Pinterest",
+    "Imagem retirada do Pinterest"
+   ]
+  },
+  {
+   "n": 161,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "signo_mel_1.png",
+     "ppi_efetivo": 144
+    },
+    {
+     "arquivo": "signo_mel_2.png",
+     "ppi_efetivo": 95
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": [],
+   "corpo_tabela_pt": null,
+   "legendas": [
+    "Imagem retirada do Pinterest",
+    "Imagem retirada do Pinterest"
+   ]
+  },
+  {
+   "n": 162,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "signo_mel_3.png",
+     "ppi_efetivo": 86
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": [],
+   "corpo_tabela_pt": null,
+   "legendas": [
+    "Imagem retirada do Pinterest"
+   ]
+  },
+  {
+   "n": 163,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "signo_mel_4.png",
+     "ppi_efetivo": 47
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": [],
+   "corpo_tabela_pt": null,
+   "legendas": [
+    "Imagem retirada do Pinterest"
+   ]
+  },
+  {
+   "n": 164,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "signo_mel_5.png",
+     "ppi_efetivo": 71
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": [],
+   "corpo_tabela_pt": null,
+   "legendas": [
+    "Imagem retirada do Pinterest"
+   ]
+  },
+  {
+   "n": 165,
+   "final": null,
+   "mestre": "B-Mundo",
+   "imagens": [],
+   "anotacoes_do_pdf": [],
+   "fundos": [
+    "concreto_mao.jpg"
+   ],
+   "corpo_tabela_pt": null,
+   "legendas": []
+  },
+  {
+   "n": 166,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [],
+   "anotacoes_do_pdf": [],
+   "fundos": [],
+   "corpo_tabela_pt": null,
+   "legendas": []
+  },
+  {
+   "n": 167,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [],
+   "anotacoes_do_pdf": [],
+   "fundos": [
+    "papel_bolinhas.jpg"
+   ],
+   "corpo_tabela_pt": null,
+   "legendas": []
+  },
+  {
+   "n": 168,
+   "final": null,
+   "mestre": "A-Claro",
+   "imagens": [
+    {
+     "arquivo": "memorial_cenografia_T_mulo_Moritz_100.png",
+     "ppi_efetivo": 352
+    }
+   ],
+   "anotacoes_do_pdf": [],
+   "fundos": [
+    "Fundo - destaque.png"
+   ],
+   "corpo_tabela_pt": 9.4,
+   "legendas": []
+  }
+ ],
+ "avisos": [],
+ "cores_novas": []
+}

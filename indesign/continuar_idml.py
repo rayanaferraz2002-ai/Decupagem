@@ -48,6 +48,9 @@ INV = {"esquerda": "direita", "direita": "esquerda"}
 SEM_CS = "CharacterStyle/$ID/[No character style]"
 AVISOS = []
 NOTA = V3["prancha"]["anotacao_pdf"]
+for _e, _v in (M.get("ajustes_aprovacao", {}).get("estilos", {}) if P.get("ajustes") else {}).items():
+    EST[_e].update(_v)    # ajuste 2 (04/12): Texto 14 pt, entrelinha proporcional
+LEG = M.get("ajustes_aprovacao", {}).get("legenda_sobreposta")
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from fundos import Fundos  # noqa: E402
 FUNDOS = Fundos(M["fundos"]) if P.get("com_fundos") else None
@@ -150,9 +153,14 @@ def print_planilha(arq, aba, destino):
     c0, c1 = min(c for _, c in cel), max(c for _, c in cel)
     ws.print_area = f"{get_column_letter(c0)}{r0}:{get_column_letter(c1)}{r1}"   # só a área com conteúdo
     ws.page_setup.orientation = "landscape"
-    ws.page_setup.fitToWidth = 1
-    ws.page_setup.fitToHeight = 0
-    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    if P.get("ajustes"):   # ajuste 3: tamanho REAL (100 %) em papel A2, para medir o corpo do texto na página
+        ws.page_setup.paperSize = 66
+        ws.page_setup.scale = 100
+        ws.sheet_properties.pageSetUpPr.fitToPage = False
+    else:
+        ws.page_setup.fitToWidth = 1
+        ws.page_setup.fitToHeight = 0
+        ws.sheet_properties.pageSetUpPr.fitToPage = True
     ws.print_options.gridLines = False
     ws.page_margins.left = ws.page_margins.right = ws.page_margins.top = ws.page_margins.bottom = 0.2
     ws.oddHeader.center.text = ws.oddFooter.center.text = ""
@@ -162,6 +170,9 @@ def print_planilha(arq, aba, destino):
         subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", d, str(x)],
                        check=True, capture_output=True)
         doc = pymupdf.open(pathlib.Path(d) / "aba.pdf")
+        corpos = [s["size"] for pg in doc for b in pg.get_text("dict")["blocks"] if b["type"] == 0
+                  for ln in b["lines"] for s in ln["spans"] if s["text"].strip()]
+        (pathlib.Path(str(destino) + ".json")).write_text(json.dumps({"corpo_min": min(corpos), "paginas": len(doc)}))
         partes = []
         for pg in doc:   # planilha comprida: as páginas do print são emendadas na ordem
             pix = pg.get_pixmap(dpi=300)
@@ -189,11 +200,14 @@ def link(spec):
     textos = []
     if tipo == "xls":
         arq, aba = resto.split("#")
-        nome = f"{pathlib.Path(arq).stem}_{re.sub(r'[^A-Za-z0-9]+', '_', aba)}.png"
+        nome = f"{pathlib.Path(arq).stem}_{re.sub(r'[^A-Za-z0-9]+', '_', aba)}{'_100' if P.get('ajustes') else ''}.png"
         destino = LINKS / nome
         if not destino.exists():
             print_planilha(arq, aba, destino)
         dpi = 300
+        meta = pathlib.Path(str(destino) + ".json")
+        if meta.exists():
+            textos = json.loads(meta.read_text())   # corpo_min (pt, a 100 %)
     elif tipo == "pdf":
         arq, pag = resto.split("#")
         apara = pag.endswith("!apara")
@@ -252,7 +266,8 @@ def link(spec):
     im = Image.open(destino)
     fmt = "$ID/Portable Network Graphics (PNG)" if nome.lower().endswith(".png") else "$ID/JPEG"
     return {"nome": nome, "gw": im.size[0] * 72 / dpi, "gh": im.size[1] * 72 / dpi, "fmt": fmt, "arq": destino,
-            "px": im.size, "textos": textos}
+            "px": im.size, "textos": textos if isinstance(textos, list) else [],
+            "corpo_min": textos.get("corpo_min") if isinstance(textos, dict) else None}
 
 
 # ------------------------------------------------------------------------------------------- geometria
@@ -607,6 +622,19 @@ def imagem_item_90(box, lk, mescla=None):
     return out
 
 
+def legenda_item(img, texto):
+    """Ajuste 1 (04/12): legenda SOBRE a imagem — mesmo canto, recuo e respiro no projeto inteiro."""
+    x0, y0, x1, y1 = img
+    fnt, corpo, lead = medida(LEG["estilo"])
+    rec, res = LEG["recuo_mm"], LEG["respiro_mm"]
+    larg_max = (x1 - x0 - 2 * rec - 2 * res) * PT
+    linhas = quebra(texto, fnt, corpo, larg_max)
+    w = max(pdfmetrics.stringWidth(ln_, fnt, corpo) for ln_ in linhas) / PT + 2 * res + 0.6
+    h = (corpo * 0.75 + lead * (len(linhas) - 1) + corpo * 0.3) / PT + 2 * res
+    bx = [x0 + rec, y1 - rec - h, x0 + rec + w, y1 - rec]
+    return {"tipo": "legenda", "box": bx, "texto": texto, "linhas": linhas}
+
+
 def imagem_item(box, lk, caber, topo=False, mescla=None):
     esc, ix, iy = colocar(box, lk, caber, topo)
     e = {"tipo": "imagem", "box": box, "link": lk, "esc": esc, "img": (ix, iy), "mescla": mescla}
@@ -652,16 +680,35 @@ for it in P["paginas"]:
         pg2["previa_extra"] = [e]
     elif mod == "M10_signo":
         m = V3[mod]
-        pg = nova_pagina(m["mestre"], final)
-        nn = pg["n"]
-        pg["itens"].append({"tipo": "texto", "box": espelha(m["titulo"]["box"], nn), "vertical": "base",
-                            "paras": [(it["titulo"], m["titulo"]["estilo"], {"corpo": m["titulo"]["corpo"], "aln": m["titulo"]["alinhamento"]})]})
-        for b, src in zip(m["imagens"], it["imagens"]):
-            pg["itens"] += imagem_item(espelha(b, nn), link(src), False)
-        if it.get("anotacao"):
-            a = m["anotacao"]
-            pg["itens"].append({"tipo": "texto", "box": espelha(a["box"], nn),
-                                "paras": [(it["anotacao"].replace("\r", "\n"), a["estilo"], {"aln": a["alinhamento"]})]})
+        srcs = it["imagens"]
+        legs = it.get("legendas") or [None] * len(srcs)
+        grupos = it.get("por_pagina") or [2] * ((len(srcs) + 1) // 2)
+        k = 0
+        for gi, ng in enumerate(grupos):   # mais imagens que o modelo comporta → nova página do MESMO modelo
+            pg = nova_pagina(m["mestre"], final if gi == 0 else None)
+            if it.get("fundos") is not None:
+                pg["fundos"] = list(it["fundos"])
+            nn = pg["n"]
+            paras = []
+            sobre = (it.get("sobre_paginas") or [None] * len(grupos))[gi]
+            if sobre:
+                paras.append((sobre, V3["prancha"]["titulo"]["sobre"], {"aln": m["titulo"]["alinhamento"]}))
+            paras.append((it["titulo"], m["titulo"]["estilo"], {"corpo": m["titulo"]["corpo"], "aln": m["titulo"]["alinhamento"]}))
+            pg["itens"].append({"tipo": "texto", "box": espelha(m["titulo"]["box"], nn), "vertical": "base", "paras": paras})
+            caixas = m["imagens"] if ng == 2 else [[m["imagens"][0][0], m["imagens"][0][1], m["imagens"][0][2], m["imagens"][1][3]]]
+            for b in caixas:
+                lk = link(srcs[k])
+                itens = imagem_item(espelha(b, nn), lk, True)   # inteira: encaixe proporcional, sem recorte
+                pg["itens"] += itens
+                if LEG and P.get("ajustes"):
+                    im0 = itens[0]
+                    r = [im0["img"][0], im0["img"][1], im0["img"][0] + lk["gw"] * im0["esc"], im0["img"][1] + lk["gh"] * im0["esc"]]
+                    pg["itens"].append(legenda_item(r, legs[k] or LEG["sem_legenda"]))
+                k += 1
+            if it.get("anotacao") and gi == 0:
+                a = m["anotacao"]
+                pg["itens"].append({"tipo": "texto", "box": espelha(a["box"], nn),
+                                    "paras": [(it["anotacao"].replace("\r", "\n"), a["estilo"], {"aln": a["alinhamento"]})]})
     elif mod in ("M6_divisao", "P5_equipe", "M2_divisao_texto"):
         m = V3[mod]
         pg = nova_pagina(m["mestre"], final)
@@ -739,16 +786,42 @@ for it in P["paginas"]:
                 for k, lk in enumerate(grupo):
                     yy = y0 + k * (alt + m["P2_espaco"])
                     pg["itens"] += imagem_item([x0, yy, x1, yy + alt], lk, True, topo=True, mescla=MESCLA)
-    elif mod == "P3":   # tabela = PRINT da planilha original (pedido 03/12), encaixada na mancha, no topo
+    elif mod == "P3":   # tabela = PRINT da planilha original; ajuste 3 (04/12): corpo ≥ 8 pt, girada 90° se precisar
         m = V3["prancha"]
         tb = it["tabela"]
         lk = link(f"xls:{tb['arquivo']}#{tb['aba']}")
         pg = nova_pagina(m["mestre"], final)
         box = espelha(m["P3_tabela"], pg["n"])
-        pg["itens"].append(titulo_prancha(it, box[0], box[2]))
-        larg = box[2] - box[0]
-        h_ = min(larg * lk["gh"] / lk["gw"], box[3] - box[1])
-        pg["itens"] += imagem_item([box[0], box[1], box[2], box[1] + h_], lk, True, topo=True, mescla=MESCLA)
+        wmm, hmm = lk["gw"] / PT, lk["gh"] / PT          # tamanho real (100 %) quando ajustes=on
+        if not (P.get("ajustes") and lk.get("corpo_min")):
+            pg["itens"].append(titulo_prancha(it, box[0], box[2]))
+            h_ = min((box[2] - box[0]) * lk["gh"] / lk["gw"], box[3] - box[1])
+            pg["itens"] += imagem_item([box[0], box[1], box[2], box[1] + h_], lk, True, topo=True, mescla=MESCLA)
+        else:
+            A = M["ajustes_aprovacao"]["tabela"]
+            cmin = lk["corpo_min"]
+            s_pe = min((box[2] - box[0]) / wmm, (box[3] - box[1]) / hmm, A["escala_max"])
+            if cmin * s_pe >= A["corpo_min_pt"]:
+                pg["itens"].append(titulo_prancha(it, box[0], box[2]))
+                h_ = hmm * s_pe
+                pg["itens"] += imagem_item([box[0], box[1], box[0] + wmm * s_pe, box[1] + h_], lk, True, topo=True, mescla=MESCLA)
+                pg["corpo_tabela"] = round(cmin * s_pe, 1)
+            else:   # página deitada: título e tabela girados 90° (lê-se virando o livro no sentido horário)
+                X0, Y0, X1, Y1 = espelha(V3["M3_texto"]["texto"]["box"][:2] + [195.0, 274.2], pg["n"])
+                L, V = Y1 - Y0, X1 - X0
+                tv, ti = A["deitada_titulo_mm"], A["deitada_tabela_y_mm"]
+                s_dt = min(L / wmm, (V - ti) / hmm, A["escala_max"])
+                if cmin * s_dt < A["corpo_min_pt"]:
+                    AVISOS.append(f"p{pg['n']}: {tb['aba']}: mesmo deitada fica {cmin * s_dt:.1f} pt — precisa dividir")
+                paras = ([(it["sobre"], m["titulo"]["sobre"], {})] if it.get("sobre") else []) + \
+                    [(it["titulo"].replace("\r", "\n"), m["titulo"]["estilo"], {"corpo": m["titulo"]["corpo"]})]
+                pg["itens"].append({"tipo": "texto", "rot90": (X0, Y1, L, tv), "paras": paras, "vertical": "base",
+                                    "box": [0, 0, L, tv]})
+                w_, h_ = wmm * s_dt, hmm * s_dt
+                fr = [X0 + ti, Y1 - w_, X0 + ti + h_, Y1]
+                pg["itens"].append({"tipo": "imagem", "box": fr, "link": lk, "esc": s_dt / PT, "img": (fr[0], fr[1]),
+                                    "mescla": MESCLA, "rot": "90"})
+                pg["corpo_tabela"] = round(cmin * s_dt, 1)
     else:
         raise SystemExit(f"modelo desconhecido: {mod}")
 
@@ -910,6 +983,26 @@ def previa(destino):
                 c.setFillColorRGB(*((1, 1, 1) if e["claro"] else (0, 0, 0)))
                 c.drawString(0, -e["corpo"] * 0.72, e["texto"])
                 c.restoreState()
+            elif e["tipo"] == "legenda":
+                x0, y0, x1, y1 = e["box"]
+                c.saveState()
+                c.setFillColorRGB(*[v / 255 for v in cores[LEG["fundo"]]])
+                c.rect(x0 * PT, y_pdf(y1), (x1 - x0) * PT, (y1 - y0) * PT, fill=1, stroke=0)
+                fnt, corpo, lead = medida(LEG["estilo"])
+                c.setFillColorRGB(0, 0, 0)
+                c.setFont(fnt, corpo)
+                yy = y_pdf(y0) - LEG["respiro_mm"] * PT - corpo * 0.75
+                for ln_ in e["linhas"]:
+                    c.drawString((x0 + LEG["respiro_mm"]) * PT, yy, ln_)
+                    yy -= lead
+                c.restoreState()
+            elif e["tipo"] == "texto" and e.get("rot90"):
+                X0, Y1, L, V = e["rot90"]
+                c.saveState()
+                c.translate(X0 * PT, y_pdf(Y1))
+                c.rotate(90)
+                desenha_paras(c, [0, H_MM, L, H_MM + V], e["paras"], e.get("vertical", "topo"))
+                c.restoreState()
             elif e["tipo"] == "texto":
                 if desenha_paras(c, e["box"], e["paras"], e.get("vertical", "topo")):
                     AVISOS.append(f"p{n_}: texto não cabe na caixa ({e['paras'][-1][0][:30]}…)")
@@ -992,6 +1085,18 @@ def idml(destino):
                     itens.append(quadro_imagem(r, e["link"], tl, e["esc"] * PT, e.get("rot"), e.get("mescla")))
                 elif e["tipo"] == "nota":
                     itens.append(nota_xml(e, n_))
+                elif e["tipo"] == "legenda":
+                    sid = story(psr([(e["texto"], LEG["estilo"], {})]))
+                    r = pt_spread(e["box"], n_)
+                    ins = f(LEG["respiro_mm"] * PT)
+                    itens.append(quadro_texto(r, sid).replace('FillColor="Swatch/None"', f'FillColor="{LEG["fundo"]}"', 1)
+                                 .replace('InsetSpacing="0 0 0 0"', f'InsetSpacing="{ins} {ins} {ins} {ins}"', 1))
+                elif e["tipo"] == "texto" and e.get("rot90"):
+                    X0, Y1, L, V = e["rot90"]
+                    sx, sy = ponto_spread(X0, Y1, n_)
+                    sid = story(psr(e["paras"]))
+                    itens.append(quadro_texto((0, 0, L * PT, V * PT), sid, transf=f"0 -1 1 0 {f(sx)} {f(sy)}",
+                                              vertical="BottomAlign" if e.get("vertical") == "base" else "TopAlign"))
                 elif e["tipo"] == "texto":
                     sid = story(psr(e["paras"]))
                     itens.append(quadro_texto(pt_spread(e["box"], n_), sid,
@@ -1038,6 +1143,13 @@ def idml(destino):
     tot = int(SECAO.group(2)) + len(PAGS)
     dm = re.sub(r'(<Section Self="%s" Length=")\d+(" AlternateLayoutLength=")\d+' % SECAO.group(1), rf"\g<1>{tot}\g<2>{tot}", dm)
     graf = zb.read("Resources/Graphic.xml").decode("utf-8")
+    estilos_xml = zb.read("Resources/Styles.xml").decode("utf-8")
+    for nome_e, v in (M.get("ajustes_aprovacao", {}).get("estilos", {}) if P.get("ajustes") else {}).items():
+        i0 = estilos_xml.index(f'<ParagraphStyle Self="ParagraphStyle/{nome_e}"')
+        i1 = estilos_xml.index("</ParagraphStyle>", i0)
+        bloco = re.sub(r'PointSize="[^"]+"', f'PointSize="{v["corpo"]}"', estilos_xml[i0:i1], count=1)
+        bloco = re.sub(r'<Leading type="unit">[^<]+</Leading>', f'<Leading type="unit">{v["entrelinha"]}</Leading>', bloco, count=1)
+        estilos_xml = estilos_xml[:i0] + bloco + estilos_xml[i1:]
     if CORES_NOVAS:   # cores das planilhas originais viram amostras "Tab RRGGBB"
         novas = "".join(f'<Color Self="Color/{k}" Model="Process" Space="RGB" ColorValue="{r} {g} {b}" ColorOverride="Normal" '
                         f'AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="{k}" ColorEditable="true" '
@@ -1050,7 +1162,7 @@ def idml(destino):
         for nm in zb.namelist():
             if nm == "mimetype":
                 continue
-            dados = {"designmap.xml": dm, "Resources/Graphic.xml": graf}.get(nm)
+            dados = {"designmap.xml": dm, "Resources/Graphic.xml": graf, "Resources/Styles.xml": estilos_xml}.get(nm)
             zo.writestr(nm, dados.encode("utf-8") if dados is not None else zb.read(nm), compress_type=zipfile.ZIP_DEFLATED)
         for nm, xml in arquivos.items():
             zo.writestr(nm, xml.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
@@ -1065,7 +1177,8 @@ if __name__ == "__main__":
     rel = {"paginas": [{"n": p["n"], "final": p.get("final"), "mestre": p["mestre"],
                         "imagens": [{"arquivo": e["link"]["nome"], "ppi_efetivo": e.get("ppi")} for e in p["itens"] if e["tipo"] == "imagem"],
                         "anotacoes_do_pdf": [e["texto"] for e in p["itens"] if e["tipo"] == "nota"],
-                        "fundos": p.get("fundos", [])}
+                        "fundos": p.get("fundos", []), "corpo_tabela_pt": p.get("corpo_tabela"),
+                        "legendas": [e["texto"] for e in p["itens"] if e["tipo"] == "legenda"]}
                        for p in PAGS], "avisos": AVISOS, "cores_novas": list(CORES_NOVAS)}
     (SAIDA / f"{nome}_relatorio.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(PAGS)} páginas novas ({PAGS[0]['n']}–{PAGS[-1]['n']}) → {out.relative_to(RAIZ)}")
