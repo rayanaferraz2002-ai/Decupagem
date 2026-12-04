@@ -294,3 +294,11 @@
 - Rayana: "preciso do arquivo editável no InDesign" → `indesign/aprovado/livro_idml.py` gera UM IDML do livro (236 pp., uma seção, Arte = spreads dela intactos em 138–220, paridade 221 no último spread dela, 234–236 em branco) + pasta Links única (116 vínculos novos) → `saida/Melchior_Livro_InDesign.zip` (fora do git). Conferido: XML válido, IDs únicos, todos os quadros/stories ligados. Não aberto em InDesign aqui.
 - 04/12 "o arquivo não abre no InDesign": corrigido (1) StoryList sem a story do XML (u9b) — afetava todos os IDMLs gerados; (2) ordem do designmap do livro (Stories depois de Section/BackingStory, como no IDML dela). Cadernos e livro regerados.
 - 04/12 Testes da Rayana: o IDML do Arte reempacotado NÃO abre (trava); Som com e sem fundos abre. → livro editável passa a ser um Livro do InDesign: parte1.idml (1–137) + .indd do Arte dela (138–220) + parte2.idml (221–236), montado por `montar-livro.jsx` (salva as partes como .indd, cópia do Arte com numeração contínua, cria Melchior_Livro.indb).
+
+## 2026-12-04 — IDML travando na abertura (papel + fita)
+- Diagnóstico (testes da Rayana): só a Direção com papel + fita travava; sem papel/fita abria.
+- Causa: o papel/fita eram cópias integrais do quadro dela (rótulos Adobe_GenAI, recortes negativos
+  do FrameFitting, opções de exportação) + escala não uniforme aplicada sobre o giro de 91° → matriz com cisalhamento.
+- Correção (`desdobra._limpo`): papel/fita recriados como quadro mínimo (caminho + imagem + vínculo para
+  Papel 3.png / fita.png), só com o giro dela; a escala foi para o caminho e a imagem. Posição: diferença ≤ 1 pt.
+- Regenerados todos os cadernos, parte1/parte2 e `saida/Melchior_Livro_InDesign.zip`. Teste: `saida/teste_7_direcao_papel_corrigido.idml`.

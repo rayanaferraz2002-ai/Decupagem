@@ -138,6 +138,48 @@ def _copia(el, idml, transf=None):
     return ET.tostring(e, encoding="unicode")
 
 
+def _limpo(el, idml, A, so_desloca=False):
+    """Recria papel/fita como Rectangle mínimo (caminho + Image + Link), sem os atributos copiados do arquivo dela
+    (rótulos GenAI, recortes negativos, opções de exportação) e sem cisalhamento: a escala vai para o caminho e
+    para a imagem; o quadro fica só com a rotação dela. (A cópia integral travava a abertura do IDML.)"""
+    sx, sy, ex, ey = A
+    t = [float(v) for v in el.get("ItemTransform").split()]
+    pts = [[float(v) for v in p.get("Anchor").split()] for p in el.iter("PathPointType")]
+    cx = (min(p[0] for p in pts) + max(p[0] for p in pts)) / 2
+    cy = (min(p[1] for p in pts) + max(p[1] for p in pts)) / 2
+    if so_desloca:
+        kx = ky = 1.0
+    else:
+        kx = math.hypot(sx * t[0], sy * t[1]) / math.hypot(t[0], t[1])
+        ky = math.hypot(sx * t[2], sy * t[3]) / math.hypot(t[2], t[3])
+    # destino do centro do quadro
+    X = t[0] * cx + t[2] * cy + t[4]
+    Y = t[1] * cx + t[3] * cy + t[5]
+    X, Y = sx * X + ex, sy * Y + ey
+    lin = t[:4]
+    tr = [X - (lin[0] * cx + lin[2] * cy), Y - (lin[1] * cx + lin[3] * cy)]
+    fx = L.fx
+
+    def esc(x, y):
+        return f"{fx(cx + kx * (x - cx))} {fx(cy + ky * (y - cy))}"
+    pp = "".join(f'<PathPointType Anchor="{esc(*p)}" LeftDirection="{esc(*p)}" RightDirection="{esc(*p)}"/>' for p in pts)
+    im = el.find("Image")
+    ti = [float(v) for v in im.get("ItemTransform").split()]
+    ti = [kx * ti[0], ky * ti[1], kx * ti[2], ky * ti[3], cx + kx * (ti[4] - cx), cy + ky * (ti[5] - cy)]
+    gb = im.find("Properties/GraphicBounds")
+    lk = im.find("Link")
+    return (f'<Rectangle Self="{idml.novo("fu")}" ItemLayer="{el.get("ItemLayer")}" ContentType="GraphicType" '
+            f'FillColor="Swatch/None" StrokeColor="Swatch/None" StrokeWeight="0" '
+            f'ItemTransform="{" ".join(fx(v) for v in lin + tr)}"><Properties><PathGeometry>'
+            f'<GeometryPathType PathOpen="false"><PathPointArray>{pp}</PathPointArray></GeometryPathType>'
+            f'</PathGeometry></Properties>'
+            f'<Image Self="{idml.novo("fu")}" ItemTransform="{" ".join(fx(v) for v in ti)}"><Properties>'
+            f'<GraphicBounds Left="{gb.get("Left")}" Top="{gb.get("Top")}" Right="{gb.get("Right")}" Bottom="{gb.get("Bottom")}"/>'
+            f'</Properties><Link Self="{idml.novo("fu")}" LinkResourceURI="{lk.get("LinkResourceURI")}" '
+            f'LinkResourceFormat="{lk.get("LinkResourceFormat")}" StoredState="Normal" LinkClassID="35906" '
+            f'LinkClientID="257"/></Image></Rectangle>')
+
+
 def fundos_xml(doadora, idml):
     return [_copia(e["el"], idml) for e in DELA[doadora]["els"] if e["tipo"] == "fundo"]
 
@@ -258,16 +300,14 @@ class Papeis:
         a, b, e, f = _afim_pt((sx, tx, sy, ty), n_dela, pg["n"])
         for el in DELA[n_dela]["els"]:
             if el["tipo"] == "papel":
-                t0 = [float(v) for v in el["el"].get("ItemTransform").split()]
-                pg["xml"].append(_copia(el["el"], idml, _compoe(t0, a, b, e, f)))
+                pg["xml"].append(_limpo(el["el"], idml, (a, b, e, f)))
         fitas = [el for el in DELA[n_dela]["els"] if el["tipo"] == "fita"]
         for el in fitas:
             bb = el["bbox"]
             cx, cy = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
             dx, dy = (sx * cx + tx) - cx, (sy * cy + ty) - cy
             a2, b2, e2, f2 = _afim_pt((1, dx, 1, dy), n_dela, pg["n"])
-            t0 = [float(v) for v in el["el"].get("ItemTransform").split()]
-            pg["xml"].append(_copia(el["el"], idml, _compoe(t0, a2, b2, e2, f2)))
+            pg["xml"].append(_limpo(el["el"], idml, (a2, b2, e2, f2), so_desloca=True))
         # prévia: papel escalado e fita só deslocada
         pg["papeis_prev"] = pg.get("papeis_prev", []) + [(n_dela, (sx, tx, sy, ty), [(((b0 := el["bbox"])[0] + b0[2]) / 2,
                                                                                        (b0[1] + b0[3]) / 2) for el in fitas])]
