@@ -221,3 +221,10 @@
 - Difere da saída do gerador (87 pp.): diagramação própria (papéis com fita, colagens, tabelas pequenas). É a BASE dos 4 ajustes.
 - A amostra de 04/12 (`saida/Melchior_Arte_ajustes_amostra.pdf`) foi feita sobre o gerador → refazer sobre a versão aprovada.
 - Bloqueio: precisa do .idml (ou pacote .indd + Links) desta versão para editar sem mudar o design.
+
+## 04/12 — Recebido: IDML da versão APROVADA
+- `patterns/aprovado/Melchior_Caderno_de_Arte_final_fundos_APROVADO.idml` (83 pp., 42 spreads, páginas espelhadas; par = esquerda).
+- Inventário por página: `indesign/aprovado/inventario.py` → `inventario.json`.
+- Medido: Texto 144–146 com 14 pt LOCAL e entrelinha 14 (estilo 12/14); Figurino 189–190 em 12/14. Tabelas = prints a 170 mm (Moritz: 6,3 pt).
+- Nova amostra dos 4 ajustes sobre a versão aprovada: `indesign/aprovado/amostra.py` → `saida/Melchior_Arte_ajustes_sobre_aprovado.pdf` (substitui a de antes).
+- Pendente: paridade (página inserida em número ímpar troca o lado das seguintes).
