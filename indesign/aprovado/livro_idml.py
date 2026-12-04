@@ -1,11 +1,15 @@
-"""Etapa 3 — UM IDML editável do livro inteiro (236 pp.), a partir dos IDMLs dos cadernos e do IDML aprovado do Arte.
+"""Etapa 3 — livro editável no InDesign em LIVRO (.indb) de 3 documentos:
 
-* Base: IDML aprovado dela (estilos, cores, mestres, camadas). Estilos = os do IDML da Direção (Texto 14/16,33 Regular).
-* Cadernos novos: spreads e stories dos IDMLs em saida/ (IDs renomeados por caderno para não colidir).
-* Arte: os spreads e stories DELA, intactos; a página 221 (paridade) entra no último spread dela, à direita.
-* Uma seção só, numeração automática a partir de 1; 234–236 em branco (múltiplo de 4).
-* Vínculos novos: uma pasta só, Pasta Melchior_Livro/Links (copiada para o pacote). Os vínculos do Arte e dos
-  fundos continuam apontando para os arquivos dela.
+  1. Melchior_Livro_parte1.idml  — pp. 1–137 (pré-textuais, Direção, Assistência, Fotografia, Produção)
+  2. o .indd do Caderno de Arte DELA (pp. 138–220), sem mexer
+  3. Melchior_Livro_parte2.idml  — pp. 221–236 (paridade, Som, Montagem, páginas finais em branco)
+
+Por quê: o IDML do Arte, reempacotado, não abre no InDesign dela (teste 1, 04/12); os IDMLs dos cadernos novos
+abrem (testes 2 e 3). Então o Arte entra pelo .indd dela, e o script montar-livro.jsx abre as partes, salva como
+.indd e cria o Livro com a numeração contínua.
+
+Base de cada parte: o IDML da Direção (estilos, cores, mestres e camadas dela, que já abre). Spreads e stories dos
+IDMLs de cada caderno, com IDs renomeados por caderno. Vínculos novos numa pasta só: Pasta Melchior_Livro/Links.
 Saída: saida/Melchior_Livro_InDesign.zip (fora do git). Uso: python3 indesign/aprovado/livro_idml.py
 """
 import json
@@ -21,149 +25,147 @@ import livro as L  # noqa: E402
 RAIZ = L.RAIZ
 W, H = L.W, L.H
 URI = "file:C:/Users/rodri/Desktop/RENAN/Pasta%20Melchior_Livro/Links/"
-CAD = [("Direcao", "direcao", "D"), ("Assistencia", "assistencia", "A"), ("Fotografia", "fotografia", "F"),
-       ("Producao", "producao", "P"), ("ARTE", None, None), ("Som", "som", "S"), ("Montagem", "montagem", "M")]
-dela = zipfile.ZipFile(L.APROV_IDML)
-dm_dela = dela.read("designmap.xml").decode("utf-8")
-spreads, stories = [], {}          # spreads: [(nome, xml)], stories: nome -> xml
 ID = re.compile(r'(?<=[" ])([a-z]{1,3})mz(\d+)(?=[" ])')
+BASE = zipfile.ZipFile(RAIZ / "saida/Melchior_Direcao.idml")
+DM_BASE = BASE.read("designmap.xml").decode("utf-8")
+DOM = re.search(r'DOMVersion="([^"]+)"', DM_BASE).group(1)
+SECAO = re.search(r'<Section Self="([^"]+)"', DM_BASE).group(1)
+_m = "".join(BASE.read(n).decode("utf-8") for n in BASE.namelist() if n.startswith("MasterSpreads/"))
+MESTRE = {k: re.search(rf'Self="([^"]+)"[^>]*NamePrefix="{k[0]}" BaseName="{k[2:]}"', _m).group(1)
+          for k in ("A-Claro", "C-Livre")}
+STORIES_MESTRE = set(re.findall(r'ParentStory="([^"]+)"', _m))
+BACKING = re.findall(r'<XmlStory Self="([^"]+)"', BASE.read("XML/BackingStory.xml").decode("utf-8"))
 
 
 def renomeia(txt, tag):
     return ID.sub(lambda m: f"{m.group(1)}mz{tag}{m.group(2)}", txt)
 
 
-for arq, pasta, tag in CAD:
-    if arq == "ARTE":
-        for src in re.findall(r'<idPkg:Spread src="([^"]+)"', dm_dela):
-            spreads.append((src, dela.read(src).decode("utf-8")))
-        for nm in dela.namelist():
-            if nm.startswith("Stories/"):
-                stories[nm] = dela.read(nm).decode("utf-8")
-        continue
-    z = zipfile.ZipFile(RAIZ / f"saida/Melchior_{arq}.idml")
-    dm = z.read("designmap.xml").decode("utf-8")
-    uri_antiga = f"file:C:/Users/rodri/Desktop/RENAN/Pasta%20Melchior_Caderno_de_{arq}/Links/"   # a de cada script
-    for src in re.findall(r'<idPkg:Spread src="([^"]+)"', dm):
-        x = renomeia(z.read(src).decode("utf-8"), tag)
-        x = x.replace(uri_antiga, URI)
-        spreads.append((renomeia(f' {src} ', tag).strip().replace("Spread_", f"Spread_{tag}_"), x))
-    for nm in z.namelist():
-        if nm.startswith("Stories/Story_") and "mz" in nm:
-            stories[f"Stories/Story_{renomeia(' ' + nm[14:-4] + ' ', tag).strip()}.xml"] = renomeia(z.read(nm).decode("utf-8"), tag)
-    if arq == "Producao":   # depois do Arte vem a paridade (dentro do último spread dela)
-        pass
-
-# página 221 (paridade): à direita no último spread dela (224 = 220 do livro, página E sozinha)
-i_arte_fim = max(k for k, (s, _) in enumerate(spreads) if s == re.findall(r'<idPkg:Spread src="([^"]+)"', dm_dela)[-1])
-nome, x = spreads[i_arte_fim]
-secao = re.search(r'<Section Self="([^"]+)"', dm_dela).group(1)
-mestre_a = re.search(r'Self="([^"]+)"[^>]*NamePrefix="A" BaseName="Claro"', "".join(
-    dela.read(n).decode("utf-8") for n in dela.namelist() if n.startswith("MasterSpreads/"))).group(1)
-pg221 = (f'<Page Self="pgmzZ221" Name="221" AppliedAlternateLayout="{secao}" AppliedMaster="{mestre_a}" '
-         f'GeometricBounds="0 0 {L.fx(H)} {L.fx(W)}" ItemTransform="1 0 0 1 0 {L.fx(-H / 2)}" OverrideList="" '
-         'MasterPageTransform="1 0 0 1 0 0"><MarginPreference ColumnCount="1" ColumnGutter="12" '
-         f'Top="{L.fx(21.1 * L.MM)}" Bottom="{L.fx(22.8 * L.MM)}" Left="{L.fx(24.9 * L.MM)}" Right="{L.fx(15.0 * L.MM)}"/></Page>')
-assert 'PageCount="1"' in x
-fim_pag = x.index("</Page>", x.index("<Page ")) + len("</Page>")
-x = x[:fim_pag] + pg221 + x[fim_pag:]
-spreads[i_arte_fim] = (nome, x.replace('PageCount="1"', 'PageCount="2"', 1))
-
-# páginas finais em branco até múltiplo de 4
-def conta(xml):
-    return len(re.findall(r"<Page ", xml))
+def pagina(self_, mestre, esquerda):
+    return (f'<Page Self="{self_}" Name="0" AppliedAlternateLayout="{SECAO}" AppliedMaster="{MESTRE[mestre]}" '
+            f'GeometricBounds="0 0 {L.fx(H)} {L.fx(W)}" ItemTransform="1 0 0 1 {L.fx(-W if esquerda else 0)} {L.fx(-H / 2)}" '
+            'OverrideList="" MasterPageTransform="1 0 0 1 0 0"><MarginPreference ColumnCount="1" ColumnGutter="12" '
+            f'Top="{L.fx(21.1 * L.MM)}" Bottom="{L.fx(22.8 * L.MM)}" Left="{L.fx(24.9 * L.MM)}" Right="{L.fx(15.0 * L.MM)}"/></Page>')
 
 
-total = sum(conta(x) for _, x in spreads)
-brancas = (-total) % 4
-mestre_c = re.search(r'Self="([^"]+)"[^>]*NamePrefix="C" BaseName="Livre"', "".join(
-    dela.read(n).decode("utf-8") for n in dela.namelist() if n.startswith("MasterSpreads/"))).group(1)
-k = 0
-while k < brancas:
-    n_pg = min(2, brancas - k)
-    pags = "".join(
-        f'<Page Self="pgmzZ{900 + k + j}" Name="{total + k + j + 1}" AppliedAlternateLayout="{secao}" AppliedMaster="{mestre_c}" '
-        f'GeometricBounds="0 0 {L.fx(H)} {L.fx(W)}" ItemTransform="1 0 0 1 {L.fx(-W if j == 0 else 0)} {L.fx(-H / 2)}" '
-        'OverrideList="" MasterPageTransform="1 0 0 1 0 0"/>' for j in range(n_pg))
-    spreads.append((f"Spreads/Spread_spmzZ{k}.xml",
-                    L.CAB + f'<idPkg:Spread {L.NS} DOMVersion="{L.Idml.__init__ and re.search(chr(68) + "OMVersion=" + chr(34) + "([^" + chr(34) + "]+)", dm_dela).group(1)}">'
-                    f'<Spread Self="spmzZ{k}" PageCount="{n_pg}" BindingLocation="{1 if n_pg == 2 else 0}" ShowMasterItems="true" '
-                    f'AllowPageShuffle="true" ItemTransform="1 0 0 1 0 0">{pags}</Spread></idPkg:Spread>\n'))
-    k += n_pg
-total += brancas
-
-# posição vertical dos spreads na área de trabalho (um embaixo do outro)
-saida = []
-for k, (nome, x) in enumerate(spreads):
-    x = re.sub(r'(<Spread Self="[^"]+"[^>]*?ItemTransform=")[^"]+"', rf'\g<1>1 0 0 1 0 {L.fx(k * (H + 50))}"', x, count=1)
-    saida.append((nome, x))
-spreads = saida
-# nomes das páginas = número no livro (o InDesign recalcula pela seção; aqui já vêm certos)
-cont = [0]
+def spread(self_, pags):
+    """pags: [(self, mestre, esquerda)]; página E sozinha fica à esquerda da lombada (BindingLocation 1, como a 224 dela)."""
+    bind = 0 if (len(pags) == 1 and not pags[0][2]) else 1
+    return (L.CAB + f'<idPkg:Spread {L.NS} DOMVersion="{DOM}"><Spread Self="{self_}" PageCount="{len(pags)}" '
+            f'BindingLocation="{bind}" ShowMasterItems="true" AllowPageShuffle="true" ItemTransform="1 0 0 1 0 0">'
+            + "".join(pagina(*p) for p in pags) + "</Spread></idPkg:Spread>\n")
 
 
-def _nomeia(m):
-    cont[0] += 1
-    return re.sub(r'Name="[^"]*"', f'Name="{cont[0]}"', m.group(0), count=1)
+def parte(cadernos, inicio, antes=(), depois_brancas=0, destino=None):
+    """cadernos: [(arquivo, pasta, tag)]; antes: páginas só com a mestre A no início (paridade)."""
+    spreads, stories = [], {}
+    if antes:
+        spreads.append(("Spreads/Spread_spmzZa.xml", spread("spmzZa", [("pgmzZa", "A-Claro", False)])))
+    for arq, pasta, tag in cadernos:
+        z = zipfile.ZipFile(RAIZ / f"saida/Melchior_{arq}.idml")
+        dm = z.read("designmap.xml").decode("utf-8")
+        uri_antiga = f"file:C:/Users/rodri/Desktop/RENAN/Pasta%20Melchior_Caderno_de_{arq}/Links/"   # a de cada script
+        for src in re.findall(r'<idPkg:Spread src="([^"]+)"', dm):
+            x = renomeia(z.read(src).decode("utf-8"), tag).replace(uri_antiga, URI)
+            spreads.append((renomeia(f" {src} ", tag).strip().replace("Spread_", f"Spread_{tag}_"), x))
+        for nm in z.namelist():
+            if nm.startswith("Stories/Story_") and nm[14:-4] not in STORIES_MESTRE:
+                stories[f"Stories/Story_{renomeia(' ' + nm[14:-4] + ' ', tag).strip()}.xml"] = renomeia(z.read(nm).decode("utf-8"), tag)
+    total = sum(len(re.findall(r"<Page ", x)) for _, x in spreads)
+    # páginas finais em branco (C-Livre), a 1ª à esquerda (o caderno anterior termina numa D)
+    k = 0
+    while k < depois_brancas:
+        n = min(2, depois_brancas - k)
+        pags = [(f"pgmzZ{90 + k + j}", "C-Livre", j == 0) for j in range(n)]
+        spreads.append((f"Spreads/Spread_spmzZ{k}.xml", spread(f"spmzZ{k}", pags)))
+        k += n
+    total += depois_brancas
+    # posição na área de trabalho e nome das páginas
+    cont = [inicio - 1]
+
+    def nomeia(m):
+        cont[0] += 1
+        return re.sub(r'Name="[^"]*"', f'Name="{cont[0]}"', m.group(0), count=1)
+
+    spreads = [(nm, re.sub(r"<Page [^>]*>", nomeia, re.sub(
+        r'(<Spread Self="[^"]+"[^>]*?ItemTransform=")[^"]+"', rf'\g<1>1 0 0 1 0 {L.fx(i * (H + 50))}"', x, count=1)))
+        for i, (nm, x) in enumerate(spreads)]
+    primeira = re.search(r'<Page Self="([^"]+)"', spreads[0][1]).group(1)
+    # designmap: o da Direção, com a ordem dela (Spreads; Section; BackingStory; Stories)
+    dm = re.sub(r'\s*<idPkg:Spread src="[^"]+" />', "", DM_BASE)
+    dm = re.sub(r'\s*<idPkg:Story src="Stories/Story_([^"]+)\.xml" />',
+                lambda m: m.group(0) if m.group(1) in STORIES_MESTRE else "", dm)
+    ult_m = re.findall(r'<idPkg:MasterSpread src="[^"]+" />', dm)[-1]
+    dm = dm.replace(ult_m, ult_m + "\n\t" + "\n\t".join(f'<idPkg:Spread src="{n}" />' for n, _ in spreads), 1)
+    ult_s = re.findall(r'<idPkg:Story src="[^"]+" />', dm)[-1]
+    dm = dm.replace(ult_s, ult_s + "\n\t" + "\n\t".join(f'<idPkg:Story src="{n}" />' for n in stories), 1)
+    ids = sorted(STORIES_MESTRE) + [n[14:-4] for n in stories] + BACKING
+    dm = re.sub(r'StoryList="[^"]*"', f'StoryList="{" ".join(ids)}"', dm, count=1)
+    dm = re.sub(r'(<Section Self="[^"]+" Length=")\d+(" AlternateLayoutLength=")\d+', rf"\g<1>{total}\g<2>{total}", dm)
+    dm = re.sub(r'PageNumberStart="\d+"', f'PageNumberStart="{inicio}"', dm)
+    dm = re.sub(r'PageStart="[^"]+"', f'PageStart="{primeira}"', dm)
+    with zipfile.ZipFile(destino, "w") as zo:
+        zo.writestr(zipfile.ZipInfo("mimetype"), BASE.read("mimetype"), compress_type=zipfile.ZIP_STORED)
+        for nm in BASE.namelist():
+            if nm == "mimetype" or nm.startswith("Spreads/") or (nm.startswith("Stories/") and nm[14:-4] not in STORIES_MESTRE):
+                continue
+            dados = dm.encode("utf-8") if nm == "designmap.xml" else BASE.read(nm)
+            zo.writestr(nm, dados, compress_type=zipfile.ZIP_DEFLATED)
+        for nm, x in spreads:
+            zo.writestr(nm, x.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
+        for nm, x in stories.items():
+            zo.writestr(nm, x.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
+    links = set(re.findall(re.escape(URI) + r'([^"]+)"', "".join(x for _, x in spreads)))
+    return {"arquivo": destino.name, "paginas": [inicio, inicio + total - 1], "spreads": len(spreads),
+            "stories": len(stories)}, links
 
 
-spreads = [(n, re.sub(r"<Page [^>]*>", _nomeia, x)) for n, x in spreads]
-assert cont[0] == total
-primeira = re.search(r'<Page Self="([^"]+)"', spreads[0][1]).group(1)
-
-# designmap: o da Direção (já com a base dela), com todos os spreads e stories
-zd = zipfile.ZipFile(RAIZ / "saida/Melchior_Direcao.idml")
-dm = zd.read("designmap.xml").decode("utf-8")
-dm = re.sub(r'\s*<idPkg:Spread src="[^"]+" />', "", dm)
-dm = re.sub(r'\s*<idPkg:Story src="[^"]+" />', "", dm)
-ult_m = re.findall(r'<idPkg:MasterSpread src="[^"]+" />', dm)[-1]
-dm = dm.replace(ult_m, ult_m + "\n\t" + "\n\t".join(f'<idPkg:Spread src="{n}" />' for n, _ in spreads), 1)
-bk = re.search(r'<idPkg:BackingStory src="[^"]+" />', dm).group(0)          # ordem do IDML dela: Section, BackingStory, Stories
-dm = dm.replace(bk, bk + "\n\t" + "\n\t".join(f'<idPkg:Story src="{n}" />' for n in stories), 1)
-ids = [n[len("Stories/Story_"):-4] for n in stories]
-BACKING = re.findall(r'<XmlStory Self="([^"]+)"', dela.read("XML/BackingStory.xml").decode("utf-8"))   # story do XML: obrigatória na StoryList
-dm = re.sub(r'StoryList="[^"]*"', f'StoryList="{" ".join(ids + BACKING)}"', dm, count=1)
-dm = re.sub(r'(<Section Self="[^"]+" Length=")\d+(" AlternateLayoutLength=")\d+', rf"\g<1>{total}\g<2>{total}", dm)
-dm = re.sub(r'PageNumberStart="\d+"', 'PageNumberStart="1"', dm)
-dm = re.sub(r'PageStart="[^"]+"', f'PageStart="{primeira}"', dm)
-
-# pacote
+rel = lambda c: json.loads((RAIZ / f"cadernos/{c}/relatorio.json").read_text(encoding="utf-8"))
 pac = RAIZ / "saida/Melchior_Livro_InDesign"
 if pac.exists():
     shutil.rmtree(pac)
 (pac / "Links").mkdir(parents=True)
-idml = pac / "Melchior_Livro.idml"
-with zipfile.ZipFile(idml, "w") as zo:
-    zo.writestr(zipfile.ZipInfo("mimetype"), dela.read("mimetype"), compress_type=zipfile.ZIP_STORED)
-    for nm in dela.namelist():
-        if nm == "mimetype" or nm.startswith(("Spreads/", "Stories/")):
-            continue
-        dados = dm if nm == "designmap.xml" else (zd.read(nm) if nm == "Resources/Styles.xml" else dela.read(nm))
-        zo.writestr(nm, dados.encode("utf-8") if isinstance(dados, str) else dados, compress_type=zipfile.ZIP_DEFLATED)
-    for nm, x in spreads:
-        zo.writestr(nm, x.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
-    for nm, x in stories.items():
-        zo.writestr(nm, x.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
-usados = set(re.findall(re.escape(URI) + r'([^"]+)"', "".join(x for _, x in spreads)))
+p1, l1 = parte([("Direcao", "direcao", "D"), ("Assistencia", "assistencia", "A"), ("Fotografia", "fotografia", "F"),
+                ("Producao", "producao", "P")], 1, destino=pac / "Melchior_Livro_parte1.idml")
+arte = rel("arte")
+assert p1["paginas"][1] + 1 == arte["caderno"][0]
+total_sem_brancas = rel("montagem")["total_livro"]
+brancas = (-total_sem_brancas) % 4
+p2, l2 = parte([("Som", "som", "S"), ("Montagem", "montagem", "M")], arte["pagina_paridade"], antes=("paridade",),
+               depois_brancas=brancas, destino=pac / "Melchior_Livro_parte2.idml")
+assert p2["paginas"][0] == arte["caderno"][1] + 1 and (p2["paginas"][1]) % 4 == 0
 faltam = []
-for nm in sorted(usados):
+for nm in sorted(l1 | l2):
     nome = nm.replace("%20", " ")
-    achou = [p for _, c, _ in CAD if c for p in [RAIZ / f"indesign/{c}/Links/{nome}"] if p.exists()]
+    achou = [p for c in ("direcao", "assistencia", "fotografia", "producao", "som", "montagem")
+             for p in [RAIZ / f"indesign/{c}/Links/{nome}"] if p.exists()]
     if achou:
         shutil.copy2(achou[0], pac / "Links" / nome)
     else:
         faltam.append(nome)
-(pac / "LEIA-ME.txt").write_text(
-    "Melchior — livro inteiro editável (InDesign)\n\n"
-    "1. Descompacte esta pasta em C:/Users/rodri/Desktop/RENAN/ com o nome 'Pasta Melchior_Livro'\n"
-    "   (assim os vínculos novos abrem direto). Em outro lugar: Janela > Vínculos > Revincular, apontando para Links/.\n"
-    "2. Abra Melchior_Livro.idml no InDesign e salve como .indd.\n"
-    "3. As imagens do Caderno de Arte e os fundos/papel/fita apontam para os SEUS arquivos (os mesmos do Arte aprovado).\n"
-    f"4. {total} páginas, uma seção, numeração automática. Arte = pp. 138–220; 221 e {total - brancas + 1}–{total} em branco.\n"
-    "5. Áreas em rosa (camada Direcionais, não imprime) = espaços reservados para você completar.\n", encoding="utf-8")
+shutil.copy2(RAIZ / "indesign/aprovado/montar-livro.jsx", pac / "montar-livro.jsx")
+(pac / "LEIA-ME.txt").write_text(f"""Melchior — livro inteiro editável (InDesign)
+
+O livro é um LIVRO do InDesign (.indb) com 3 documentos:
+  1. Melchior_Livro_parte1   pp. {p1['paginas'][0]}–{p1['paginas'][1]}  (pré-textuais, Direção, Assistência, Fotografia, Produção)
+  2. o seu Caderno de Arte (.indd aprovado)   pp. {arte['caderno'][0]}–{arte['caderno'][1]}
+  3. Melchior_Livro_parte2   pp. {p2['paginas'][0]}–{p2['paginas'][1]}  (paridade, Som, Montagem, páginas finais em branco)
+
+Como montar (1 minuto):
+1. Descompacte esta pasta em C:/Users/rodri/Desktop/RENAN/ com o nome "Pasta Melchior_Livro"
+   (assim as imagens novas abrem vinculadas; em outro lugar use Janela > Vínculos > Revincular → pasta Links).
+2. No InDesign: Arquivo > Scripts > Pasta de scripts… (ou Janela > Utilitários > Scripts), clique com o botão
+   direito em "Usuário" > Mostrar no Explorer, copie montar-livro.jsx para lá e dê clique duplo nele no painel.
+3. O script pede o seu .indd do Caderno de Arte, abre as duas partes, salva como .indd e cria Melchior_Livro.indb
+   com a numeração contínua (o Arte passa a ser 138–220 sem você mexer).
+
+Sem script: abra cada .idml (Arquivo > Abrir), salve como .indd, e crie Arquivo > Novo > Livro, adicionando
+parte1, o Arte e parte2, nessa ordem.
+
+Áreas em rosa (camada Direcionais, não imprime) = espaços reservados para você completar.
+""", encoding="utf-8")
 zipf = RAIZ / "saida/Melchior_Livro_InDesign.zip"
 if zipf.exists():
     zipf.unlink()
 shutil.make_archive(str(zipf)[:-4], "zip", pac.parent, pac.name)
-print(json.dumps({"paginas": total, "spreads": len(spreads), "stories": len(stories), "vinculos_novos": len(usados),
-                  "vinculos_faltando": faltam}, ensure_ascii=False))
+print(json.dumps({"parte1": p1, "parte2": p2, "vinculos": len(l1 | l2), "faltando": faltam}, ensure_ascii=False))
