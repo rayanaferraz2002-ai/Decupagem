@@ -228,3 +228,29 @@
 - Medido: Texto 144–146 com 14 pt LOCAL e entrelinha 14 (estilo 12/14); Figurino 189–190 em 12/14. Tabelas = prints a 170 mm (Moritz: 6,3 pt).
 - Nova amostra dos 4 ajustes sobre a versão aprovada: `indesign/aprovado/amostra.py` → `saida/Melchior_Arte_ajustes_sobre_aprovado.pdf` (substitui a de antes).
 - Pendente: paridade (página inserida em número ímpar troca o lado das seguintes).
+
+## 04/12 — Padrão do sistema + testes (Direção)
+- Main: criado commit limpo (sem imagens originais nem .zip; .gitignore) a partir deste branch.
+- `docs/padrao.md`: sistema medido no IDML aprovado. CLAUDE.md, regra 0: consultar antes de diagramar.
+- Drive (pasta do livro): índice "Texto livro" (Google Doc, só títulos); pastas por caderno; Direção = Google Doc "Cópia de Caderno de Direção" + roteiro decupado (PDF, 9 pp., texto de roteiro, não é tabela).
+- Testes: `indesign/aprovado/teste_direcao.py` → `saida/Melchior_Direcao_teste_padrao.pdf` (M2 Justificativa, M3 continuação, Equipe).
+- Gladly Mailed: só o subconjunto do PDF aprovado (prévia); a fonte é Adobe Fonts, não está no Drive.
+
+## 04/12 — Correções da Rayana nos testes
+- Legenda no modelo dela; texto corrido sem itálico; sem cor de fundo; Equipe sem fundo (ela coloca); "EQUIPE" do doc = Equipe Técnica; Gladly ativa no InDesign.
+- Seções curtas: lógica do Todos os Sons → modelos S1 Seção / S2 Seção curta (propostos) em docs/padrao.md.
+- Testes refeitos: S1 Justificativa + M3 continuação + S2 Logline + Equipe Técnica.
+- 04/12: Arte também com texto corrido Regular; Equipe e Subtitulo mantêm itálico.
+
+## 04/12 — Etapa 2 (pré-textuais + Direção), após "aprovado" da Etapa 1
+- Respostas: roteiros como imagem; nomes do doc da Direção; formandos com números; baixar o necessário.
+- Baixados (materiais/direcao/dl, fora do git): docx da Direção, Perfil, Ficha, Formandos; PDF do roteiro decupado;
+  PDF da planilha Storyboard; 6 scans da análise; gráfico emocional.
+- Gerador: indesign/aprovado/livro.py (motor) + direcao.py (plano) + extrair_direcao.py (texto → cadernos/direcao/conteudo.json).
+
+## 04/12 — Etapa 2: pré-textuais + Caderno de Direção (entregue p/ aprovação)
+- `saida/Melchior_Direcao_previa.pdf` + `saida/Melchior_Direcao.idml` (46 pp.: 1–5 pré-textuais, 6–46 Direção). Links: `saida/Links_Direcao.zip` (fora do git).
+- Pendências: capa do livro, imagem de capa do caderno, roteiro dramático, moodboard (só Canva); "de Direção" não cabe no Titulo-Capa 129 pt (176,8 mm > 148,6 mm); Direção com 41 pp. (ímpar); 4 scans da análise e o gráfico abaixo de 300 ppi.
+
+## 04/12 — Direção aprovada
+- Rayana aprovou; capa "Caderno de Direção" reduzida para 108/75 (padrao.md §12). Storyboard recortado por linha da tabela (pp. 43–50, sem linha cortada). Livro com 51 pp.; Direção 6–51 (46 pp., par). Ppi baixo (análise/gráfico) segue como pendência.

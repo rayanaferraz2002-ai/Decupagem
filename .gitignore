@@ -10,3 +10,6 @@
 *.zip
 materiais/compactados/
 refs/
+materiais/direcao/
+fontes/_pdf/
+__pycache__/

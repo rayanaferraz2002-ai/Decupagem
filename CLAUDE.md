@@ -5,6 +5,8 @@ Fotografia, Produção, Arte, Som, Montagem). Cliente: Rayana / Raya Criativa (B
 Prioridade de entrega: **Caderno de Arte** (pp. 142–226 do PDF antigo).
 
 ## Regras
+0. **Antes de diagramar qualquer página, consulte `docs/padrao.md`** (sistema medido no Caderno de Arte aprovado).
+   Toda correção da Rayana entra em `docs/padrao.md` (seção 12) e vale para as páginas seguintes.
 1. **Nunca invente estilo.** Siga só os modelos de página da Rayana. Valor sem medição = `null` + pendência em `docs/pendencias.md`.
 2. **Fonte única de geometria:** `templates/modelos.yaml` alimenta o PDF e o script do InDesign.
    Uma página = um modelo + parâmetros. Nunca estilo por página, nunca modelo novo sem aprovação.
