@@ -240,3 +240,4 @@
 - Legenda no modelo dela; texto corrido sem itálico; sem cor de fundo; Equipe sem fundo (ela coloca); "EQUIPE" do doc = Equipe Técnica; Gladly ativa no InDesign.
 - Seções curtas: lógica do Todos os Sons → modelos S1 Seção / S2 Seção curta (propostos) em docs/padrao.md.
 - Testes refeitos: S1 Justificativa + M3 continuação + S2 Logline + Equipe Técnica.
+- 04/12: Arte também com texto corrido Regular; Equipe e Subtitulo mantêm itálico.

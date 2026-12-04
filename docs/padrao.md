@@ -194,3 +194,5 @@ Seções muito curtas (Logline, Storyline) ficam sozinhas na página, num bloco 
 | 04/12 | A lista "EQUIPE" do documento da Direção é a **Equipe Técnica** do livro (abertura) | abertura do livro |
 | 04/12 | Seções curtas seguem a lógica do Todos os Sons (modelos S1/S2, aguardando aprovação) | todos os cadernos |
 | 04/12 | Gladly Mailed ativa no InDesign | — |
+| 04/12 | Caderno de Arte também passa o texto corrido para **Regular** (livro uniforme) | Arte (pp. 144–146, 189–190…) |
+| 04/12 | Equipe (função/nome) e Subtitulo **continuam em itálico** | livro inteiro |
