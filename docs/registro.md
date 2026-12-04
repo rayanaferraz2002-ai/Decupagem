@@ -267,3 +267,6 @@
 - Pendências: imagem de capa, crédito, Plantas de câmera e mapa de luz, Equipe de fotografia; mood board HQ com 39–239 ppi.
 - 04/12 (Rayana: "melhore a diagramação, use o Todos os Sons"): mood board da Fotografia refeito em grade (TdS pp. 159–160) → caderno com 10 pp. (72–81), sem páginas de uma imagem só.
 - 04/12 (Rayana: "moodboards como os de Arte, colagens, sem fundo branco, texto manuscrito"): mood board da Fotografia refeito em colagem de 2 pp. (76–77, doadoras 206/207); nomes dos filmes em Anotacao. Caderno: 8 pp. (72–79).
+
+## 04/12 — Fotografia aprovada (no main) · Produção bloqueada
+- Produção: o doc da Direção (baixado de novo; sem mudança) só traz os títulos (Conceito de prod, agenda da equipe, cronograma, orçamento, equipe de prod); pasta do Drive vazia; busca no Drive sem arquivos de produção. Aguardando material.
