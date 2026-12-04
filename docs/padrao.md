@@ -126,7 +126,7 @@ Coordenadas na página **D**. Na E, subtrai-se 9,9 mm em x. Os modelos são os d
 | **Tabela** | 162, 171, 175, 178, 181, 188, 204, 212, 220–223 | planilha | Titulo-Fino-50 (ou Titulo-Fino-Sobre) + **print da planilha** na largura da mancha (170,1 mm). Com o ajuste 3, gira 90° se ficar abaixo de 8 pt |
 | **Equipe** | 224 (E) | fecha o caderno; também Equipe Técnica (abertura do livro) | **sem fundo**: a Rayana cria e coloca a imagem (04/12); Titulo-Divisao "Equipe / de Arte" em [12,2 87,7 180,8 149,7]; função/nome centrados em [33,7 145,8 160,2 237,3] |
 
-### Modelos propostos a partir do Todos os Sons (04/12, AGUARDANDO APROVAÇÃO)
+### Modelos S1/S2 a partir do Todos os Sons (aprovados 04/12)
 
 Lógica do TdS (pp. 7–24): **cada seção começa em página nova**, com o título no alto e o texto logo abaixo.
 Seções muito curtas (Logline, Storyline) ficam sozinhas na página, num bloco centrado.
@@ -192,7 +192,7 @@ Seções muito curtas (Logline, Storyline) ficam sozinhas na página, num bloco 
 | 04/12 | **Sem cor de fundo** (Fundo-Claro e Mundo-Cor fora); o padrão é o último livro (texturas) | livro inteiro |
 | 04/12 | Página Equipe **sem fundo**: a Rayana cria e coloca a imagem | Equipe de cada caderno e Equipe Técnica |
 | 04/12 | A lista "EQUIPE" do documento da Direção é a **Equipe Técnica** do livro (abertura) | abertura do livro |
-| 04/12 | Seções curtas seguem a lógica do Todos os Sons (modelos S1/S2, aguardando aprovação) | todos os cadernos |
+| 04/12 | Seções seguem a lógica do Todos os Sons: modelos S1 Seção e S2 Seção curta **aprovados** | todos os cadernos |
 | 04/12 | Gladly Mailed ativa no InDesign | — |
 | 04/12 | Caderno de Arte também passa o texto corrido para **Regular** (livro uniforme) | Arte (pp. 144–146, 189–190…) |
 | 04/12 | Equipe (função/nome) e Subtitulo **continuam em itálico** | livro inteiro |
