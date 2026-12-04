@@ -143,25 +143,25 @@ for nm in sorted(l1 | l2):
         shutil.copy2(achou[0], pac / "Links" / nome)
     else:
         faltam.append(nome)
-shutil.copy2(RAIZ / "indesign/aprovado/montar-livro.jsx", pac / "montar-livro.jsx")
+shutil.copy2(RAIZ / "indesign/aprovado/juntar-livro.jsx", pac / "juntar-livro.jsx")      # um .indd só
+shutil.copy2(RAIZ / "indesign/aprovado/montar-livro.jsx", pac / "montar-livro.jsx")      # alternativa: Livro .indb
 (pac / "LEIA-ME.txt").write_text(f"""Melchior — livro inteiro editável (InDesign)
 
-O livro é um LIVRO do InDesign (.indb) com 3 documentos:
-  1. Melchior_Livro_parte1   pp. {p1['paginas'][0]}–{p1['paginas'][1]}  (pré-textuais, Direção, Assistência, Fotografia, Produção)
-  2. o seu Caderno de Arte (.indd aprovado)   pp. {arte['caderno'][0]}–{arte['caderno'][1]}
-  3. Melchior_Livro_parte2   pp. {p2['paginas'][0]}–{p2['paginas'][1]}  (paridade, Som, Montagem, páginas finais em branco)
+ARQUIVO ÚNICO (recomendado): juntar-livro.jsx cria Melchior_Livro.indd com as 236 páginas.
+  1. Descompacte esta pasta em C:/Users/rodri/Desktop/RENAN/ com o nome "Pasta Melchior_Livro".
+  2. No InDesign: Janela > Utilitários > Scripts. Botão direito em "Usuário" > Mostrar no Explorer.
+     Copie juntar-livro.jsx para essa pasta. (NÃO abra o .jsx com clique duplo no Windows.)
+  3. No painel Scripts, clique duplo em juntar-livro.jsx. Ele pede a pasta "Pasta Melchior_Livro" e o seu
+     .indd do Caderno de Arte, junta tudo e salva Melchior_Livro.indd nesta pasta.
 
-Como montar (1 minuto):
-1. Descompacte esta pasta em C:/Users/rodri/Desktop/RENAN/ com o nome "Pasta Melchior_Livro"
-   (assim as imagens novas abrem vinculadas; em outro lugar use Janela > Vínculos > Revincular → pasta Links).
-2. No InDesign: Arquivo > Scripts > Pasta de scripts… (ou Janela > Utilitários > Scripts), clique com o botão
-   direito em "Usuário" > Mostrar no Explorer, copie montar-livro.jsx para lá e dê clique duplo nele no painel.
-3. O script pede o seu .indd do Caderno de Arte, abre as duas partes, salva como .indd e cria Melchior_Livro.indb
-   com a numeração contínua (o Arte passa a ser 138–220 sem você mexer).
+Partes:  parte1 = pp. {p1['paginas'][0]}–{p1['paginas'][1]} · Arte (seu .indd) = pp. {arte['caderno'][0]}–{arte['caderno'][1]} · parte2 = pp. {p2['paginas'][0]}–{p2['paginas'][1]}
 
-Sem script: abra cada .idml (Arquivo > Abrir), salve como .indd, e crie Arquivo > Novo > Livro, adicionando
-parte1, o Arte e parte2, nessa ordem.
+Sem script (à mão): abra parte1.idml, o seu Arte .indd e parte2.idml. No Arte: painel Páginas, selecione todas >
+botão direito > Mover páginas > Mover para: parte1, Destino: no fim do documento (desmarque "Excluir páginas após
+mover"). Repita com a parte2. Depois Layout > Opções de numeração e seção em cada início de caderno:
+"Numeração automática de páginas". Salve como Melchior_Livro.indd.
 
+Alternativa: montar-livro.jsx cria um Livro do InDesign (.indb) com os 3 documentos.
 Áreas em rosa (camada Direcionais, não imprime) = espaços reservados para você completar.
 """, encoding="utf-8")
 zipf = RAIZ / "saida/Melchior_Livro_InDesign.zip"
