@@ -1,5 +1,5 @@
-"""Etapa 2 — Caderno de Som, no sistema aprovado (docs/padrao.md). Mesmo motor; a numeração continua depois da
-Produção. Ordem do doc da Direção ("conceito som e trilha", "equipe"), como no Todos os Sons (pp. 308–313).
+"""Etapa 2 — Caderno de Som, no sistema aprovado (docs/padrao.md). Mesmo motor; a numeração continua depois do
+Arte (caderno dela, inteiro) e da página de paridade. Ordem do doc da Direção ("conceito som e trilha", "equipe"), como no Todos os Sons (pp. 308–313).
 
 Fontes (Drive, links da Rayana em 04/12) em materiais/som/dl (fora do git): conceito.pdf ("Conceito_de_Som_-_MELCHIOR")
 e equipe.pdf ("Equipe_de_Som"). Texto extraído do PDF sem alteração: as linhas são juntadas com espaço e o
@@ -30,7 +30,7 @@ AVISOS, REL, PAGS = ns["AVISOS"], ns["REL"], ns["PAGS"]
 nova, texto, direcional, secao, Ptx = ns["nova"], ns["texto"], ns["direcional"], ns["secao"], ns["Ptx"]
 tabela, planilha_pdf = A["tabela"], A["planilha_pdf"]
 
-ANTES = json.loads((RAIZ / "cadernos/producao/relatorio.json").read_text(encoding="utf-8"))["total_livro"]
+ANTES = json.loads((RAIZ / "cadernos/arte/relatorio.json").read_text(encoding="utf-8"))["total_livro"]   # depois do Arte (dela) + paridade
 PAGS.extend({"n": k + 1, "fantasma": True} for k in range(len(PAGS), ANTES))
 
 
@@ -115,7 +115,7 @@ if len(reais) % 2:      # §12 "páginas novas sempre em pares"
     reais = [p for p in PAGS if not p.get("fantasma")]
 L.previa(reais, RAIZ / "saida/Melchior_Som_previa.pdf", AVISOS)
 X.gravar(reais, RAIZ / "saida/Melchior_Som.idml", {"Texto": {"FontStyle": "Regular", "PointSize": "14", "Leading": "16.33"}})
-rel = {"paginas": [{"n": p["n"], "nota": p["nota"], "fundo_da_pagina_dela": p["doadora"]} for p in reais],
+rel = {"paginas": [{"n": p["n"], "nota": p["nota"], "fundo_da_pagina_dela": p.get("dela") or p["doadora"], "mestre": p["mestre"]} for p in reais],
        "medidas": REL, "avisos": AVISOS, "caderno": [reais[0]["n"], reais[-1]["n"]], "total_livro": reais[-1]["n"]}
 (RAIZ / "cadernos/som/relatorio.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"Som {reais[0]['n']}–{reais[-1]['n']} ({len(reais)} pp.)")

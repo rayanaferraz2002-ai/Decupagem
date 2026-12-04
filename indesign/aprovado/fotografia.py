@@ -110,9 +110,9 @@ ROT = L.estilo_local("Anotacao", 29.2, 32)
 
 
 def colagem(titulo_secao, arquivos):
-    pe = nova(nota=f"Moodboard {titulo_secao}")
+    pe = nova(sem_fundo=True, nota=f"Moodboard {titulo_secao}")     # C-Livre + fundo/fita ciano da 206 dela
     pe["doadora"] = 206
-    pd = nova(nota=f"Moodboard {titulo_secao} (cont.)")
+    pd = nova(sem_fundo=True, nota=f"Moodboard {titulo_secao} (cont.)")
     pd["doadora"] = 207
     assert pe["n"] % 2 == 0, "a colagem abre na página E (como a 206 dela)"
     texto(pe, [15.4, 21.4, 141.0, 42.6], [L.P("Titulo-Caixa", "Moodboard")])
@@ -152,7 +152,7 @@ if len(reais) % 2:      # §12 "páginas novas sempre em pares"
     reais = [p for p in PAGS if not p.get("fantasma")]
 L.previa(reais, RAIZ / "saida/Melchior_Fotografia_previa.pdf", AVISOS)
 X.gravar(reais, RAIZ / "saida/Melchior_Fotografia.idml", {"Texto": {"FontStyle": "Regular", "PointSize": "14", "Leading": "16.33"}})
-rel = {"paginas": [{"n": p["n"], "nota": p["nota"], "fundo_da_pagina_dela": p["doadora"]} for p in reais],
+rel = {"paginas": [{"n": p["n"], "nota": p["nota"], "fundo_da_pagina_dela": p.get("dela") or p["doadora"], "mestre": p["mestre"]} for p in reais],
        "medidas": REL, "avisos": AVISOS, "caderno": [reais[0]["n"], reais[-1]["n"]], "total_livro": reais[-1]["n"]}
 (RAIZ / "cadernos/fotografia/relatorio.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"Fotografia {reais[0]['n']}–{reais[-1]['n']} ({len(reais)} pp.)")

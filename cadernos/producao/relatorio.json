@@ -1,274 +1,340 @@
 {
  "paginas": [
   {
-   "n": 80,
-   "nota": "Capa do caderno",
-   "fundo_da_pagina_dela": null
-  },
-  {
-   "n": 81,
-   "nota": "Crédito",
-   "fundo_da_pagina_dela": null
-  },
-  {
    "n": 82,
-   "nota": "S1 Conceito de produção",
-   "fundo_da_pagina_dela": 154
+   "nota": "Capa do caderno",
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
   },
   {
    "n": 83,
-   "nota": "Conceito de produção (cont.)",
-   "fundo_da_pagina_dela": 155
+   "nota": "Crédito",
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
   },
   {
    "n": 84,
-   "nota": "Tabela deitada Agenda da equipe",
-   "fundo_da_pagina_dela": null
+   "nota": "S1 Conceito de produção",
+   "fundo_da_pagina_dela": 146,
+   "mestre": "A-Claro"
   },
   {
    "n": 85,
-   "nota": "Tabela deitada Agenda da equipe",
-   "fundo_da_pagina_dela": null
+   "nota": "Conceito de produção (cont.)",
+   "fundo_da_pagina_dela": 151,
+   "mestre": "A-Claro"
   },
   {
    "n": 86,
-   "nota": "Tabela deitada Agenda da equipe",
-   "fundo_da_pagina_dela": null
+   "nota": "Conceito de produção (cont.)",
+   "fundo_da_pagina_dela": 152,
+   "mestre": "A-Claro"
   },
   {
    "n": 87,
-   "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "nota": "Tabela deitada Agenda da equipe",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 88,
-   "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "nota": "Tabela deitada Agenda da equipe",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 89,
-   "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "nota": "Tabela deitada Agenda da equipe",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 90,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 91,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 92,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 93,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 94,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 95,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 96,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 97,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 98,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 99,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 100,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 101,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 102,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 103,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 104,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 105,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 106,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 107,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 108,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 109,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 110,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 111,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 112,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 113,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 114,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 115,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 116,
    "nota": "Tabela deitada Cronograma",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 117,
-   "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "nota": "Tabela deitada Cronograma",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 118,
-   "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "nota": "Tabela deitada Cronograma",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 119,
-   "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "nota": "Tabela deitada Cronograma",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 120,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 121,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 122,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 123,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 124,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 125,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 126,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 127,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 128,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 129,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 130,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 131,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 132,
    "nota": "Tabela deitada Orçamento",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
   },
   {
    "n": 133,
+   "nota": "Tabela deitada Orçamento",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
+  },
+  {
+   "n": 134,
+   "nota": "Tabela deitada Orçamento",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
+  },
+  {
+   "n": 135,
+   "nota": "Tabela deitada Orçamento",
+   "fundo_da_pagina_dela": null,
+   "mestre": "A-Claro"
+  },
+  {
+   "n": 136,
    "nota": "Equipe",
-   "fundo_da_pagina_dela": null
+   "fundo_da_pagina_dela": null,
+   "mestre": "C-Livre"
+  },
+  {
+   "n": 137,
+   "nota": "Página em branco (paridade)",
+   "fundo_da_pagina_dela": 155,
+   "mestre": "A-Claro"
   }
  ],
  "medidas": [
@@ -295,14 +361,14 @@
    "blocos_de_colunas": 2
   },
   {
-   "pagina": 133,
+   "pagina": 136,
    "equipe_ultima_linha_mm": 195.5
   }
  ],
  "avisos": [],
  "caderno": [
-  80,
-  133
+  82,
+  137
  ],
- "total_livro": 133
+ "total_livro": 137
 }

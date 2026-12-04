@@ -157,7 +157,7 @@ def tabela(titulo, doc, chave, paginas=None, folha_por_pagina=False):
         i = 0
         while i < len(blocos):
             if pg is None:
-                pg = nova(sem_fundo=True, nota=f"Tabela deitada {titulo}")
+                pg = nova(tipo="tabela", nota=f"Tabela deitada {titulo}")
                 X0 = L.mancha(pg["n"])[0]
                 primeira = k_img == 0
                 if primeira:     # faixa do título: 40 mm, base junto da tabela (ajuste 3, como a p.175)
@@ -207,14 +207,14 @@ def tabela_em_pe(titulo, pecas, xa, xb, corpo0, chave):
     h_tit = 65 * 0.597 / MM + (len(lns) - 1) * 49 / MM
     k_img = 0
     if h_tit + 20 + alt_total <= L.PE - L.TOPO:
-        pg = nova(nota=f"Tabela {titulo}")
+        pg = nova(tipo="tabela", nota=f"Tabela {titulo}")
         x0, x1 = L.mancha(pg["n"])
         y_base = (L.TOPO + L.PE) / 2 - (h_tit + 20 + alt_total) / 2 + h_tit
         texto(pg, [x0, y_base - 60, x1, y_base], [L.P(est, t) for t in lns], vertical="base")
         y = y_base + 20
         limite = L.PE
     else:
-        pg = nova(nota=f"Tabela {titulo}")
+        pg = nova(tipo="tabela", nota=f"Tabela {titulo}")
         x0, x1 = L.mancha(pg["n"])
         texto(pg, [x0, 8.0, x1, L.BASE_TITULO], [L.P(est, t) for t in lns], vertical="base")
         y, limite = 73.5, L.PE
@@ -228,7 +228,7 @@ def tabela_em_pe(titulo, pecas, xa, xb, corpo0, chave):
         fim = blocos[j][2]
         h = (fim - ini) / MM * s
         if h > limite - y and y > L.TOPO + 0.1:
-            pg = nova(nota=f"Tabela {titulo} (cont.)")
+            pg = nova(tipo="tabela", nota=f"Tabela {titulo} (cont.)")
             x0, x1 = L.mancha(pg["n"])
             y = L.TOPO
             continue
@@ -270,7 +270,7 @@ if len(reais) % 2:      # §12 "páginas novas sempre em pares"
     reais = [p for p in PAGS if not p.get("fantasma")]
 L.previa(reais, RAIZ / "saida/Melchior_Assistencia_previa.pdf", AVISOS)
 X.gravar(reais, RAIZ / "saida/Melchior_Assistencia.idml", {"Texto": {"FontStyle": "Regular", "PointSize": "14", "Leading": "16.33"}})
-rel = {"paginas": [{"n": p["n"], "nota": p["nota"], "fundo_da_pagina_dela": p["doadora"]} for p in reais],
+rel = {"paginas": [{"n": p["n"], "nota": p["nota"], "fundo_da_pagina_dela": p.get("dela") or p["doadora"], "mestre": p["mestre"]} for p in reais],
        "medidas": REL, "avisos": AVISOS, "caderno": [reais[0]["n"], reais[-1]["n"]], "total_livro": reais[-1]["n"]}
 (RAIZ / "cadernos/assistencia/relatorio.json").write_text(json.dumps(rel, ensure_ascii=False, indent=1), encoding="utf-8")
 print(f"Assistência {reais[0]['n']}–{reais[-1]['n']} ({len(reais)} pp.)")
