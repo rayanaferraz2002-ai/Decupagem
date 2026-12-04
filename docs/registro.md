@@ -215,3 +215,9 @@
 - Regras em `templates/modelos.yaml → ajustes_aprovacao`. Amostra: `cadernos/arte_v3/ajustes_amostra.yaml` → `saida/Melchior_Arte_ajustes_amostra.pdf`.
 - Signo: faltavam Melchior 5 (mel_1–5), Moritz 6 (mor_3–8), Mascarada 2 (mas_3–4) → `indesign/arte/links/imagens/signo_completo/`.
 - Aguardando "aprovado".
+
+## 04/12 — Recebido: versão APROVADA pela cliente (PDF)
+- `patterns/aprovado/Melchior_Caderno_de_Arte_final_fundos_APROVADO.pdf` — 83 pp. (142–224), InDesign 22, editada à mão pela Rayana.
+- Difere da saída do gerador (87 pp.): diagramação própria (papéis com fita, colagens, tabelas pequenas). É a BASE dos 4 ajustes.
+- A amostra de 04/12 (`saida/Melchior_Arte_ajustes_amostra.pdf`) foi feita sobre o gerador → refazer sobre a versão aprovada.
+- Bloqueio: precisa do .idml (ou pacote .indd + Links) desta versão para editar sem mudar o design.
