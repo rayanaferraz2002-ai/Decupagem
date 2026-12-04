@@ -235,3 +235,8 @@
 - Drive (pasta do livro): índice "Texto livro" (Google Doc, só títulos); pastas por caderno; Direção = Google Doc "Cópia de Caderno de Direção" + roteiro decupado (PDF, 9 pp., texto de roteiro, não é tabela).
 - Testes: `indesign/aprovado/teste_direcao.py` → `saida/Melchior_Direcao_teste_padrao.pdf` (M2 Justificativa, M3 continuação, Equipe).
 - Gladly Mailed: só o subconjunto do PDF aprovado (prévia); a fonte é Adobe Fonts, não está no Drive.
+
+## 04/12 — Correções da Rayana nos testes
+- Legenda no modelo dela; texto corrido sem itálico; sem cor de fundo; Equipe sem fundo (ela coloca); "EQUIPE" do doc = Equipe Técnica; Gladly ativa no InDesign.
+- Seções curtas: lógica do Todos os Sons → modelos S1 Seção / S2 Seção curta (propostos) em docs/padrao.md.
+- Testes refeitos: S1 Justificativa + M3 continuação + S2 Logline + Equipe Técnica.

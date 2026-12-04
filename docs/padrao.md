@@ -28,11 +28,11 @@ Toda correção da Rayana entra aqui (seção 12) e vale para as próximas pági
 
 | Mestre | Fundo | Uso |
 |---|---|---|
-| **A-Claro** | Fundo-Claro RGB 236/234/230 sangrado + folio | padrão: pranchas, texto corrido, tabelas, personagens |
-| **B-Mundo** | Mundo-Cor RGB 78/88/54 + folio | aberturas de seção (Titulo-Divisao) e páginas de biotipo |
+| **A-Claro** | (Fundo-Claro: **não usar como cor de fundo**, 04/12) + folio | padrão: pranchas, texto corrido, tabelas, personagens |
+| **B-Mundo** | (Mundo-Cor: **não usar como cor de fundo**, 04/12) + folio | aberturas de seção (Titulo-Divisao) e páginas de biotipo |
 | **C-Livre** | sem fundo; só o folio | capa do caderno, crédito, moodboards de página inteira |
 
-Na prática, quase toda página tem uma **textura de fundo sangrada** por cima do mestre (seção 6).
+**Sem cor de fundo (04/12).** O fundo das páginas é o do último livro: as texturas da seção 6. Página sem textura fica branca.
 
 ## 3. Numeração (folio)
 
@@ -43,8 +43,9 @@ Na prática, quase toda página tem uma **textura de fundo sangrada** por cima d
 ## 4. Tipografia
 
 Famílias usadas: **Gladly Mailed** (títulos e anotações manuscritas), **Gladly Mailed Two** (variação dos
-títulos "Signo Plástico" e "Moritz"), **Alegreya Italic** (texto, legendas, subtítulo, equipe) e **Work Sans
-Regular** (folio). Todo o texto vai em **Black** (K100). A Gladly Mailed é Adobe Fonts e não vem no pacote.
+títulos "Signo Plástico" e "Moritz"), **Alegreya Regular** (texto corrido), **Alegreya Italic** (legendas,
+subtítulo, equipe) e **Work Sans Regular** (folio). Todo o texto vai em **Black** (K100). A Gladly Mailed é
+Adobe Fonts: está ativa no InDesign da Rayana; nas prévias daqui usa-se o subconjunto do PDF aprovado.
 
 | Estilo | Fonte | Corpo/entrelinha **usado** | Alinhamento | Uso |
 |---|---|---|---|---|
@@ -56,7 +57,7 @@ Regular** (folio). Todo o texto vai em **Black** (K100). A Gladly Mailed é Adob
 | Titulo-Fino | Gladly Mailed | 61/74 | esquerda | "Life Style" |
 | Titulo-Fino-Sobre | Gladly Mailed | **65/49** | esquerda | título de local/ambiente com 2 linhas ("Túmulo / de Moritz") |
 | Subtitulo | **Alegreya Italic** 20/24 (o estilo diz Work Sans; foi trocado localmente em todas as ocorrências) | — | esquerda | rótulo ao lado do título: "biotipo", "Planta Baixa", "Dressing", "Desenho de figurino", "Maquiagem" |
-| Texto | Alegreya Italic | **14/16,33** (ajuste 04/12) | justificado, última linha à esquerda, sem hifenização | texto corrido |
+| Texto | **Alegreya Regular** (sem itálico, 04/12) | **14/16,33** (ajuste 04/12) | justificado, última linha à esquerda, sem hifenização | texto corrido |
 | Legenda / Legenda-Branca | Alegreya Italic | 9/10,8 | esquerda | legendas numeradas e crédito de imagem |
 | Anotacao | Gladly Mailed | **20/22 na base**; nas pranchas o corpo acompanha o original (9–27) | esquerda | anotações manuscritas, rótulos sobre imagens, frases-chave |
 | Anotacao (crédito) | **Alegreya** (troca local) | 9–12 | esquerda | "Imagens retiradas do Pinterest" dentro das pranchas |
@@ -123,7 +124,17 @@ Coordenadas na página **D**. Na E, subtrai-se 9,9 mm em x. Os modelos são os d
 | **Prancha** | 163–170, 172–187, 191–203, 205–219 | material visual com anotações | Titulo-Fino-50 65 pt, caixa de 170 mm com base em y ≈ 62–68; imagem em coluna de 136 mm ou na mancha; anotações extraídas do original; papel/fita opcionais |
 | **Personagem (figurino/maquiagem)** | 191, 202, 205, 211, 213 | abre bloco de um personagem | Titulo-Caixa 85/61 + Subtitulo ao lado |
 | **Tabela** | 162, 171, 175, 178, 181, 188, 204, 212, 220–223 | planilha | Titulo-Fino-50 (ou Titulo-Fino-Sobre) + **print da planilha** na largura da mancha (170,1 mm). Com o ajuste 3, gira 90° se ficar abaixo de 8 pt |
-| **Equipe** | 224 (E) | fecha o caderno | fundo equipe.png; Titulo-Divisao "Equipe / de Arte" em [12,2 87,7 180,8 149,7]; função/nome centrados em [33,7 145,8 160,2 237,3] |
+| **Equipe** | 224 (E) | fecha o caderno; também Equipe Técnica (abertura do livro) | **sem fundo**: a Rayana cria e coloca a imagem (04/12); Titulo-Divisao "Equipe / de Arte" em [12,2 87,7 180,8 149,7]; função/nome centrados em [33,7 145,8 160,2 237,3] |
+
+### Modelos propostos a partir do Todos os Sons (04/12, AGUARDANDO APROVAÇÃO)
+
+Lógica do TdS (pp. 7–24): **cada seção começa em página nova**, com o título no alto e o texto logo abaixo.
+Seções muito curtas (Logline, Storyline) ficam sozinhas na página, num bloco centrado.
+
+| Modelo | Quando | Composição |
+|---|---|---|
+| **S1 Seção** | seção com texto (Apresentação, Justificativa, Objetivos, Público-alvo, Sinopse, Argumento, Conceito…) | Titulo-Fino-50 65 pt alinhado à esquerda na mancha, base em y 64,7 (mesma base dos títulos de prancha 151/197/213); Texto 14/16,33 na mancha de y 73,5 até 274,2 (73,5 = início da imagem nas pranchas). Se sobrar texto, continua em M3 |
+| **S2 Seção curta** | texto de até ~10 linhas (Logline, Storyline, Características) | Titulo-Fino-50 65 pt centrado (como no Signo Plástico) + Texto na coluna de 126,5 mm do M2, centrada; título e texto formam um bloco centrado na altura da mancha, com 8,8 mm entre a base do título e o texto |
 
 ## 8. Imagens e legendas
 
@@ -133,9 +144,8 @@ Coordenadas na página **D**. Na E, subtrai-se 9,9 mm em x. Os modelos são os d
 - Espaço entre imagens empilhadas: 3,4–3,5 mm. Entre colunas: 4,0 mm.
 - Resolução mínima para a gráfica: 300 ppi. Abaixo disso, avisar.
 - **Legenda (ajuste 1, 04/12): sempre sobre a imagem**, no modelo que ela já usa nas pp. 149, 153 e 157:
-  - Alegreya Italic 9/10,8, **sem fundo**, preto;
+  - Alegreya Italic 9/10,8, **sem fundo**, preto (modelo dela, confirmado em 04/12);
   - 4,2 mm para dentro da borda esquerda da imagem, com a linha de base ≈ 4,4 mm acima da borda inferior;
-  - em imagem escura, Paper (branco);
   - uma legenda por imagem, com o número "(n)" do original e o texto sem alteração;
   - imagem sem legenda: "Imagem retirada do Pinterest".
 - Crédito em prancha ("Imagens retiradas do Pinterest") continua como está no original (Anotacao em Alegreya).
@@ -166,7 +176,8 @@ Coordenadas na página **D**. Na E, subtrai-se 9,9 mm em x. Os modelos são os d
 - Usar o mesmo fundo, no mesmo sentido, em duas páginas vizinhas.
 - Inserir número ímpar de páginas no meio do caderno (troca o lado das seguintes).
 - Pôr texto fora da mancha. A caixa da p.144 vai até 302,7 mm, mas o texto não pode passar de 274,2.
-- Usar Mundo-Texto, ud6 ou Direcional em elemento que imprime.
+- Usar Mundo-Texto, ud6 ou Direcional em elemento que imprime; usar Fundo-Claro ou Mundo-Cor como fundo de página.
+- Texto corrido em itálico.
 - Salvar imagens originais no GitHub (regra de 04/12: elas ficam no Drive e na pasta Links local).
 - Rodar cadernos em paralelo, ou passar de etapa sem o "aprovado" escrito.
 
@@ -176,4 +187,10 @@ Coordenadas na página **D**. Na E, subtrai-se 9,9 mm em x. Os modelos são os d
 |---|---|---|
 | 04/12 | Os 4 ajustes da seção 10 valem como regra | livro inteiro |
 | 04/12 | Páginas novas sempre em pares | livro inteiro |
-| 04/12 | **A CONFIRMAR:** legenda no modelo das pp. 149/153/157 (texto direto sobre a imagem), no lugar da etiqueta clara da amostra de 04/12, que não fazia parte do sistema dela | livro inteiro |
+| 04/12 | Legenda no modelo dela (pp. 149/153/157): texto direto sobre a imagem, sem etiqueta | livro inteiro |
+| 04/12 | Texto corrido **sem itálico** (Alegreya Regular); só as legendas em itálico | livro inteiro |
+| 04/12 | **Sem cor de fundo** (Fundo-Claro e Mundo-Cor fora); o padrão é o último livro (texturas) | livro inteiro |
+| 04/12 | Página Equipe **sem fundo**: a Rayana cria e coloca a imagem | Equipe de cada caderno e Equipe Técnica |
+| 04/12 | A lista "EQUIPE" do documento da Direção é a **Equipe Técnica** do livro (abertura) | abertura do livro |
+| 04/12 | Seções curtas seguem a lógica do Todos os Sons (modelos S1/S2, aguardando aprovação) | todos os cadernos |
+| 04/12 | Gladly Mailed ativa no InDesign | — |

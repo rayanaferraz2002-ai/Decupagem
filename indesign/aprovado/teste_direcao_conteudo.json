@@ -10,7 +10,7 @@
  "equipe": {
   "titulo": [
    "Equipe",
-   "de Direção"
+   "Técnica"
   ],
   "itens": [
    [
@@ -60,5 +60,9 @@
    "Acreditamos que ao representar um personagem, experimenta-se novas possibilidades de existência e, simultaneamente, enxerga-se partes de si mesmo sobre o outro experimentado. Uma relação, por assim dizer, extremamente consciente. Dessa forma, as máscaras são uma possibilidade de sair de si e observar a morte de forma coletiva e voltar para si, agora em relação com o coletivo.",
    "Em conclusão, o curta compreende o suicidio como um fator popular e social, sendo socialmente conectado pela descrença em um futuro coletivo. Como caminho, apresenta-se a caracterização como uma emancipação imagética que coletiviza o agente produtor da caricatura sem a perda da sua existência individual e nesse sentido, o força a experimentação de diferentes imagens possíveis para si. E o que é imaginar-se diferente senão a palpitação desejante de um futuro por vir?"
   ]
+ },
+ "logline": {
+  "titulo": "Logline",
+  "texto": "Um estudante em estado de luto é incentivado pelo fantasma de seu amigo a suicidar-se, mas, quando ele está proximo de sua morte, uma pessoa Mascarada aborda-o."
  }
 }
