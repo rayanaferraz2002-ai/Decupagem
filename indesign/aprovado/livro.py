@@ -10,6 +10,7 @@ Nada de estilo novo: só os estilos de parágrafo dela, com as trocas locais que
 (Titulo-Fino-50 a 65 pt, Equipe/Subtitulo em Alegreya Italic, Titulo-Capa 129/90) e o ajuste 2 (Texto 14/16,33 Regular).
 """
 import copy
+import functools
 import io
 import pathlib
 import re
@@ -68,8 +69,13 @@ def mancha(n):
     return MANCHA[lado(n)]
 
 
+@functools.lru_cache(maxsize=None)
+def _larg1(txt, fonte):
+    return FNT[fonte].text_length(txt, 1.0)
+
+
 def largura(txt, fonte, corpo):
-    return FNT[fonte].text_length(txt, corpo)
+    return _larg1(txt, fonte) * corpo
 
 
 # ---------------------------------------------------------------- parágrafos e linhas
@@ -104,7 +110,17 @@ def _larg_pal(pal, est, corpo):
     return sum(largura(s, _fonte_run(est, it), corpo) for s, it in pal)
 
 
+_QL = {}
+
+
 def quebra_linhas(par, larg_pt):
+    chave = (par["est"], repr(par["runs"]), round(larg_pt, 3))
+    if chave not in _QL:
+        _QL[chave] = _quebra(par, larg_pt)
+    return _QL[chave]
+
+
+def _quebra(par, larg_pt):
     est = par["est"]
     corpo = EST[est][1]
     esp = largura(" ", EST[est][0], corpo)
