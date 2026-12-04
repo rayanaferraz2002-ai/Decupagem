@@ -1,0 +1,20 @@
+# ETAPA 3 — PILOTO: uma página de cada modelo, acrescentadas a uma CÓPIA do IDML da Rayana (pp. 142–159 intactas).
+# A numeração do piloto é sequencial (160 em diante); a coluna "final" diz onde a página fica no espelho (Etapa 2).
+# imagem: "pdf:<arquivo>#<página>" (página inteira, 200 dpi) · "pdf:…#<p>!apara" (tira só a margem branca) · "arq:<arquivo>"
+base_idml: patterns/layouts_rayana_v2/Melchior_Caderno_de_Arte.idml
+links_dir: indesign/arte_v3/Links
+links_uri: "file:C:/Users/rodri/Desktop/RENAN/Pasta%20Melchior_Caderno_de_Arte/Links/"   # mesma pasta dos vínculos dela
+historias:
+  figurino: {fonte: materiais/textos/todos_os_textos.txt, de: "A proposta visual para o figurino", ate: "MOODBOARD", estilo: Texto}
+paginas:
+  - {final: 160, modelo: M10_signo, titulo: Signo Plástico, imagens: ["arq:indesign/arte/links/imagens/mascarada_signo_1.jpg", "arq:indesign/arte/links/imagens/mascarada_signo_2.jpg"], anotacao: "Nebulosidade\rTecidos turvos"}
+  - {final: 161, modelo: M6_divisao, titulo: "Produção\rde Arte"}
+  - {final: 162, modelo: P3, titulo: Tabela de Ambientes, tabela: {arquivo: materiais/planilhas/tabela_ambientes.xlsx, aba: Página1, cabecalho: 2}}
+  - {final: 163, modelo: P1, titulo: "Referências\rArquitetônicas", imagens: ["pdf:refs/drive/arte/ref_arquitetonicas.pdf#2"]}
+  - {final: 164, modelo: P4_par, imagens: ["pdf:materiais/compactados/desenho_producao.pdf#2!apara"]}
+  - {final: 174, modelo: P2, sobre: Túmulo de Moritz, titulo: Planta Baixa, imagens: ["pdf:materiais/compactados/plantas_baixas.pdf#5", "pdf:materiais/compactados/plantas_baixas.pdf#9"]}
+  - {final: 193, modelo: M2_divisao_texto, titulo: Figurino, historia: figurino}
+  - {final: 194, modelo: M3_texto, historia: figurino, continua: true}
+  - {final: 177, modelo: P3, sobre: Túmulo de Moritz, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_cenografia.xlsx, aba: Túmulo Moritz, cabecalho: 2}}
+  - {final: 196, modelo: M5_moodboard, titulo: Moodboard, imagens: ["pdf:materiais/compactados/moodboard_figurino.pdf#2"]}
+  - {final: 232, modelo: P5_equipe, titulo: Equipe de Arte, equipe: {fonte: materiais/textos/equipe_arte.txt}}

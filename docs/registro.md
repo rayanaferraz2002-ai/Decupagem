@@ -1,0 +1,230 @@
+# Registro de recebimentos
+
+## 2026-12-02 — Mensagem 1 (contexto)
+- Contexto do projeto, regras e specs preliminares → `CLAUDE.md`, `templates/modelos.yaml` (só specs dadas; resto `null`).
+- Nada baixado do Drive.
+
+## 2026-12-02 — Pedido: documento-base InDesign
+- Rayana: modelos virão em .idml.
+- Gerado `indesign/base/Melchior_base.idml` + `criar-documento-base.jsx` via `indesign/gerar_base.py` (lê `modelos.yaml`).
+- Valores usados: A4 210×297, sangria 5 mm, páginas espelhadas (para margens espelhadas), FOGRA39, preset PDF/X-4 (só no .jsx). Margens = 0 (não medidas).
+- IDML não testado em InDesign (não há InDesign aqui); .jsx é o caminho garantido.
+
+## 2026-12-02 — Todos os Sons (miolo final de impressão)
+- Recebido por upload: `Todos_Os_Sons_MIOLO_FINAL_IMPRESSÃO (1).pdf` (323 pp, 221 MB). Atalho em `refs/` (fora do git).
+- Medido: PDF/X-4; OutputIntent Coated FOGRA39 (ISO 12647-2:2004); 323 páginas simples, todas iguais;
+  TrimBox 595,28×841,89 pt = 210×297 mm; sangria 5 mm; área de marcas ~7,4 mm além da sangria. Gerado no InDesign 20.1.
+- Conclusão: **páginas simples confirmado** (não spreads).
+- Drive: pasta "Capa livro" com `1.png` e `2.png` (~47 MB cada), não baixados (grandes demais para o conector).
+- Pasta do material de Arte: só `Moodboards figurino - Melchior.pdf` visível; demais pastas vazias.
+
+## 2026-12-02 — Rascunho do Caderno de Arte
+- Medido no TdS (Caderno de Arte, pp. 154–307): estrutura página a página; fontes Bebas Neue / Poiret One / Work Sans;
+  corpos (títulos 60/55/50/30, texto 12/25 justificado, legenda 9/10,8, folio 14); moldura branca 1,08 pt; folio a 15 mm da externa;
+  cores (vermelho RGB 173/26/23, azul do texto 13/71/107) → swatches PROVISÓRIOS `Mundo-Cor`/`Mundo-Texto`.
+- Fundo claro do TdS é imagem ("areia"); no rascunho `Fundo-Claro` é só marcação.
+- Gerado: `cadernos/arte/plano.yaml` (42 pp, 142–183), `indesign/arte/montar-caderno.jsx`, `dados/arte.json`, `saida/arte_rascunho.pdf`.
+- Fontes OFL (Google Fonts) em `fontes/` para a prévia.
+- Pedido da Rayana: doc com espaços em branco e direcionais; ela completa no InDesign.
+
+## 2026-12-02 — Print da capa do Caderno de Arte
+- Guardado: `patterns/arte-capa-print.webp` (print de tela, baixa resolução — serve para leitura, não para medir).
+- Leitura: par de páginas; foto (rosto) na metade de baixo, papel amassado na de cima; fita crepe, cogumelo desenhado
+  atravessando a lombada, bilhete manuscrito recortado na página direita. Título manuscrito branco "Caderno / DE ARTE"
+  embaixo à esquerda; crédito manuscrito "por Mariana Pastore e Rosa Albergaria" embaixo à direita.
+- Arquivo em alta: Drive "Capa livro" 1.png / 2.png (~47 MB cada) — falta upload aqui para medir.
+
+## 2026-12-02 — Texturas
+- `patterns/texturas/textura-papel-amassado.jpg` → fundo do mestre A-Claro (`links/papel.jpg`, girada para retrato).
+- `patterns/texturas/textura-imagem-concreto.jpg` → "textura na imagem toda": uso a confirmar (sobreposição nas fotos? modo de mesclagem?).
+- Ambas 2000×1333 px → ~155–165 ppi em A4+sangria: **abaixo dos 300 ppi** da gráfica. Pedir versões maiores.
+
+## 2026-12-02 — Textos do Caderno de Arte (Google Doc "CONCEITO DE FIGURINO")
+- Exportado verbatim → `cadernos/arte/textos/_original_doc.md`; separado em `conceito_arte.md` (6 parágrafos, 725 palavras)
+  e `figurino.md` (10 parágrafos, 835 palavras). Conferido: texto idêntico ao original (só quebras de bloco).
+- `*itálico*` do Doc (títulos de obras) vira Italic no InDesign (GREP), sem alterar o texto.
+- Diagramação: 1º parágrafo na caixa de cor; demais correm em quadros encadeados. Conceito de Arte pp. 144–147,
+  Figurino pp. 170–173. Páginas ajustadas para caber (plano: 44 pp, 142–185). Gerador avisa se sobrar texto.
+- Pastas do Drive "melchior" (personagem), "produção de arte" (ambiente) e "cartela de cores": vazias para o conector.
+- Textura de concreto: Rayana pediu para deixar sem por enquanto.
+
+## 2026-12-02 — IDML (abre sem script)
+- Rayana não conseguiu usar o script → `indesign/gerar_idml.py` gera `Melchior_arte_rascunho.idml` com os mesmos dados
+  (mestres, cores, estilos, camadas, quadros de imagem, textos encadeados, folio automático, textura vinculada).
+- Verificado aqui: 179 XML bem formados; geometria redesenhada a partir do próprio IDML confere com a prévia.
+  NÃO testado em InDesign (não disponível aqui).
+- IDML: ordem das camadas estava CERTA (1ª listada = de baixo; confirmado pela Rayana); mudança desfeita. Conteúdo não aparece: em diagnóstico. Textura precisou ser revinculada à mão (link relativo não resolve).
+- IDML abriu e funciona no InDesign da Rayana (conteúdo aparece). Ela está montando a capa no arquivo.
+- Abertura: 2 quadros (um por página, até a lombada), pois a capa vem em 1.png + 2.png.
+
+## 02/12 — direcional de design (capa do caderno + mockup "Conceito de Arte")
+- Recebido: print da capa (já no arquivo) e mockup da capa de subcapítulo verde.
+- Medido no mockup (print baixa res.): verde RGB 78/88/54 → Mundo-Cor; entrelinha do texto ≈ 14 pt → Texto/Texto-Branco 12/14; título centrado em 2 linhas, texto em coluna 56,4–147,1 mm a partir de 150 mm → modelo caixa_texto.
+- Plano: capas Produção de Arte e Figurino passam a caixa_texto verde; títulos em caixa alta/baixa; páginas de texto reacomodadas (43 pp, 142–184).
+
+## 02/12 — textura do verde + equipe
+- Recebido: textura de concreto/líquen (1500×1019 px) → `indesign/arte/links/concreto.jpg` (girada 90° p/ retrato). Mestre B-Mundo, modo **Multiply** (pedido da Rayana). ~120 ppi: pedir versão em alta.
+- Drive: "equipe de arte/Documento sem título" → página Equipe de Arte (texto literal). Moodboards figurino PDF (11,7 MB) não baixa pelo conector (limite 10 MB). Pastas melchior / ambiente / produção de arte seguem vazias para o conector.
+
+## 02/12 — textura não aparecia no IDML
+- Causa: vínculo relativo `file:links/…` não resolve no InDesign. Correção: imagens (texturas e as que a Rayana mandar) passam a ir EMBUTIDAS no IDML (base64). Plano aceita `imagens: [arquivo, …]` por página, na ordem dos quadros (arquivos em `indesign/arte/links/`).
+
+## 02/12 — moodboard geral
+- Recebido: colagem pronta do moodboard (1414×2000 px, A4 → ~171 ppi) → `indesign/arte/links/imagens/148_moodboard.jpg`. Rayana: "só vamos ter um".
+- Plano: 2 moodboards → 1 página inteira (modelo abertura_pagina, sem título), p. 147; uma página texto_imagem do Conceito saiu para manter a paridade. Caderno: 41 pp (142–182).
+- 02/12 — Conceito de Arte sem imagens (Rayana). Concept dos Personagens vira capa verde de 1 p. Caderno: 39 pp (142–180).
+
+## 02/12 — prancha do Melchior (Drive: melchior/Melchior.pdf, 5 pp, 8,4 MB) → refs/drive/melchior/
+- Imagens extraídas (pdfimages; ~115–290 ppi nativos) → `indesign/arte/links/imagens/148–151_*.jpg`; Body language recortado como na prancha (render 300 dpi).
+- Créditos copiados literalmente da prancha para as legendas. Frases da prancha ("Rosto de criança, atividades de adulto", "Doçura e dureza que coexistem", "Introspecção contemplativa", "Dinâmicas de amizade adolescente", "Corpo aflito, um pouco deprimido", "Se movimenta de forma ansiosa e jovial") ainda SEM lugar nos modelos.
+- Sobraram (modelos têm menos quadros): biotipo 4, lifestyle 2, body language 4, signo plástico/aplicação 6 (5 recortes com transparência).
+- Modelo titulo_imagens: legenda ganhou altura até a base da imagem 4 (créditos longos). Legendas viraram parâmetro `{legenda|padrão}`.
+
+## 02/12 — personagens Moritz e Mascarada (Drive: Moritz.pdf 7,6 MB, Mascarada.pdf 5,4 MB → refs/drive/)
+- Rayana: ok deixar fotos de fora; frases das pranchas entram "como rascunho"; Elemento Específico sai do livro.
+- Bloco do personagem = 4 pp (biotipo · life style · body language · signo plástico) × Melchior, Moritz, Mascarada (pp. 148–159).
+- Imagens recortadas como nas pranchas (render 300 dpi) ou extraídas cruas → `links/imagens/moritz_*`, `mascarada_*`. Créditos e frases copiados literalmente (inclusive grafias do original).
+- Novo estilo Anotacao/Anotacao-Branca (Gladly Mailed 20/22) — SEM MEDIDA, pendência. Campo `{notas}` em personagem, titulo_imagens, titulo_imagens_topo.
+- Caderno: 45 pp (142–186).
+
+## 03/12 — recomeço estratégico
+- Rayana fez um doc com todo o material e links das imagens; vai desenhar os LAYOUTS no InDesign (fundos no Photoshop, 220×307 mm, 300 ppi).
+- Gerado arquivo de layouts: `cadernos/layouts/plano.yaml` (um exemplar de cada modelo, conteúdo real do Melchior) → `indesign/layouts/Melchior_layouts_rascunho.idml` → `saida/Melchior_Layouts.zip` (IDML + Links + Fontes + LEIA-ME).
+- Próximo: receber o IDML de layouts dela → medir e reescrever `templates/modelos.yaml` → montar o caderno a partir do doc.
+
+## 03/12 — arquivo em branco
+- Pedido: arquivo vazio com as especificações da ref. → `cadernos/branco/plano.yaml` (20 pp vazias, mestre C-Livre) → `saida/Melchior_Arte_em_branco.zip`.
+- Margens no modelos.yaml: topo 21,1 / base 22,8 / interna 24,9 — medidas da caixa de texto da página de texto do TdS (p. 157); externa 15. Agora entram como guias de margem no IDML.
+- 03/12 — Arquivo em branco passa a levar SÓ O TEXTO corrido (conceito_arte pp.142–143, figurino 144–145, quadros = margens, encadeados) + 4 pp livres.
+- 03/12 — Arquivo novo só com os TEXTOS dos modelos (so_texto: sem cores/fundos/imagens; textos em Black; rótulo L01–L14 na camada Direcionais) → saida/Melchior_Modelos_Texto.zip.
+
+## 03/12 — doc "TODOS OS TEXTOS" (Google Doc 1X4Z…, renomeado) → cadernos/arte/textos/_todos_os_textos_doc.md (export intocado)
+- Estrutura: Ficha catalográfica · Capa (2 folhas) · Conceito Arte Geral (divisão + texto) · Moodboard · Concept dos Personagens (divisão; Melchior, Moritz, Mascarada) ·
+  Produção de Arte (divisão; tabela Espaço e Ambiente; 6 ambientes: Túmulo de Moritz, Túmulo Desconhecido, 13 Almas, Cruz Alta, Capela das 13 Almas, Jardim do Cemitério —
+  cada um: desenho de produção, ref. arquitetônicas, ref. locação, planta baixa, props, dressing, cartela, memorial) · Figurino (divisão; Conceito de Figurino e Maquiagem; moodboard;
+  por personagem: desenho, cartela, acessórios, props, maquiagem, kit, memorial) · Mapa de Arte · Orçamento · Equipe.
+- Os links de cada ambiente/personagem são OS MESMOS (um PDF por categoria). Acima de 10 MB (não baixa pelo conector): Desenho de produção 19 MB, Desenhos de figurino 13 MB,
+  Cartela cenografia 12 MB, Moodboards figurino 11,7 MB.
+- 03/12 — Rascunhos (SUGESTÃO, não medida) dos 12 layouts → saida/layouts_rascunhos.png (ferramentas/rascunhos_layouts.py).
+
+## 03/12 — layouts da Rayana v1 (Drive: pasta 1Gowv…) → patterns/layouts_rayana_v1/
+- Recebido: Melchior_Modelos_Texto.idml (31 pp; pp. 2–16 vazias; layouts nas pp. 17–32), Papel.png e Papel 2.png (2554×3625 px, 300 ppi, PNG transparente: papel rasgado com fita; Papel.png com manchas ciano/magenta).
+- Feitos por ela: L01 capa (imagem no par, título 113/82 com "DE ARTE" em caixa-alta, crédito 25/28 à direita); L02 divisão (Fundo.png, título 94/65, texto 54,5–145,2 × 175,2–295,2);
+  L03 NOVO "texto corrido com imagem" (texto 24,9–195 × 21,1–189; imagem sangrada no pé 210–302); L04 imagem inteira (Fundo 4.png + imagem + Papel.png com o título).
+- Não mexidos: personagem, life style, body language, desenho de produção, moodboard, referências, cartela, tabela, texto+imagem, equipe (→ desdobrar seguindo o rascunho).
+- Estilos: nenhum estilo alterado; corpos são substituições locais (113, 94, 25). Cores dos títulos nesse arquivo eram Black (arquivo só-texto) → cor real a confirmar.
+- FALTAM os vínculos: Fundo.png, Fundo 4.png, Fundo 5.png, CADERNO DE ARTE.png, Moodboard 2 arte - Melchior_.png.
+- modelos.yaml: estilos Titulo-Capa, Titulo-Capa-Credito, Titulo-Divisao; modelos abertura, caixa_texto, abertura_pagina atualizados; novo texto_base_imagem (dela).
+
+## 03/12 — vínculos dos layouts v1 + PDF exportado → patterns/layouts_rayana_v1/
+- Recebido (chat): 10 imagens (webp ~1409×2000 px ≈ 170 ppi, comprimidas pelo chat) → Links/: CADERNO DE ARTE.png, Fundo.png (concreto + mão),
+  Fundo 4.png (concreto liso), Fundo 5.png (concreto + tinta amarela/rosa + fita), Moodboard 2 arte - Melchior_.png; extras sem uso no IDML:
+  papel bolinhas, papel Trident "tirar lixo", concreto mão (variante); cópias do chat de Papel/Papel_2 (já tínhamos em 300 ppi).
+  Identificação feita comparando com as páginas do PDF (diferença de pixels).
+- Recebido: Melchior_Modelos_Texto.pdf (31 pp, exportado do InDesign) e o IDML de novo (idêntico ao anterior).
+- Medido no PDF: títulos e texto em Black (CMYK 0/0/0/100); corpo dos textos em Alegreya Italic 12; folio Work Sans 14 Black.
+- modelos.yaml: Titulo-Capa, Titulo-Capa-Credito, Titulo-Divisao → cor Black; Texto → Italic e Black; caixa_texto usa Texto (escuro), não Texto-Branco.
+- O PDF mostra também, sem fundo, os layouts 21–31: Melchior (personagem), Life Style, Body Language, Ambiente 1/Desenho de produção,
+  Acessórios, Referências, Cartela de Cores, Memorial Descritivo, texto, Equipe de Arte.
+
+## 03/12 — Layouts v2: desdobrados L05–L14 no estilo dela → saida/Melchior_Layouts_v2.zip
+- Achado: no IDML dela as páginas ÍMPARES ficam à ESQUERDA (folio a 15 mm da borda esquerda). L02 e L04 foram medidos em
+  página esquerda → corrigidos no modelos.yaml (espelhados para a convenção "página direita"). L03 (pág. direita) estava certo.
+- Geradores: `fundo:` por modelo/página (imagem sangrada, camada Fundo); elemento `papel` (PNG transparente com fita,
+  posicionado pela mancha de papel — medida em px no PNG dela); PNG embutido mantendo transparência; alinhamento `externa`.
+- DELA: L01 capa (CADERNO DE ARTE.png), L02 (Fundo.png), L03 (Fundo 5.png), L04 (Fundo 4.png + Moodboard 2 + Papel.png).
+- COMPLETADO (minha proposta, a aprovar): L05 personagem (papel bolinhas + papel sob o nome), L06 Life Style (concreto liso + papel),
+  L07 Body Language (concreto tinta), L08 desenho de produção (papel com fita no lugar da caixa branca), L09 6 imagens (papel Trident + papel),
+  L10 referências (concreto mão 2 + papel), L11 cartela (concreto liso + papel), L12 tabela, L13 texto+imagem (concreto tinta), L14 equipe (papel bolinhas).
+- Todos os estilos em Black (medido no PDF dela). Arquivos: indesign/arte/links/fundos/.
+
+## 03/12 — Caderno de Arte completo (rascunho 92 pp, 142–233) — pedido: "papel só no moodboard; diagramar tudo com variação de fundo"
+- Papel com fita retirado de todos os modelos, menos abertura_pagina (moodboard). Desenho de produção volta com caixa branca (título alargado 20–180 mm).
+- Plano refeito pelo doc "TODOS OS TEXTOS": capa · Conceito (divisão + texto) · Moodboard · Concept dos Personagens (Melchior, Moritz,
+  Mascarada: biotipo, life style, body language, signo plástico) · Produção de Arte (tabela; ref. arquitetônicas; ref. locação; props ×4; dressing;
+  6 ambientes: desenho de produção + planta + cartela + memorial) · Figurino (divisão; conceito; moodboard; por personagem: desenho, cartela,
+  acessórios, props, maquiagem, kit, memorial) · Mapa de Arte · Orçamento · Equipe.
+- Baixados do Drive (refs/drive/arte/, < 10 MB): acessórios, cartelas de figurino, kit, maquiagem (MAKE), props cenografia, props figurino,
+  ref. arquitetônicas, ref. locação → ferramentas/pranchas.py → 26 pranchas PNG (200 dpi, branco transparente) em links/imagens/pranchas/.
+- Espaço reservado (Rayana preenche, 03/12): desenho de produção (19 MB), plantas baixas (14 MB), dressing (33 MB), cartela cenografia (12 MB),
+  desenhos de figurino (13 MB), moodboard figurino (11,7 MB); tabelas (planilhas).
+- Fundos em rodízio por página (plano: fundos_rodizio); divisões e moodboards mantêm os fundos dos layouts dela.
+- Modelo cartela: título virou parâmetro {titulo|Cartela de Cores} → usado para todas as pranchas (título + 1 imagem inteira, `caber: true`).
+- Prévia e IDML com imagens reduzidas (rascunho): PDF 24 MB, IDML 41 MB. Entrega: saida/Melchior_Caderno_de_Arte.zip (não versionado, 61 MB).
+
+## 03/12 — Produção de Arte separada por ambiente (Rayana: "as imagens dos ambientes estão no mesmo PDF")
+- 6 blocos (Túmulo de Moritz, Túmulo Desconhecido, 13 Almas, Cruz Alta, Capela das 13 Almas, Jardim do Cemitério), cada um:
+  desenho de produção (par) · ref. arquitetônicas · ref. locação · planta baixa · props · dressing · cartela · memorial → espaços reservados.
+- Caderno: 115 pp (142–256). Blocos têm 9 pp: nos que começariam em página ímpar, a ref. arquitetônicas vem ANTES do par do desenho.
+- Pranchas gerais já baixadas (ref. arquitetônicas, ref. locação, props ×4) não dizem o ambiente → ficaram antes dos blocos.
+
+## 03/12 — v2 da Rayana (Drive 10Aa10…): Melchior_Caderno_de_Arte (.indd/.idml/.pdf + Links) → patterns/layouts_rayana_v2/
+- Ela diagramou as pp. 142–159 (capa → Body Language da Mascarada). Pede para continuar dali, APROVANDO ETAPA POR ETAPA.
+- Baixado: IDML (6,8 MB), latinha.png, "A beautiful old abandoned grave.jpg". > 10 MB (não baixa): PDF 20 MB, Divisao 1.png, Fundo - destaque.png,
+  Fundo 6.png, Fundo 4/5.png (estes já temos).
+- Medido: Titulo-Capa 129 pt; divisão (p.148) título [15–183,7 × 118,3–180,3] pág. esq.; Conceito (p.144) texto [36,6–163,1 × 182,7–302,7];
+  personagem (Melchior p.149) título 85 pt [34,4–55,6], imagens descem 7,4 mm, anotações a 24,9 mm; Life Style 61 pt; Body Language 65 pt (2 linhas);
+  Signo Plástico 78 pt [10–190 × 15,6–66,2] pág. esq. → estilos Titulo-Capa/Signo/Body/LifeStyle/Personagem no modelos.yaml.
+- Fundos v2: personagem = "Fundo - destaque"; divisão = "Divisao 1"; moodboard = "Fundo 6"; demais: o MESMO fundo nas 2 páginas do par,
+  uma cópia espelhada (Fundo 4, papel bolinhas, Fundo 5) ou página lisa. latinha.png = adereço (p.151).
+- Gerador: fundos_por_par (espelhado na pág. esquerda), fundo "nenhum", estilo/estilos com parâmetro ({estilo_titulo|…}).
+- ETAPA 1 (pp. 160–168) → saida/Melchior_Arte_etapa1_160-168.(idml|pdf), saida/etapa1_160-168.png. Aguarda aprovação.
+
+## 03/12 — "não vamos focar nos fundos, só na diagramação dos textos e fotos"
+- `sem_fundos: true` no plano → sem fundo por página, sem cor/textura de mestre (fundos ficam com a Rayana).
+- Etapa 1 (pp. 160–168) refeita sem fundos → `saida/Melchior_Arte_etapa1_160-168.(idml|pdf)`, `saida/etapa1_160-168.png`.
+- Etapa 2 (pp. 169–178) = 1º ambiente, Túmulo de Moritz: abertura + desenho de produção (par) + ref. arquitetônicas + ref. locação
+  + planta + props + dressing + cartela + memorial (10 pp; todo ambiente abre em ímpar). Imagens > 10 MB no Drive → quadros reservados.
+  → `saida/Melchior_Arte_etapa2_169-178.(idml|pdf)`, `saida/etapa2_169-178.png`. Aguardando aprovação.
+
+## 03/12 — Novo briefing em etapas (0–5). Etapa 0 = acesso → `docs/etapa0_acesso.md`.
+- 03/12: recebidos 6 PDFs compactados (desenho de produção, plantas, dressing, cartela cenografia, moodboard e desenhos de figurino) → materiais/compactados/ (mapa em docs/etapa0_acesso.md).
+- 03/12: Etapa 0 aprovada; Etapa 1 (padrão) → docs/etapa1_padrao.md.
+- 03/12: Etapa 1 aprovada (corpos locais, 1ª ocorrência como medida, RGB só aviso). Etapa 2 → docs/etapa2_espelho.md; planilhas em materiais/planilhas/.
+- 03/12: Etapa 2 aprovada (P1–P5 ok; Capela-memorial e Mascarada-maquiagem pulados; nota da maquiagem como Anotacao).
+  Etapa 3 (piloto) → `indesign/continuar_idml.py` acrescenta páginas a uma CÓPIA do IDML dela (DOM 22.0), imagens VINCULADAS
+  (URI = pasta Links dela). Geometria nova em `modelos_v3`. Saída: `cadernos/arte_v3/`, `saida/Melchior_Arte_piloto.zip`.
+
+## 03/12 — Etapa 3 ajustada + Etapa 4 (seção Produção de Arte)
+- Pedido: "mantenha as tabelas originais, os textos dos pdfs devem entrar com a fonte manuscrita como anotacao".
+- Tabelas: formatação da planilha original (fundos, cor e corpo da fonte, negrito, alinhamento, mesclagens, larguras, título da planilha mantido, cabeçalho de 2 linhas repetido). Cores viram amostras "Tab RRGGBB".
+- Pranchas PDF: texto retirado da imagem e recolocado como texto vivo em Anotacao (Anotacao-Branca quando o original é claro), mesma posição/rotação, corpo proporcional.
+- Produção de Arte gerada: pp. 160–191 (32 pp.), `cadernos/arte_v3/producao_arte.yaml` → `Melchior_Caderno_de_Arte_producao_arte.idml` + prévia. Memorial da Capela pulado → tudo depois de 188 sobe 1 página (Figurino passa a começar em 192, página par).
+
+## 03/12 — Produção de Arte aprovada com ajustes + seção 2 (Figurino)
+- Respostas: título "Túmulo Moritz" na aba Memorial 13 almas = mantém; caixa do orçamento no memorial geral = mantém; erros das pranchas = corrigir; títulos = ok.
+- Correções aplicadas no texto das pranchas (Anotacao): Iorqure→Iorque, públiva→pública, hitória→história, Línquen→Líquen, Máscarada→Mascarada, "Imagem retiradas"→"Imagens retiradas", Protótiipo→Protótipo. Retirado o texto-modelo "Title" esquecido na cartela da Capela.
+- Tabelas: agora são PRINTS das planilhas originais (LibreOffice → PNG 300 dpi, vinculados), não tabelas novas ("as tabelas são os prints mesmo").
+- Cartelas de cor: página aparada; cartela única girada 90° ocupando a mancha (≈1,2× maior); duas cartelas empilhadas e centralizadas.
+- Figurino: pp. 192–224 (33 pp.) acrescentadas ao IDML da Produção → `Melchior_Caderno_de_Arte_figurino.idml` (142–224). Plano `cadernos/arte_v3/figurino.yaml`.
+
+## 03/12 — Figurino aprovado + seção 3 (Mapa, Orçamento, Equipe)
+- "ignore isso, ok, aprovado": p. 198 fica como está; cartelas giradas ok.
+- Seção 3: pp. 225–228 (Mapa de Arte; Orçamento real; Orçamento de produção de arte; Equipe de Arte), prints das planilhas (planilha comprida = páginas do print emendadas). IDML acumulado `Melchior_Caderno_de_Arte_final.idml` = pp. 142–228 (87 pp.).
+
+## 03/12 — Versão COM FUNDOS / identidade (PDF dela 142–159)
+- Recebido: `Melchior_Caderno_de_Arte.pdf` (18 pp., 142–159) → `patterns/layouts_rayana_v2/pdf/`. Pasta Links do Drive (Fundo 4/5/6, Divisao 1, Fundo - destaque: 10–12 MB, o conector não baixa) → as mesmas imagens foram extraídas do PDF para a prévia (`patterns/layouts_rayana_v2/fundos_do_pdf/`).
+- Regra (templates/modelos.yaml → fundos): quadros de fundo copiados das páginas dela. M2 = concreto_mao (p.144); M6 = Divisao 1 (p.148); M5 = concreto_liso + Fundo 6 (p.147); pranchas de Melchior = Fundo 4 (150–151), Moritz = papel_bolinhas (154–155), Mascarada = Fundo 5 (158); demais = mestre A (papel). Pranchas e prints em Multiply (o branco some no papel).
+- Saída: `Melchior_Caderno_de_Arte_final_fundos.idml` (142–228) + prévia 160–228.
+
+## 03/12 — "intercale os fundos"
+- Páginas sem fundo de modelo alternam pelo nº da página entre os fundos dela: Fundo 4 → papel (mestre) → papel_bolinhas → Fundo - destaque → Fundo 5; nunca dois iguais seguidos (moodboards alternam concreto_liso+Fundo 6 com o ciclo). Divisões mantêm Divisao 1 / concreto_mao; desenho de produção sem fundo. Substitui os fundos por "mundo" de personagem.
+
+## 04/12 — Ajustes pós-aprovação da arte (amostra para aprovação)
+- Pedido: legendas sobre a imagem; Texto 14/16,33; tabelas ≥ 8 pt (girar 90°); signo com TODAS as imagens.
+- Regras em `templates/modelos.yaml → ajustes_aprovacao`. Amostra: `cadernos/arte_v3/ajustes_amostra.yaml` → `saida/Melchior_Arte_ajustes_amostra.pdf`.
+- Signo: faltavam Melchior 5 (mel_1–5), Moritz 6 (mor_3–8), Mascarada 2 (mas_3–4) → `indesign/arte/links/imagens/signo_completo/`.
+- Aguardando "aprovado".
+
+## 04/12 — Recebido: versão APROVADA pela cliente (PDF)
+- `patterns/aprovado/Melchior_Caderno_de_Arte_final_fundos_APROVADO.pdf` — 83 pp. (142–224), InDesign 22, editada à mão pela Rayana.
+- Difere da saída do gerador (87 pp.): diagramação própria (papéis com fita, colagens, tabelas pequenas). É a BASE dos 4 ajustes.
+- A amostra de 04/12 (`saida/Melchior_Arte_ajustes_amostra.pdf`) foi feita sobre o gerador → refazer sobre a versão aprovada.
+- Bloqueio: precisa do .idml (ou pacote .indd + Links) desta versão para editar sem mudar o design.
+
+## 04/12 — Recebido: IDML da versão APROVADA
+- `patterns/aprovado/Melchior_Caderno_de_Arte_final_fundos_APROVADO.idml` (83 pp., 42 spreads, páginas espelhadas; par = esquerda).
+- Inventário por página: `indesign/aprovado/inventario.py` → `inventario.json`.
+- Medido: Texto 144–146 com 14 pt LOCAL e entrelinha 14 (estilo 12/14); Figurino 189–190 em 12/14. Tabelas = prints a 170 mm (Moritz: 6,3 pt).
+- Nova amostra dos 4 ajustes sobre a versão aprovada: `indesign/aprovado/amostra.py` → `saida/Melchior_Arte_ajustes_sobre_aprovado.pdf` (substitui a de antes).
+- Pendente: paridade (página inserida em número ímpar troca o lado das seguintes).

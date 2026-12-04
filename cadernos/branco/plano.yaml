@@ -1,0 +1,12 @@
+# Arquivo em branco com as especificações + SÓ O TEXTO corrido (quadros nas margens, encadeados, estilo Texto).
+caderno: branco
+primeira_pagina: 142
+paginas:
+  - {modelo: branco, texto: conceito_arte, paragrafos: "1-"}
+  - {modelo: branco, texto: conceito_arte, paragrafos: "1-"}
+  - {modelo: branco, texto: figurino, paragrafos: "1-"}
+  - {modelo: branco, texto: figurino, paragrafos: "1-"}
+  - {modelo: branco}
+  - {modelo: branco}
+  - {modelo: branco}
+  - {modelo: branco}

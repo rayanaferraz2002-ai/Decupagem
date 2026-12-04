@@ -1,0 +1,20 @@
+# Arquivo de LAYOUTS para a Rayana desenhar no InDesign: um exemplar de cada modelo de templates/modelos.yaml,
+# com conteúdo real do Melchior. Ela ajusta, devolve o IDML e as medidas voltam para o modelos.yaml.
+# Cabeçalho rosa de cada página (camada Direcionais, não imprime) = nome do modelo + DELA (layout da Rayana, 03/12) ou COMPLETADO (desdobrado por mim no estilo dela).
+caderno: layouts
+primeira_pagina: 2          # par → os modelos de 2 pp abrem em página esquerda
+paginas:
+  - {modelo: abertura, rotulo: "L01 · Capa — DELA", d: "Capa", imagens: ["imagens/capa_caderno_arte.jpg"], credito: "por Maria Pastore\re Rosa Albergaria"}
+  - {modelo: caixa_texto, rotulo: "L02 · Divisão + texto — DELA", titulo: "Conceito\rde Arte", texto: conceito_arte, paragrafos: "1"}
+  - {modelo: texto_base_imagem, rotulo: "L03 · Texto corrido + imagem no pé — DELA", texto: conceito_arte, paragrafos: "2-5"}
+  - {modelo: abertura_pagina, rotulo: "L04 · Imagem de página inteira — DELA", titulo: "Moodboard", d: "Imagem de página inteira", imagens: ["imagens/moodboard_2.png"]}
+  - {modelo: personagem, rotulo: "L05 · Personagem — COMPLETADO", titulo: "Melchior", sub: "biotipo", d: "Biotipo", imagens: ["imagens/148_biotipo_1_acervo.jpg", "imagens/148_biotipo_2_teenage_smokers.jpg", "imagens/148_biotipo_3_boxers.jpg"], legenda: "(1) Acervo pessoal (2) Teenage smokers (1994), de Ed Templeton (3) Boxers (2001), de Nicolai Howalt", notas: "Rosto de criança, atividades de adulto\rDoçura e dureza que coexistem"}
+  - {modelo: titulo_imagens, rotulo: "L06 · Título + 4 imagens — COMPLETADO", titulo: "Life Style", sobre: "", d: "Life style", imagens: ["imagens/149_lifestyle_3_42nd_street.jpg", "imagens/149_lifestyle_1_teenager_asleep.jpg", "imagens/149_lifestyle_2_pinterest.jpg", "imagens/149_lifestyle_4_caio.jpg"], legenda: "(1) 42nd Street Series (1970-80), de Larry Clark (2) Teenager asleep (1976), de Larry Clark (3) Imagem retiradas do Pinterest (4) Caio (2024), dir. Clar Kowarick e Anita Monteiro", notas: "Introspecção contemplativa\rDinâmicas de amizade adolescente"}
+  - {modelo: titulo_imagens_topo, rotulo: "L07 · Título no topo + 2 imagens — COMPLETADO", titulo: "Body Language", sobre: "", d: "Body language", imagens: ["imagens/150_body_1_billy_mann.jpg", "imagens/150_body_2_taste_of_tea.jpg"], legenda: "(1) Billy Mann (1963), de Larry Clark (2) The taste of tea (2004), dir. Katsuhito Ishii", notas: "Corpo aflito, um pouco deprimido\rSe movimenta de forma ansiosa e jovial"}
+  - {modelo: desenho_producao, rotulo: "L08 · Desenho de produção — COMPLETADO", titulo: "Ambiente 1", d: "Desenho de produção — par de páginas"}
+  - {modelo: moodboard, rotulo: "L09 · 6 imagens — COMPLETADO", titulo: "Acessórios", sub: "", d: "Imagem"}
+  - {modelo: elemento, rotulo: "L10 · Referências — COMPLETADO", titulo: "Referências", sub: "arquitetônicas", d: "Referência"}
+  - {modelo: cartela, rotulo: "L11 · Cartela de cores — COMPLETADO", d: "[CORES] Amostras da cartela + código HEX"}
+  - {modelo: tabela, rotulo: "L12 · Tabela — COMPLETADO", titulo: "Memorial Descritivo", d: "[TABELA] da planilha original"}
+  - {modelo: texto_imagem, rotulo: "L13 · Texto + imagem — COMPLETADO", texto: conceito_arte, paragrafos: "6-7"}
+  - {modelo: equipe, rotulo: "L14 · Equipe — COMPLETADO", titulo: "Equipe de Arte", equipe: "Direção de arte\rMaria Pastore e Rosa Albergaria\rFigurino\rMaria Pastore e Rosa Albergaria\rAssistente de arte\rGuilherme Fonseca\rMaquiagem\rDuda Pellegrino"}

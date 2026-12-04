@@ -1,0 +1,386 @@
+[
+ {
+  "numero": 169,
+  "lado": "direita",
+  "modelo": "caixa_texto",
+  "mestre": "B-Mundo",
+  "elementos": [
+   {
+    "tipo": "texto",
+    "box": [
+     26.3,
+     118.3,
+     195.0,
+     180.3
+    ],
+    "estilo": "Titulo-Divisao",
+    "conteudo": "Túmulo de\rMoritz",
+    "paragrafos": [
+     [
+      "Túmulo de",
+      "Titulo-Divisao"
+     ],
+     [
+      "Moritz",
+      "Titulo-Divisao"
+     ]
+    ]
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     46.9,
+     182.7,
+     173.4,
+     302.7
+    ],
+    "estilo": "Texto",
+    "conteudo": "",
+    "corpo": true,
+    "paragrafos": []
+   }
+  ]
+ },
+ {
+  "numero": 170,
+  "lado": "esquerda",
+  "modelo": "desenho_producao",
+  "mestre": "C-Livre",
+  "elementos": [
+   {
+    "tipo": "imagem",
+    "box": [
+     -5,
+     -5,
+     425,
+     302
+    ],
+    "d": "Desenho de produção — Túmulo de Moritz (a preencher)",
+    "spread": true
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     20.0,
+     128.4,
+     180.0,
+     149.5
+    ],
+    "estilo": "Titulo-Caixa-Cor",
+    "alinhamento": "centro",
+    "conteudo": "Túmulo de Moritz",
+    "fundo": "Paper",
+    "fundo_box": [
+     20.0,
+     120.7,
+     180.0,
+     174.6
+    ],
+    "spread": true,
+    "paragrafos": [
+     [
+      "Túmulo de Moritz",
+      "Titulo-Caixa-Cor"
+     ]
+    ]
+   },
+   {
+    "tipo": "texto",
+    "box": [
+     20.0,
+     151.7,
+     180.0,
+     165.8
+    ],
+    "estilo": "Titulo-Caixa-40",
+    "alinhamento": "centro",
+    "conteudo": "Desenho de Produção",
+    "spread": true,
+    "paragrafos": [
+     [
+      "Desenho de Produção",
+      "Titulo-Caixa-40"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "numero": 171,
+  "lado": "direita",
+  "modelo": "desenho_producao",
+  "mestre": "C-Livre",
+  "elementos": []
+ },
+ {
+  "numero": 172,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "texto",
+    "box": [
+     10.0,
+     15.6,
+     190.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Referências\rArquitetônicas",
+    "paragrafos": [
+     [
+      "Referências",
+      "Titulo-Body"
+     ],
+     [
+      "Arquitetônicas",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     73.5,
+     167.9,
+     278.0
+    ],
+    "d": "Referências Arquitetônicas — Túmulo de Moritz (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 173,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "texto",
+    "box": [
+     20.0,
+     15.6,
+     200.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Referências\rde Locação",
+    "paragrafos": [
+     [
+      "Referências",
+      "Titulo-Body"
+     ],
+     [
+      "de Locação",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     42.1,
+     73.5,
+     178.1,
+     278.0
+    ],
+    "d": "Referências de Locação — Túmulo de Moritz (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 174,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "texto",
+    "box": [
+     10.0,
+     15.6,
+     190.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Planta Baixa",
+    "paragrafos": [
+     [
+      "Planta Baixa",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     73.5,
+     167.9,
+     278.0
+    ],
+    "d": "Planta Baixa — Túmulo de Moritz (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 175,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "texto",
+    "box": [
+     20.0,
+     15.6,
+     200.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Props",
+    "paragrafos": [
+     [
+      "Props",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     42.1,
+     73.5,
+     178.1,
+     278.0
+    ],
+    "d": "Props — Túmulo de Moritz (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 176,
+  "lado": "esquerda",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "texto",
+    "box": [
+     10.0,
+     15.6,
+     190.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Dressing",
+    "paragrafos": [
+     [
+      "Dressing",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     31.900000000000006,
+     73.5,
+     167.9,
+     278.0
+    ],
+    "d": "Dressing — Túmulo de Moritz (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 177,
+  "lado": "direita",
+  "modelo": "cartela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "texto",
+    "box": [
+     20.0,
+     15.6,
+     200.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Cartela de Cores",
+    "paragrafos": [
+     [
+      "Cartela de Cores",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "imagem",
+    "box": [
+     42.1,
+     73.5,
+     178.1,
+     278.0
+    ],
+    "d": "Cartela de Cores — Túmulo de Moritz (a preencher)"
+   }
+  ]
+ },
+ {
+  "numero": 178,
+  "lado": "esquerda",
+  "modelo": "tabela",
+  "mestre": "A-Claro",
+  "elementos": [
+   {
+    "tipo": "texto",
+    "box": [
+     10.0,
+     15.6,
+     190.0,
+     66.2
+    ],
+    "vertical": "base",
+    "estilo": "Titulo-Body",
+    "alinhamento": "centro",
+    "conteudo": "Memorial\rDescritivo",
+    "paragrafos": [
+     [
+      "Memorial",
+      "Titulo-Body"
+     ],
+     [
+      "Descritivo",
+      "Titulo-Body"
+     ]
+    ]
+   },
+   {
+    "tipo": "tabela",
+    "box": [
+     15.300000000000011,
+     73.5,
+     184.8,
+     272.0
+    ],
+    "d": "[TABELA] Memorial descritivo — Túmulo de Moritz (a preencher)"
+   }
+  ]
+ }
+]

@@ -1,0 +1,44 @@
+# VERSÃO COM FUNDOS (pedido 03/12) — mesmo conteúdo de figurino.yaml + fundos/identidade das páginas da Rayana (templates/modelos.yaml → fundos)
+com_fundos: true
+# ETAPA 4 — PRODUÇÃO, seção 2: FIGURINO (espelho da Etapa 2, pp. 193–226 → 192–225, por causa do memorial da Capela pulado).
+# Acrescentada ao IDML da seção 1 (Produção de Arte, aprovada 03/12), que já contém as páginas da Rayana (142–159) intactas.
+# Títulos = nomes do doc "TODOS OS TEXTOS"; sobretítulo = personagem (grafia Moritz/Mascarada aprovada).
+base_idml: cadernos/arte_v3/Melchior_Caderno_de_Arte_producao_arte_fundos.idml
+prefixo_id: fgf
+links_dir: indesign/arte_v3/Links
+correcoes: {"Iorqure": "Iorque", "públiva": "pública", "hitória": "história", "Línquen": "Líquen", "Máscarada": "Mascarada", "Imagem retiradas": "Imagens retiradas", "Protótiipo": "Protótipo"}   # "corrija" (03/12)
+remover: ["Title"]
+links_uri: "file:C:/Users/rodri/Desktop/RENAN/Pasta%20Melchior_Caderno_de_Arte/Links/"
+historias:
+  figurino: {fonte: materiais/textos/todos_os_textos.txt, de: "A proposta visual para o figurino", ate: "MOODBOARD", estilo: Texto}
+paginas:
+  - {final: 192, modelo: M2_divisao_texto, titulo: Figurino, historia: figurino}
+  - {final: 193, modelo: M3_texto, historia: figurino, continua: true}
+  - {modelo: M5_moodboard, titulo: Moodboard, imagens: ["pdf:materiais/compactados/moodboard_figurino.pdf#2"]}
+  - {modelo: M5_moodboard, titulo: Moodboard, imagens: ["pdf:materiais/compactados/moodboard_figurino.pdf#3"]}
+  - {modelo: M5_moodboard, titulo: Moodboard, imagens: ["pdf:materiais/compactados/moodboard_figurino.pdf#4"]}
+  - {modelo: M5_moodboard, titulo: Moodboard, imagens: ["pdf:materiais/compactados/moodboard_figurino.pdf#6"]}
+  - {modelo: M5_moodboard, titulo: Moodboard, imagens: ["pdf:materiais/compactados/moodboard_figurino.pdf#7"]}
+  - {modelo: M5_moodboard, titulo: Moodboard, imagens: ["pdf:materiais/compactados/moodboard_figurino.pdf#8"]}
+  # Melchior
+  - {modelo: P2, sobre: Melchior, mundo: melchior, titulo: Desenho de Figurino, imagens: ["pdf:materiais/compactados/desenhos_figurino.pdf#2", "pdf:materiais/compactados/desenhos_figurino.pdf#3", "pdf:materiais/compactados/desenhos_figurino.pdf#4", "pdf:materiais/compactados/desenhos_figurino.pdf#5"]}
+  - {modelo: P2, sobre: Melchior, mundo: melchior, titulo: Cartela de Cores, imagens: ["pdf:refs/drive/arte/cartela_figurino.pdf#2!apara", "pdf:refs/drive/arte/cartela_figurino.pdf#4!apara"], grande: true}
+  - {modelo: P1, sobre: Melchior, mundo: melchior, titulo: Acessórios, imagens: ["pdf:refs/drive/arte/acessorios.pdf#2", "pdf:refs/drive/arte/acessorios.pdf#3"]}
+  - {modelo: P1, sobre: Melchior, mundo: melchior, titulo: Props, imagens: ["pdf:refs/drive/arte/props_figurino.pdf#3", "pdf:refs/drive/arte/props_figurino.pdf#4", "pdf:refs/drive/arte/props_figurino.pdf#5"]}
+  - {modelo: P1, sobre: Melchior e Moritz*, mundo: melchior, titulo: Maquiagem, imagens: ["pdf:refs/drive/arte/maquiagem.pdf#2", "pdf:refs/drive/arte/maquiagem.pdf#3"], anotacao: "*Referente à cena 2 (FMT1)"}
+  - {modelo: P1, sobre: Melchior, mundo: melchior, titulo: Kit da Personagem, imagens: ["pdf:refs/drive/arte/kit_personagem.pdf#2", "pdf:refs/drive/arte/kit_personagem.pdf#3"]}
+  - {modelo: P3, sobre: Melchior, mundo: melchior, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_figurino.xlsx, aba: Melchior}}
+  # Moritz
+  - {modelo: P2, sobre: Moritz, mundo: moritz, titulo: Desenho de Figurino, imagens: ["pdf:materiais/compactados/desenhos_figurino.pdf#6", "pdf:materiais/compactados/desenhos_figurino.pdf#7"]}
+  - {modelo: P2, sobre: Moritz, mundo: moritz, titulo: Cartela de Cores, imagens: ["pdf:refs/drive/arte/cartela_figurino.pdf#3!apara"], grande: true}
+  - {modelo: P1, sobre: Moritz, mundo: moritz, titulo: Acessórios, imagens: ["pdf:refs/drive/arte/acessorios.pdf#4"]}
+  - {modelo: P1, sobre: Moritz, mundo: moritz, titulo: Maquiagem, imagens: ["pdf:refs/drive/arte/maquiagem.pdf#5"]}
+  - {modelo: P1, sobre: Moritz, mundo: moritz, titulo: Kit da Personagem, imagens: ["pdf:refs/drive/arte/kit_personagem.pdf#4"]}
+  - {modelo: P3, sobre: Moritz, mundo: moritz, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_figurino.xlsx, aba: Moritz}}
+  # Mascarada (sem maquiagem — decisão 03/12)
+  - {modelo: P2, sobre: Mascarada, mundo: mascarada, titulo: Desenho de Figurino, imagens: ["pdf:materiais/compactados/desenhos_figurino.pdf#8"]}
+  - {modelo: P2, sobre: Mascarada, mundo: mascarada, titulo: Cartela de Cores, imagens: ["pdf:refs/drive/arte/cartela_figurino.pdf#5!apara"], grande: true}
+  - {modelo: P1, sobre: Mascarada, mundo: mascarada, titulo: Acessórios, imagens: ["pdf:refs/drive/arte/acessorios.pdf#5"]}
+  - {modelo: P1, sobre: Mascarada, mundo: mascarada, titulo: Props, imagens: ["pdf:refs/drive/arte/props_figurino.pdf#2"]}
+  - {modelo: P1, sobre: Mascarada, mundo: mascarada, titulo: Kit da Personagem, imagens: ["pdf:refs/drive/arte/kit_personagem.pdf#5"]}
+  - {modelo: P3, sobre: Mascarada, mundo: mascarada, titulo: Memorial Descritivo, tabela: {arquivo: materiais/planilhas/memorial_figurino.xlsx, aba: Mascarada}}

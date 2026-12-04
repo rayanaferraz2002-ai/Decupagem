@@ -1,0 +1,12 @@
+# Regra 04/12: imagens originais NÃO vão para o GitHub (ficam no Drive / na pasta Links local)
+*.jpg
+*.jpeg
+*.JPG
+*.png
+*.PNG
+*.tif
+*.tiff
+*.psd
+*.zip
+materiais/compactados/
+refs/
