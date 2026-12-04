@@ -228,3 +228,10 @@
 - Medido: Texto 144–146 com 14 pt LOCAL e entrelinha 14 (estilo 12/14); Figurino 189–190 em 12/14. Tabelas = prints a 170 mm (Moritz: 6,3 pt).
 - Nova amostra dos 4 ajustes sobre a versão aprovada: `indesign/aprovado/amostra.py` → `saida/Melchior_Arte_ajustes_sobre_aprovado.pdf` (substitui a de antes).
 - Pendente: paridade (página inserida em número ímpar troca o lado das seguintes).
+
+## 04/12 — Padrão do sistema + testes (Direção)
+- Main: criado commit limpo (sem imagens originais nem .zip; .gitignore) a partir deste branch.
+- `docs/padrao.md`: sistema medido no IDML aprovado. CLAUDE.md, regra 0: consultar antes de diagramar.
+- Drive (pasta do livro): índice "Texto livro" (Google Doc, só títulos); pastas por caderno; Direção = Google Doc "Cópia de Caderno de Direção" + roteiro decupado (PDF, 9 pp., texto de roteiro, não é tabela).
+- Testes: `indesign/aprovado/teste_direcao.py` → `saida/Melchior_Direcao_teste_padrao.pdf` (M2 Justificativa, M3 continuação, Equipe).
+- Gladly Mailed: só o subconjunto do PDF aprovado (prévia); a fonte é Adobe Fonts, não está no Drive.
