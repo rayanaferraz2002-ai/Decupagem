@@ -254,3 +254,9 @@
 
 ## 04/12 — Direção aprovada
 - Rayana aprovou; capa "Caderno de Direção" reduzida para 108/75 (padrao.md §12). Storyboard recortado por linha da tabela (pp. 43–50, sem linha cortada). Livro com 51 pp.; Direção 6–51 (46 pp., par). Ppi baixo (análise/gráfico) segue como pendência.
+
+## 04/12 — Etapa 2: Caderno de Assistente de Direção (entregue p/ aprovação)
+- Recebido: 5 planilhas (links no doc da Direção) → `materiais/assistencia/dl/` (fora do git). Texto: Conceito (5 parágrafos) do doc da Direção.
+- `saida/Melchior_Assistencia_previa.pdf` + `.idml` (pp. 52–71, 20 pp.). Links: `saida/Links_Assistencia.zip`.
+- Tabelas = print da planilha (LibreOffice, 1 pág. de largura). Plano de filmagem em pé (8,8 pt); as outras deitadas (ajuste 3).
+- Capa "Caderno / de Assistente / de Direção" com corpo reduzido (§12). Pendências: crédito "por …", imagem de capa.
