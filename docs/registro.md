@@ -271,3 +271,6 @@
 ## 04/12 — Fotografia aprovada (no main) · Produção bloqueada
 - Produção: o doc da Direção (baixado de novo; sem mudança) só traz os títulos (Conceito de prod, agenda da equipe, cronograma, orçamento, equipe de prod); pasta do Drive vazia; busca no Drive sem arquivos de produção. Aguardando material.
 - 04/12 (Rayana: "use o livro de referência e as infos do Drive [pasta caderno de produção]"): a pasta só tem 2 subpastas vazias ("conceito de prod", "cronograma"); nada mais de produção no Drive. Montado o esqueleto (pp. 80–87) na ordem do doc, nomes como no TdS; tudo pendente (ver cadernos/producao/relatorio.json).
+- 04/12 Produção: recebidos 5 links (conceito, equipe, agenda, cronograma, orçamento) → `materiais/producao/dl/` (fora do git). Caderno pp. 80–93 (14 pp.).
+  Prévia/IDML da Produção **fora do git** (a agenda traz telefones e contatos de emergência). Agenda sem CPF/saúde/alimentação/endereço/data (colunas do TdS p.147; a confirmar).
+  Abertos: cronograma (aba MELCHIOR, 70 semanas) sai a 1,6 pt deitado; orçamento (aba Melchior) a 5,7–6,8 pt deitado (6 pp.).

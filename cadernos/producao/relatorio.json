@@ -12,54 +12,97 @@
   },
   {
    "n": 82,
-   "nota": "PENDENTE Conceito de produção",
+   "nota": "S1 Conceito de produção",
    "fundo_da_pagina_dela": 154
   },
   {
    "n": 83,
-   "nota": "PENDENTE Agenda da equipe",
+   "nota": "Conceito de produção (cont.)",
    "fundo_da_pagina_dela": 155
   },
   {
    "n": 84,
-   "nota": "PENDENTE Cronograma",
-   "fundo_da_pagina_dela": 198
+   "nota": "Tabela deitada Agenda da equipe",
+   "fundo_da_pagina_dela": null
   },
   {
    "n": 85,
-   "nota": "PENDENTE Orçamento",
-   "fundo_da_pagina_dela": 199
+   "nota": "Tabela deitada Agenda da equipe",
+   "fundo_da_pagina_dela": null
   },
   {
    "n": 86,
-   "nota": "PENDENTE Equipe de produção",
-   "fundo_da_pagina_dela": 182
+   "nota": "Tabela deitada Cronograma",
+   "fundo_da_pagina_dela": null
   },
   {
    "n": 87,
-   "nota": "Página em branco (paridade)",
-   "fundo_da_pagina_dela": 183
+   "nota": "Tabela deitada Orçamento",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 88,
+   "nota": "Tabela deitada Orçamento",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 89,
+   "nota": "Tabela deitada Orçamento",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 90,
+   "nota": "Tabela deitada Orçamento",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 91,
+   "nota": "Tabela deitada Orçamento",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 92,
+   "nota": "Tabela deitada Orçamento",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 93,
+   "nota": "Equipe",
+   "fundo_da_pagina_dela": null
   }
  ],
  "medidas": [
   {
    "capa_corpo": 92,
    "capa_entrelinha": 64
+  },
+  {
+   "tabela": "Agenda da equipe",
+   "corpo_pt": 9.1,
+   "giro": true
+  },
+  {
+   "tabela": "Cronograma",
+   "corpo_pt": 1.6,
+   "giro": true
+  },
+  {
+   "tabela": "Orçamento",
+   "corpo_pt": 5.7,
+   "giro": true
+  },
+  {
+   "pagina": 93,
+   "equipe_ultima_linha_mm": 195.5
   }
  ],
- "avisos": [],
+ "avisos": [
+  "Cronograma: 1.6 pt mesmo deitada (abaixo de 8)",
+  "Orçamento: 5.7 pt mesmo deitada (abaixo de 8)"
+ ],
  "caderno": [
   80,
-  87
+  93
  ],
- "total_livro": 87,
- "falta": [
-  "[CONCEITO DE PRODUÇÃO — falta o texto (pasta 'conceito de prod' vazia). Entra no modelo S1/S2]",
-  "[AGENDA DA EQUIPE — falta a planilha (no TdS: função, nome, matrícula, telefone, contato). Entra no modelo Tabela]",
-  "[CRONOGRAMA — falta o arquivo (pasta 'cronograma' vazia). Entra no modelo Tabela]",
-  "[ORÇAMENTO — falta a planilha. Entra no modelo Tabela]",
-  "[EQUIPE DE PRODUÇÃO — faltam funções e nomes (modelo Equipe, sem fundo)]",
-  "imagem de capa",
-  "crédito"
- ]
+ "total_livro": 93
 }
