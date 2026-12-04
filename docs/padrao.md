@@ -201,3 +201,4 @@ Seções muito curtas (Logline, Storyline) ficam sozinhas na página, num bloco 
 | 04/12 | Formandos saem **com os números** (como no TdS) | pré-textuais |
 | 04/12 | Pode baixar do Drive o que for necessário (fora do git) | — |
 | 04/12 | Capa de caderno cujo título não cabe a 129 pt: **reduzir o corpo** só nessa capa (Direção: 108/75, override local sobre Titulo-Capa) | capas de caderno |
+| 04/12 | "Melhore a diagramação, use o Todos os Sons como referência": **mood board em grade** (TdS pp. 159–160), com a geometria do Life Style (2 colunas de 83 mm, calha 4,1, 3,4 mm entre imagens, imagens inteiras). 1ª página: título + colagem na mancha + grade; as demais imagens se dividem por igual entre as páginas seguintes, com o bloco centrado na altura | mood boards de todos os cadernos |

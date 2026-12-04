@@ -88,6 +88,82 @@ def moodboard():
     return out
 
 
+def _cabe(imgs, col, topo1, vao=3.4):
+    """Quantas páginas a grade ocupa com colunas de largura col (mesma regra de encaixe da grade)."""
+    pags, alt = 1, [topo1, topo1]
+    for a in imgs:
+        w, hpx = Image.open(a).size
+        h = col * hpx / w
+        c = 0 if alt[0] <= alt[1] else 1
+        if alt[c] + h > L.PE + 0.01:
+            c = 1 - c
+            if alt[c] + h > L.PE + 0.01:
+                pags, alt, c = pags + 1, [L.TOPO, L.TOPO], 0
+        alt[c] += h + vao
+    return pags
+
+
+def grade(titulo, colagem, imgs):
+    """Mood board em grade, como no Todos os Sons (pp. 159–160: título + imagens em 2 colunas).
+    Geometria do modelo Life Style dela (padrao.md §7): 2 colunas de 83 mm com 4 mm de calha; 3,4 mm entre
+    imagens empilhadas (§8). 1ª página: título S1 + a colagem na largura da mancha; o resto das imagens
+    entra inteiro (sem recorte), em ordem, sempre na coluna mais curta."""
+    COL, CALHA, VAO = 83.0, 4.1, 3.4
+    pg = nova(nota=f"Prancha {titulo}")
+    y = ns["titulo_s1"](pg, titulo)
+    x0, x1 = L.mancha(pg["n"])
+    im = Image.open(colagem)
+    h = (x1 - x0) * im.height / im.width
+    ns["imagem"](pg, [x0, y, x1, y + h], colagem, "topo", "mood board (colagem)")
+    topo = y + h + VAO * 2
+    # sem página órfã (TdS: páginas de grade cheias): as imagens que passam da 1ª página se dividem por igual
+    # entre as páginas de continuação
+    na1 = 0
+    alt = [topo, topo]
+    for a in imgs:
+        w, hpx = Image.open(a).size
+        h = COL * hpx / w
+        c = 0 if alt[0] <= alt[1] else 1
+        if alt[c] + h > L.PE + 0.01:
+            c = 1 - c
+            if alt[c] + h > L.PE + 0.01:
+                break
+        alt[c] += h + VAO
+        na1 += 1
+    resto = len(imgs) - na1
+    n_cont = _cabe(imgs[na1:], COL, L.TOPO) if resto else 0
+    por_pag = -(-resto // n_cont) if n_cont else 0
+    REL.append({"grade": {"1a_pagina": na1, "continuacao": n_cont, "por_pagina": por_pag}})
+    recuo = (170.1 - 2 * COL - CALHA) / 2
+    # 1º passo: posições (página, coluna, y, h); 2º: nas páginas de continuação o bloco fica centrado na altura
+    # da mancha (como título + tabela, §9); na 1ª página a grade segue logo abaixo da colagem
+    lay, pi, alturas, nesta = [], 0, [topo, topo], 0
+    for k, a in enumerate(imgs):
+        w, hpx = Image.open(a).size
+        h = COL * hpx / w
+        c = 0 if alturas[0] <= alturas[1] else 1
+        if k == na1 or (k > na1 and nesta >= por_pag):
+            pi, alturas, nesta, c = pi + 1, [L.TOPO, L.TOPO], 0, 0
+        elif alturas[c] + h > L.PE + 0.01:
+            c = 1 - c
+        lay.append((pi, c, alturas[c], h, a))
+        alturas[c] += h + VAO
+        nesta += 1
+    desloc = {}
+    for p in {l[0] for l in lay if l[0] > 0}:
+        fundo = max(y + h for q, _, y, h, _ in lay if q == p)
+        desloc[p] = ((L.PE - L.TOPO) - (fundo - L.TOPO)) / 2
+    pags = {0: pg}
+    for p, c, yy, h, a in lay:
+        if p not in pags:
+            pags[p] = nova(nota=f"{titulo} (cont.)")
+        g = pags[p]
+        gx0 = L.mancha(g["n"])[0]
+        cx = gx0 + recuo + (0 if c == 0 else COL + CALHA)
+        yy += desloc.get(p, 0)
+        ns["imagem"](g, [cx, yy, cx + COL, yy + h], a, "topo", "mood board")
+
+
 # ================================================================= CADERNO DE FOTOGRAFIA
 assert len(PAGS) % 2 == 1, "a capa do caderno precisa cair em página par (E)"
 capa = nova(sem_fundo=True, nota="Capa do caderno")
@@ -102,7 +178,8 @@ cred = nova(sem_fundo=True, nota="Crédito")
 direcional(cred, [110.0, 238.8, 179.0, 262.8], "[CRÉDITO — o doc não traz 'por …' para este caderno]")
 
 secao("Conceito de fotografia", [Ptx(p) for p in C["conceito"]])
-secao_imagens("Mood board de fotografia", moodboard(), "mood board")
+_mb = moodboard()
+grade("Mood board de fotografia", _mb[0], _mb[1:])
 pendente("Plantas de câmera e mapa de luz", "[PLANTAS DE CÂMERA E MAPA DE LUZ — o doc só traz o título e a pasta do Drive está vazia]")
 pendente("Equipe de fotografia", "[EQUIPE DE FOTOGRAFIA — o doc só traz o título; faltam funções e nomes (modelo Equipe, sem fundo)]")
 
