@@ -302,3 +302,12 @@
 - Correção (`desdobra._limpo`): papel/fita recriados como quadro mínimo (caminho + imagem + vínculo para
   Papel 3.png / fita.png), só com o giro dela; a escala foi para o caminho e a imagem. Posição: diferença ≤ 1 pt.
 - Regenerados todos os cadernos, parte1/parte2 e `saida/Melchior_Livro_InDesign.zip`. Teste: `saida/teste_7_direcao_papel_corrigido.idml`.
+
+## 2026-12-04 — Arquivo único do livro
+- Pedido: "um único arquivo com tudo dentro". `livro_idml.py` agora gera também `Melchior_Livro.idml` (pp. 1–236,
+  uma seção, numeração contínua): Direção, Assistência, Fotografia, Produção, Arte (IDML aprovado dela), paridade, Som,
+  Montagem, 3 brancas.
+- No Arte dela só os 26 quadros de papel + fita foram recriados limpos (mesma posição, giro e imagem; `desdobra._limpo`
+  sem escala). Nada mais do Arte foi alterado. Vínculos do Arte seguem para a pasta Links do Arte dela.
+- Verificado: XML válido, IDs sem repetição, páginas 1–236 em ordem, spreads pares começando em página par.
+- Partes 1/2 + scripts continuam no pacote como plano B.

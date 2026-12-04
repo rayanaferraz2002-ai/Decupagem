@@ -56,12 +56,57 @@ def spread(self_, pags):
             + "".join(pagina(*p) for p in pags) + "</Spread></idPkg:Spread>\n")
 
 
+class _Ids:
+    """IDs novos para os quadros de papel/fita recriados no Arte dela (prefixo sem hexadecimal: não colide com os dela)."""
+    k = 0
+
+    def novo(self, p):
+        self.k += 1
+        return f"uqz{self.k}"
+
+
+def arte_dela():
+    """Spreads e stories do Caderno de Arte DELA (IDML aprovado), sem mexer em nada além do papel + fita:
+    esses quadros são recriados limpos (desdobra._limpo, mesma posição/giro/imagem), porque a cópia original
+    trava a abertura do IDML. Vínculos continuam apontando para a pasta Links do Arte dela."""
+    import xml.etree.ElementTree as ET
+    import desdobra as D
+    z = zipfile.ZipFile(L.APROV_IDML)
+    dm = z.read("designmap.xml").decode("utf-8")
+    ids = _Ids()
+    rx = re.compile(r'<Rectangle Self="[^"]+"(?:(?!<Rectangle ).)*?</Rectangle>', re.S)
+
+    def limpa(m):
+        x = m.group(0)
+        if not re.search(r'Papel%203\.png"|/fita\.png"', x):
+            return x
+        return D._limpo(ET.fromstring(x), ids, (1.0, 1.0, 0.0, 0.0), so_desloca=True)
+    spreads, n = [], 0
+    for src in re.findall(r'<idPkg:Spread src="([^"]+)"', dm):
+        x = z.read(src).decode("utf-8")
+        x2 = rx.sub(limpa, x)
+        n += len(re.findall(r'Self="uqz', x2)) - len(re.findall(r'Self="uqz', x))
+        spreads.append((src, x2))
+    stories = {nm: z.read(nm).decode("utf-8") for nm in z.namelist()
+               if nm.startswith("Stories/Story_") and nm[14:-4] not in STORIES_MESTRE}
+    print("arte: quadros papel/fita recriados:", n // 3)
+    return spreads, stories
+
+
 def parte(cadernos, inicio, antes=(), depois_brancas=0, destino=None):
     """cadernos: [(arquivo, pasta, tag)]; antes: páginas só com a mestre A no início (paridade)."""
     spreads, stories = [], {}
     if antes:
         spreads.append(("Spreads/Spread_spmzZa.xml", spread("spmzZa", [("pgmzZa", "A-Claro", False)])))
     for arq, pasta, tag in cadernos:
+        if arq == "PARIDADE":
+            spreads.append(("Spreads/Spread_spmzZa.xml", spread("spmzZa", [("pgmzZa", "A-Claro", False)])))
+            continue
+        if arq == "ARTE":
+            spreads_arte, stories_arte = arte_dela()
+            spreads += spreads_arte
+            stories.update(stories_arte)
+            continue
         z = zipfile.ZipFile(RAIZ / f"saida/Melchior_{arq}.idml")
         dm = z.read("designmap.xml").decode("utf-8")
         uri_antiga = f"file:C:/Users/rodri/Desktop/RENAN/Pasta%20Melchior_Caderno_de_{arq}/Links/"   # a de cada script
@@ -85,7 +130,7 @@ def parte(cadernos, inicio, antes=(), depois_brancas=0, destino=None):
 
     def nomeia(m):
         cont[0] += 1
-        return re.sub(r'Name="[^"]*"', f'Name="{cont[0]}"', m.group(0), count=1)
+        return re.sub(r'(?<= )Name="[^"]*"', f'Name="{cont[0]}"', m.group(0), count=1)
 
     spreads = [(nm, re.sub(r"<Page [^>]*>", nomeia, re.sub(
         r'(<Spread Self="[^"]+"[^>]*?ItemTransform=")[^"]+"', rf'\g<1>1 0 0 1 0 {L.fx(i * (H + 50))}"', x, count=1)))
@@ -134,8 +179,13 @@ brancas = (-total_sem_brancas) % 4
 p2, l2 = parte([("Som", "som", "S"), ("Montagem", "montagem", "M")], arte["pagina_paridade"], antes=("paridade",),
                depois_brancas=brancas, destino=pac / "Melchior_Livro_parte2.idml")
 assert p2["paginas"][0] == arte["caderno"][1] + 1 and (p2["paginas"][1]) % 4 == 0
+# ARQUIVO ÚNICO: tudo num IDML só (o Arte dela entra com o papel + fita recriados)
+pu, lu = parte([("Direcao", "direcao", "D"), ("Assistencia", "assistencia", "A"), ("Fotografia", "fotografia", "F"),
+                ("Producao", "producao", "P"), ("ARTE", "", ""), ("PARIDADE", "", ""), ("Som", "som", "S"),
+                ("Montagem", "montagem", "M")], 1, depois_brancas=brancas, destino=pac / "Melchior_Livro.idml")
+assert pu["paginas"] == [1, p2["paginas"][1]], pu
 faltam = []
-for nm in sorted(l1 | l2):
+for nm in sorted(l1 | l2 | lu):
     nome = nm.replace("%20", " ")
     achou = [p for c in ("direcao", "assistencia", "fotografia", "producao", "som", "montagem")
              for p in [RAIZ / f"indesign/{c}/Links/{nome}"] if p.exists()]
@@ -146,6 +196,14 @@ for nm in sorted(l1 | l2):
 shutil.copy2(RAIZ / "indesign/aprovado/juntar-livro.jsx", pac / "juntar-livro.jsx")      # um .indd só
 shutil.copy2(RAIZ / "indesign/aprovado/montar-livro.jsx", pac / "montar-livro.jsx")      # alternativa: Livro .indb
 (pac / "LEIA-ME.txt").write_text(f"""Melchior — livro inteiro editável (InDesign)
+
+>>> ARQUIVO ÚNICO: Melchior_Livro.idml (pp. 1–{pu['paginas'][1]}, já com o seu Caderno de Arte dentro).
+  1. Descompacte esta pasta em C:/Users/rodri/Desktop/RENAN/ com o nome "Pasta Melchior_Livro".
+  2. No InDesign: Arquivo > Abrir > Melchior_Livro.idml. Depois Arquivo > Salvar como > Melchior_Livro.indd.
+  As imagens do Arte continuam vinculadas à sua pasta "Pasta Melchior_Caderno_de_Arte_v1/Links";
+  as dos outros cadernos, à pasta Links deste pacote. Se faltar vínculo: Janela > Vínculos > Revincular.
+
+Se o arquivo único não abrir, use as partes abaixo (plano B).
 
 ARQUIVO ÚNICO (recomendado): juntar-livro.jsx cria Melchior_Livro.indd com as 236 páginas.
   1. Descompacte esta pasta em C:/Users/rodri/Desktop/RENAN/ com o nome "Pasta Melchior_Livro".
@@ -168,4 +226,4 @@ zipf = RAIZ / "saida/Melchior_Livro_InDesign.zip"
 if zipf.exists():
     zipf.unlink()
 shutil.make_archive(str(zipf)[:-4], "zip", pac.parent, pac.name)
-print(json.dumps({"parte1": p1, "parte2": p2, "vinculos": len(l1 | l2), "faltando": faltam}, ensure_ascii=False))
+print(json.dumps({"unico": pu, "parte1": p1, "parte2": p2, "vinculos": len(l1 | l2), "faltando": faltam}, ensure_ascii=False))
