@@ -1,0 +1,201 @@
+{
+ "paginas": [
+  {
+   "n": 72,
+   "nota": "Capa do caderno",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 73,
+   "nota": "Crédito",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 74,
+   "nota": "S1 Conceito de fotografia",
+   "fundo_da_pagina_dela": 216
+  },
+  {
+   "n": 75,
+   "nota": "Conceito de fotografia (cont.)",
+   "fundo_da_pagina_dela": 217
+  },
+  {
+   "n": 76,
+   "nota": "Prancha Mood board de fotografia",
+   "fundo_da_pagina_dela": 176
+  },
+  {
+   "n": 77,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 177
+  },
+  {
+   "n": 78,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 194
+  },
+  {
+   "n": 79,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 195
+  },
+  {
+   "n": 80,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 150
+  },
+  {
+   "n": 81,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 151
+  },
+  {
+   "n": 82,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 154
+  },
+  {
+   "n": 83,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 155
+  },
+  {
+   "n": 84,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 198
+  },
+  {
+   "n": 85,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 199
+  },
+  {
+   "n": 86,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 182
+  },
+  {
+   "n": 87,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 183
+  },
+  {
+   "n": 88,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 208
+  },
+  {
+   "n": 89,
+   "nota": "Mood board de fotografia (cont.)",
+   "fundo_da_pagina_dela": 209
+  },
+  {
+   "n": 90,
+   "nota": "PENDENTE Plantas de câmera e mapa de luz",
+   "fundo_da_pagina_dela": 216
+  },
+  {
+   "n": 91,
+   "nota": "PENDENTE Equipe de fotografia",
+   "fundo_da_pagina_dela": 217
+  }
+ ],
+ "medidas": [
+  {
+   "capa_corpo": 83,
+   "capa_entrelinha": 58
+  },
+  {
+   "pagina": 76,
+   "arquivo": "moodboard_fotografia_v2.jpg",
+   "ppi_efetivo": 287
+  },
+  {
+   "pagina": 77,
+   "arquivo": "moodboard_fotografia_hq_01.png",
+   "ppi_efetivo": 83
+  },
+  {
+   "pagina": 78,
+   "arquivo": "moodboard_fotografia_hq_02.png",
+   "ppi_efetivo": 87
+  },
+  {
+   "pagina": 79,
+   "arquivo": "moodboard_fotografia_hq_03.png",
+   "ppi_efetivo": 179
+  },
+  {
+   "pagina": 80,
+   "arquivo": "moodboard_fotografia_hq_04.png",
+   "ppi_efetivo": 239
+  },
+  {
+   "pagina": 81,
+   "arquivo": "moodboard_fotografia_hq_05.png",
+   "ppi_efetivo": 44
+  },
+  {
+   "pagina": 82,
+   "arquivo": "moodboard_fotografia_hq_06.png",
+   "ppi_efetivo": 49
+  },
+  {
+   "pagina": 83,
+   "arquivo": "moodboard_fotografia_hq_07.png",
+   "ppi_efetivo": 39
+  },
+  {
+   "pagina": 84,
+   "arquivo": "moodboard_fotografia_hq_08.png",
+   "ppi_efetivo": 100
+  },
+  {
+   "pagina": 85,
+   "arquivo": "moodboard_fotografia_hq_09.png",
+   "ppi_efetivo": 100
+  },
+  {
+   "pagina": 86,
+   "arquivo": "moodboard_fotografia_hq_10.png",
+   "ppi_efetivo": 98
+  },
+  {
+   "pagina": 87,
+   "arquivo": "moodboard_fotografia_hq_11.png",
+   "ppi_efetivo": 107
+  },
+  {
+   "pagina": 88,
+   "arquivo": "moodboard_fotografia_hq_12.png",
+   "ppi_efetivo": 110
+  },
+  {
+   "pagina": 89,
+   "arquivo": "moodboard_fotografia_hq_13.png",
+   "ppi_efetivo": 93
+  }
+ ],
+ "avisos": [
+  "p.76: mood board com 287 ppi efetivos (mínimo 300)",
+  "p.77: mood board com 83 ppi efetivos (mínimo 300)",
+  "p.78: mood board com 87 ppi efetivos (mínimo 300)",
+  "p.79: mood board com 179 ppi efetivos (mínimo 300)",
+  "p.80: mood board com 239 ppi efetivos (mínimo 300)",
+  "p.81: mood board com 44 ppi efetivos (mínimo 300)",
+  "p.82: mood board com 49 ppi efetivos (mínimo 300)",
+  "p.83: mood board com 39 ppi efetivos (mínimo 300)",
+  "p.84: mood board com 100 ppi efetivos (mínimo 300)",
+  "p.85: mood board com 100 ppi efetivos (mínimo 300)",
+  "p.86: mood board com 98 ppi efetivos (mínimo 300)",
+  "p.87: mood board com 107 ppi efetivos (mínimo 300)",
+  "p.88: mood board com 110 ppi efetivos (mínimo 300)",
+  "p.89: mood board com 93 ppi efetivos (mínimo 300)"
+ ],
+ "caderno": [
+  72,
+  91
+ ],
+ "total_livro": 91
+}

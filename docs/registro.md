@@ -260,3 +260,8 @@
 - `saida/Melchior_Assistencia_previa.pdf` + `.idml` (pp. 52–71, 20 pp.). Links: `saida/Links_Assistencia.zip`.
 - Tabelas = print da planilha (LibreOffice, 1 pág. de largura). Plano de filmagem em pé (8,8 pt); as outras deitadas (ajuste 3).
 - Capa "Caderno / de Assistente / de Direção" com corpo reduzido (§12). Pendências: crédito "por …", imagem de capa.
+
+## 04/12 — Etapa 2: Caderno de Fotografia (entregue p/ aprovação)
+- Recebido: 2 arquivos de mood board linkados no doc ("Moodboard de fotografia v2" jpg; "Mood Board HighQuality.pdf", 11 slides) → `materiais/fotografia/dl/` (fora do git).
+- `saida/Melchior_Fotografia_previa.pdf` + `.idml` (pp. 72–91, 20 pp.). Links: `saida/Links_Fotografia.zip`.
+- Pendências: imagem de capa, crédito, Plantas de câmera e mapa de luz, Equipe de fotografia; mood board HQ com 39–239 ppi.
