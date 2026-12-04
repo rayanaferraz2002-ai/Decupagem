@@ -1,0 +1,65 @@
+{
+ "paginas": [
+  {
+   "n": 80,
+   "nota": "Capa do caderno",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 81,
+   "nota": "Crédito",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 82,
+   "nota": "PENDENTE Conceito de produção",
+   "fundo_da_pagina_dela": 154
+  },
+  {
+   "n": 83,
+   "nota": "PENDENTE Agenda da equipe",
+   "fundo_da_pagina_dela": 155
+  },
+  {
+   "n": 84,
+   "nota": "PENDENTE Cronograma",
+   "fundo_da_pagina_dela": 198
+  },
+  {
+   "n": 85,
+   "nota": "PENDENTE Orçamento",
+   "fundo_da_pagina_dela": 199
+  },
+  {
+   "n": 86,
+   "nota": "PENDENTE Equipe de produção",
+   "fundo_da_pagina_dela": 182
+  },
+  {
+   "n": 87,
+   "nota": "Página em branco (paridade)",
+   "fundo_da_pagina_dela": 183
+  }
+ ],
+ "medidas": [
+  {
+   "capa_corpo": 92,
+   "capa_entrelinha": 64
+  }
+ ],
+ "avisos": [],
+ "caderno": [
+  80,
+  87
+ ],
+ "total_livro": 87,
+ "falta": [
+  "[CONCEITO DE PRODUÇÃO — falta o texto (pasta 'conceito de prod' vazia). Entra no modelo S1/S2]",
+  "[AGENDA DA EQUIPE — falta a planilha (no TdS: função, nome, matrícula, telefone, contato). Entra no modelo Tabela]",
+  "[CRONOGRAMA — falta o arquivo (pasta 'cronograma' vazia). Entra no modelo Tabela]",
+  "[ORÇAMENTO — falta a planilha. Entra no modelo Tabela]",
+  "[EQUIPE DE PRODUÇÃO — faltam funções e nomes (modelo Equipe, sem fundo)]",
+  "imagem de capa",
+  "crédito"
+ ]
+}
