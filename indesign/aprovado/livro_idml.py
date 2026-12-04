@@ -87,7 +87,7 @@ while k < brancas:
         'OverrideList="" MasterPageTransform="1 0 0 1 0 0"/>' for j in range(n_pg))
     spreads.append((f"Spreads/Spread_spmzZ{k}.xml",
                     L.CAB + f'<idPkg:Spread {L.NS} DOMVersion="{L.Idml.__init__ and re.search(chr(68) + "OMVersion=" + chr(34) + "([^" + chr(34) + "]+)", dm_dela).group(1)}">'
-                    f'<Spread Self="spmzZ{k}" PageCount="{n_pg}" BindingLocation="{1 if n_pg == 2 else 0}" ShowMasterItems="true" '
+                    f'<Spread Self="spmzZ{k}" PageCount="{n_pg}" BindingLocation="1" ShowMasterItems="true" '
                     f'AllowPageShuffle="true" ItemTransform="1 0 0 1 0 0">{pags}</Spread></idPkg:Spread>\n'))
     k += n_pg
 total += brancas
