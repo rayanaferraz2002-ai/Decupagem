@@ -534,7 +534,8 @@ class Idml:
         sts = list(self.stories_mestre) + list(self.stories)
         ult_st = re.findall(r'<idPkg:Story src="[^"]+" />', dm)[-1]
         dm = dm.replace(ult_st, ult_st + "\n\t" + "\n\t".join(f'<idPkg:Story src="Stories/Story_{s}.xml" />' for s in self.stories), 1)
-        dm = re.sub(r'StoryList="[^"]*"', f'StoryList="{" ".join(sts)}"', dm, count=1)
+        BACKING = re.findall(r'<XmlStory Self="([^"]+)"', self.z.read("XML/BackingStory.xml").decode("utf-8"))   # obrigatório na StoryList
+        dm = re.sub(r'StoryList="[^"]*"', f'StoryList="{" ".join(sts + BACKING)}"', dm, count=1)
         tot = len(paginas)
         dm = re.sub(r'(<Section Self="[^"]+" Length=")\d+(" AlternateLayoutLength=")\d+', rf"\g<1>{tot}\g<2>{tot}", dm)
         dm = re.sub(r'PageNumberStart="\d+"', f'PageNumberStart="{paginas[0]["n"]}"', dm)

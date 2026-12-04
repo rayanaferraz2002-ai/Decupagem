@@ -117,10 +117,12 @@ dm = zd.read("designmap.xml").decode("utf-8")
 dm = re.sub(r'\s*<idPkg:Spread src="[^"]+" />', "", dm)
 dm = re.sub(r'\s*<idPkg:Story src="[^"]+" />', "", dm)
 ult_m = re.findall(r'<idPkg:MasterSpread src="[^"]+" />', dm)[-1]
-dm = dm.replace(ult_m, ult_m + "\n\t" + "\n\t".join(f'<idPkg:Spread src="{n}" />' for n, _ in spreads)
-                + "\n\t" + "\n\t".join(f'<idPkg:Story src="{n}" />' for n in stories), 1)
+dm = dm.replace(ult_m, ult_m + "\n\t" + "\n\t".join(f'<idPkg:Spread src="{n}" />' for n, _ in spreads), 1)
+bk = re.search(r'<idPkg:BackingStory src="[^"]+" />', dm).group(0)          # ordem do IDML dela: Section, BackingStory, Stories
+dm = dm.replace(bk, bk + "\n\t" + "\n\t".join(f'<idPkg:Story src="{n}" />' for n in stories), 1)
 ids = [n[len("Stories/Story_"):-4] for n in stories]
-dm = re.sub(r'StoryList="[^"]*"', f'StoryList="{" ".join(ids)}"', dm, count=1)
+BACKING = re.findall(r'<XmlStory Self="([^"]+)"', dela.read("XML/BackingStory.xml").decode("utf-8"))   # story do XML: obrigatória na StoryList
+dm = re.sub(r'StoryList="[^"]*"', f'StoryList="{" ".join(ids + BACKING)}"', dm, count=1)
 dm = re.sub(r'(<Section Self="[^"]+" Length=")\d+(" AlternateLayoutLength=")\d+', rf"\g<1>{total}\g<2>{total}", dm)
 dm = re.sub(r'PageNumberStart="\d+"', 'PageNumberStart="1"', dm)
 dm = re.sub(r'PageStart="[^"]+"', f'PageStart="{primeira}"', dm)
