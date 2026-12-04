@@ -291,3 +291,4 @@
 - Arte (PDF aprovado dela, inteiro) entra em 138–220 (no InDesign: iniciar numeração em 138); 221 = paridade.
 - Som 222–227. Montagem montada (doc + formulário): 228–233; crédito "por Miguel Oliveira" (autor do doc).
 - Livro: `saida/Melchior_Livro_previa.pdf`, 236 pp. (múltiplo de 4; 234–236 em branco), mapa em `cadernos/livro.json`. Fora do git (agenda da Produção; e-mail no formulário da Montagem).
+- Rayana: "preciso do arquivo editável no InDesign" → `indesign/aprovado/livro_idml.py` gera UM IDML do livro (236 pp., uma seção, Arte = spreads dela intactos em 138–220, paridade 221 no último spread dela, 234–236 em branco) + pasta Links única (116 vínculos novos) → `saida/Melchior_Livro_InDesign.zip` (fora do git). Conferido: XML válido, IDs únicos, todos os quadros/stories ligados. Não aberto em InDesign aqui.
