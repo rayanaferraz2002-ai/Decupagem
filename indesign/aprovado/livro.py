@@ -79,6 +79,13 @@ def largura(txt, fonte, corpo):
 
 
 # ---------------------------------------------------------------- parágrafos e linhas
+def estilo_local(base, corpo, lead):
+    """Corpo/entrelinha local sobre um estilo dela (override só naquela página): nome "base|corpo/lead"."""
+    nome = f"{base}|{corpo}/{lead}"
+    EST[nome] = (EST[base][0], corpo, lead, EST[base][3])
+    return nome
+
+
 def P(est, txt=None, runs=None, aln=None, quebra=False):
     """Parágrafo: estilo, runs [[texto, itálico]], alinhamento local, começa no próximo quadro."""
     return {"est": est, "runs": runs if runs is not None else [[txt, False]], "aln": aln, "quebra": quebra}
@@ -391,6 +398,10 @@ class Idml:
     # -- textos
     def _csr(self, txt, est, it):
         attrs, props = "", ""
+        if "|" in est:                                   # override local de corpo/entrelinha
+            c, l = est.split("|")[1].split("/")
+            return (f'<CharacterStyleRange AppliedCharacterStyle="{SEM_CS}" PointSize="{c}"><Properties><Leading type="unit">{l}'
+                    f'</Leading></Properties><Content>{escape(txt)}</Content></CharacterStyleRange>')
         if est in ("Titulo-Fino-50", "Titulo-Fino-Sobre"):
             attrs = ' PointSize="65"'
             if est == "Titulo-Fino-Sobre":
@@ -409,13 +420,14 @@ class Idml:
         miolo = []
         for k, p in enumerate(paras):
             a = f' Justification="{ALN_IDML[p["aln"]]}"' if p.get("aln") else ""
-            if p["est"] == "Titulo-Capa" and not p.get("aln"):
+            pe = p["est"].split("|")[0]
+            if pe == "Titulo-Capa" and not p.get("aln"):
                 a = ' Justification="LeftAlign"'     # como na capa dela (p.142)
             if p.get("quebra"):
                 a += ' StartParagraph="NextFrame"'
             corpo = "".join(self._csr(t, p["est"], it) for t, it in p["runs"] if t)
             br = f'<CharacterStyleRange AppliedCharacterStyle="{SEM_CS}"><Br/></CharacterStyleRange>' if k < len(paras) - 1 else ""
-            miolo.append(f'<ParagraphStyleRange AppliedParagraphStyle="ParagraphStyle/{p["est"]}"{a}>{corpo}{br}</ParagraphStyleRange>')
+            miolo.append(f'<ParagraphStyleRange AppliedParagraphStyle="ParagraphStyle/{pe}"{a}>{corpo}{br}</ParagraphStyleRange>')
         sid = self.novo("st")
         self.stories[sid] = (CAB + f'<idPkg:Story {NS} DOMVersion="{self.dom}"><Story Self="{sid}" AppliedTOCStyle="n" '
                              'TrackChanges="false" StoryTitle="$ID/" AppliedNamedGrid="n"><StoryPreference OpticalMarginAlignment="false" '

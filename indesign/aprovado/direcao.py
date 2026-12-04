@@ -238,20 +238,22 @@ def storyboard_pecas():
                 p.add_redact_annot(q)
         p.apply_redactions(images=pymupdf.PDF_REDACT_IMAGE_NONE, graphics=pymupdf.PDF_REDACT_LINE_ART_NONE,
                            text=pymupdf.PDF_REDACT_TEXT_REMOVE)
-        iv = [(i["bbox"][1], i["bbox"][3]) for i in p.get_image_info()]
+        imgs = [(i["bbox"][1], i["bbox"][3]) for i in p.get_image_info()]
+        solidos = []
         for b in p.get_text("dict")["blocks"]:
             for ln in b.get("lines", []):
-                iv.append((ln["bbox"][1], ln["bbox"][3]))
+                solidos.append((ln["bbox"][1], ln["bbox"][3]))
         for dr in p.get_drawings():
             if dr.get("fill") and dr["rect"].height > 3 and min(dr["fill"]) < 0.99:   # faixas coloridas (branco = célula mesclada)
-                iv.append((dr["rect"].y0, dr["rect"].y1))
-        iv.sort()
-        blocos = []
-        for a, b in iv:
-            if blocos and a < blocos[-1][1] + 0.5:
-                blocos[-1][1] = max(blocos[-1][1], b)
-            else:
-                blocos.append([a, b])
+                solidos.append((dr["rect"].y0, dr["rect"].y1))
+        tudo = sorted(imgs + solidos)
+        topo, pe = tudo[0][0], max(b for _, b in tudo)
+        # cortes entre linhas da tabela: bordas das imagens (uma imagem por linha) e vãos, sem atravessar texto/faixa
+        cand = sorted({y for a, b in imgs for y in (a, b)} | {a - 0.5 for a, _ in solidos})
+        cortes = [y for y in cand if topo < y < pe and not any(a < y < b for a, b in tudo if (a, b) not in imgs)
+                  and not any(a + 0.5 < y < b - 0.5 for a, b in imgs)]
+        ys = [topo] + cortes + [pe]
+        blocos = [[a, b] for a, b in zip(ys, ys[1:]) if b - a > 0.5]
         pecas.append((p, blocos))
     return pecas, (x_a, x_b)
 
@@ -332,7 +334,8 @@ direcional(pg_ind, [x0, 200, x1, 225], "[Números de página entram na Etapa 3, 
 # ================================================================= CADERNO DE DIREÇÃO
 assert len(PAGS) % 2 == 1, "a capa do caderno precisa cair em página par (E), como a 142 dela"
 capa = nova(sem_fundo=True, nota="Capa do caderno")
-texto(capa, [18.0, 198.0, 166.6, 263.0], [L.P("Titulo-Capa", "Caderno"), L.P("Titulo-Capa", "de Direção")])
+CAPA_RED = L.estilo_local("Titulo-Capa", 108, 75)   # 04/12 Rayana: reduzir o corpo só nesta capa ("de Direção" não cabe a 129)
+texto(capa, [18.0, 198.0, 166.6, 263.0], [L.P(CAPA_RED, "Caderno"), L.P(CAPA_RED, "de Direção")])
 direcional(capa, [15.0, 60.0, 185.1, 100.0], "[IMAGEM DE CAPA DO CADERNO — falta; no modelo dela a imagem sangra até a página seguinte]")
 cred = nova(sem_fundo=True, nota="Crédito")
 c1, c2 = C["credito"].split(" e ", 1)                      # "por Dante Simioni" / "e Sofia Hellmeister" (como "por Maria Pastore / e Rosa Albergaria")
@@ -362,9 +365,9 @@ storyboard("Storyboard")
 equipe(["Equipe", "de Direção"], C["equipe_direcao"])
 
 # ================================================================= saída
+if (len(PAGS) - capa["n"] + 1) % 2:      # padrao.md §12 "páginas novas sempre em pares": fecha com página só com fundo
+    nova(nota="Página em branco (paridade)")
 cad = [p for p in PAGS if p["n"] >= capa["n"]]
-if len(cad) % 2:
-    AVISOS.append(f"Caderno de Direção com {len(cad)} páginas (ímpar): o próximo caderno começaria na direita")
 destino_pdf = RAIZ / "saida/Melchior_Direcao_previa.pdf"
 destino_idml = RAIZ / "saida/Melchior_Direcao.idml"
 L.previa(PAGS, destino_pdf, AVISOS)

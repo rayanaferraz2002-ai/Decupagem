@@ -200,3 +200,4 @@ Seções muito curtas (Logline, Storyline) ficam sozinhas na página, num bloco 
 | 04/12 | Divergência de nomes entre docs: vale o **doc do caderno** (1ª opção do inventário: doc da Direção) | livro inteiro |
 | 04/12 | Formandos saem **com os números** (como no TdS) | pré-textuais |
 | 04/12 | Pode baixar do Drive o que for necessário (fora do git) | — |
+| 04/12 | Capa de caderno cujo título não cabe a 129 pt: **reduzir o corpo** só nessa capa (Direção: 108/75, override local sobre Titulo-Capa) | capas de caderno |

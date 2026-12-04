@@ -251,3 +251,6 @@
 ## 04/12 — Etapa 2: pré-textuais + Caderno de Direção (entregue p/ aprovação)
 - `saida/Melchior_Direcao_previa.pdf` + `saida/Melchior_Direcao.idml` (46 pp.: 1–5 pré-textuais, 6–46 Direção). Links: `saida/Links_Direcao.zip` (fora do git).
 - Pendências: capa do livro, imagem de capa do caderno, roteiro dramático, moodboard (só Canva); "de Direção" não cabe no Titulo-Capa 129 pt (176,8 mm > 148,6 mm); Direção com 41 pp. (ímpar); 4 scans da análise e o gráfico abaixo de 300 ppi.
+
+## 04/12 — Direção aprovada
+- Rayana aprovou; capa "Caderno de Direção" reduzida para 108/75 (padrao.md §12). Storyboard recortado por linha da tabela (pp. 43–50, sem linha cortada). Livro com 51 pp.; Direção 6–51 (46 pp., par). Ppi baixo (análise/gráfico) segue como pendência.

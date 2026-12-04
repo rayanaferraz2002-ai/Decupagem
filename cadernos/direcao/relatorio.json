@@ -227,6 +227,31 @@
   },
   {
    "n": 46,
+   "nota": "Tabela deitada Storyboard",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 47,
+   "nota": "Tabela deitada Storyboard",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 48,
+   "nota": "Tabela deitada Storyboard",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 49,
+   "nota": "Tabela deitada Storyboard",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 50,
+   "nota": "Tabela deitada Storyboard",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 51,
    "nota": "Equipe",
    "fundo_da_pagina_dela": null
   }
@@ -321,25 +346,20 @@
    "escala": 1.568
   },
   {
-   "pagina": 46,
+   "pagina": 51,
    "equipe_ultima_linha_mm": 202.6
   }
  ],
  "avisos": [
-  "p.6: texto não coube na caixa [18.0, 198.0, 166.6, 263.0]",
   "p.34: scan da análise com 257 ppi efetivos (mínimo 300)",
   "p.36: scan da análise com 269 ppi efetivos (mínimo 300)",
   "p.37: scan da análise com 265 ppi efetivos (mínimo 300)",
   "p.38: scan da análise com 260 ppi efetivos (mínimo 300)",
-  "p.42: gráfico emocional com 288 ppi efetivos (mínimo 300)",
-  "Storyboard: uma linha da tabela passa da página",
-  "Storyboard: uma linha da tabela passa da página",
-  "Storyboard: uma linha da tabela passa da página",
-  "Caderno de Direção com 41 páginas (ímpar): o próximo caderno começaria na direita"
+  "p.42: gráfico emocional com 288 ppi efetivos (mínimo 300)"
  ],
- "total": 46,
+ "total": 51,
  "caderno_direcao": [
   6,
-  46
+  51
  ]
 }
