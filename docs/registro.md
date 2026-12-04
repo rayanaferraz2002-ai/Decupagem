@@ -247,3 +247,7 @@
 - Baixados (materiais/direcao/dl, fora do git): docx da Direção, Perfil, Ficha, Formandos; PDF do roteiro decupado;
   PDF da planilha Storyboard; 6 scans da análise; gráfico emocional.
 - Gerador: indesign/aprovado/livro.py (motor) + direcao.py (plano) + extrair_direcao.py (texto → cadernos/direcao/conteudo.json).
+
+## 04/12 — Etapa 2: pré-textuais + Caderno de Direção (entregue p/ aprovação)
+- `saida/Melchior_Direcao_previa.pdf` + `saida/Melchior_Direcao.idml` (46 pp.: 1–5 pré-textuais, 6–46 Direção). Links: `saida/Links_Direcao.zip` (fora do git).
+- Pendências: capa do livro, imagem de capa do caderno, roteiro dramático, moodboard (só Canva); "de Direção" não cabe no Titulo-Capa 129 pt (176,8 mm > 148,6 mm); Direção com 41 pp. (ímpar); 4 scans da análise e o gráfico abaixo de 300 ppi.

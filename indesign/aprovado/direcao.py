@@ -35,6 +35,8 @@ PAGS = []
 
 def nova(sem_fundo=False, mestre="C-Livre", nota=""):
     n = len(PAGS) + 1
+    if n > 200:
+        raise SystemExit(f"páginas demais (laço?) — última nota: {PAGS[-1]['nota']}")
     d = None if (sem_fundo or n == 1) else DOADORES[(n // 2) % len(DOADORES)][0 if n % 2 == 0 else 1]
     pg = {"n": n, "mestre": mestre, "doadora": d, "itens": [], "xml": [], "nota": nota}
     PAGS.append(pg)
@@ -241,7 +243,7 @@ def storyboard_pecas():
             for ln in b.get("lines", []):
                 iv.append((ln["bbox"][1], ln["bbox"][3]))
         for dr in p.get_drawings():
-            if dr.get("fill") and dr["rect"].height > 3:
+            if dr.get("fill") and dr["rect"].height > 3 and min(dr["fill"]) < 0.99:   # faixas coloridas (branco = célula mesclada)
                 iv.append((dr["rect"].y0, dr["rect"].y1))
         iv.sort()
         blocos = []
@@ -288,11 +290,11 @@ def storyboard(titulo):
             j = i
             while j + 1 < len(blocos) and (blocos[j + 1][1] + 1 - ini) / MM * s <= disp - usado:
                 j += 1
-            if (blocos[j][1] + 1 - ini) / MM * s > disp - usado:
-                if usado == 0:
-                    AVISOS.append("Storyboard: uma linha da tabela não coube na página")
+            if (blocos[j][1] + 1 - ini) / MM * s > disp - usado and usado > 0:
                 pg = None
                 continue
+            if (blocos[j][1] + 1 - ini) / MM * s > disp:
+                AVISOS.append("Storyboard: uma linha da tabela passa da página")
             fim = blocos[j][1] + 1
             clip = pymupdf.Rect(xa, ini, xb, fim)
             pm = p.get_pixmap(dpi=int(300 * s), clip=clip)

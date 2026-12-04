@@ -1,0 +1,345 @@
+{
+ "paginas": [
+  {
+   "n": 1,
+   "nota": "Capa do livro",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 2,
+   "nota": "S1 Ficha catalográfica",
+   "fundo_da_pagina_dela": 154
+  },
+  {
+   "n": 3,
+   "nota": "S2 Formandos",
+   "fundo_da_pagina_dela": 155
+  },
+  {
+   "n": 4,
+   "nota": "Equipe",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 5,
+   "nota": "Índice",
+   "fundo_da_pagina_dela": 199
+  },
+  {
+   "n": 6,
+   "nota": "Capa do caderno",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 7,
+   "nota": "Crédito",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 8,
+   "nota": "S1 Apresentação",
+   "fundo_da_pagina_dela": 208
+  },
+  {
+   "n": 9,
+   "nota": "S1 Justificativa",
+   "fundo_da_pagina_dela": 209
+  },
+  {
+   "n": 10,
+   "nota": "Justificativa (cont.)",
+   "fundo_da_pagina_dela": 216
+  },
+  {
+   "n": 11,
+   "nota": "S1 Objetivos",
+   "fundo_da_pagina_dela": 217
+  },
+  {
+   "n": 12,
+   "nota": "S2 Público-alvo",
+   "fundo_da_pagina_dela": 176
+  },
+  {
+   "n": 13,
+   "nota": "S2 Características",
+   "fundo_da_pagina_dela": 177
+  },
+  {
+   "n": 14,
+   "nota": "S2 Logline",
+   "fundo_da_pagina_dela": 194
+  },
+  {
+   "n": 15,
+   "nota": "S2 Storyline",
+   "fundo_da_pagina_dela": 195
+  },
+  {
+   "n": 16,
+   "nota": "S2 Sinopse",
+   "fundo_da_pagina_dela": 150
+  },
+  {
+   "n": 17,
+   "nota": "S1 Argumento",
+   "fundo_da_pagina_dela": 151
+  },
+  {
+   "n": 18,
+   "nota": "Argumento (cont.)",
+   "fundo_da_pagina_dela": 154
+  },
+  {
+   "n": 19,
+   "nota": "PENDENTE Roteiro dramático",
+   "fundo_da_pagina_dela": 155
+  },
+  {
+   "n": 20,
+   "nota": "Prancha Roteiro decupado",
+   "fundo_da_pagina_dela": 198
+  },
+  {
+   "n": 21,
+   "nota": "Roteiro decupado (cont.)",
+   "fundo_da_pagina_dela": 199
+  },
+  {
+   "n": 22,
+   "nota": "Roteiro decupado (cont.)",
+   "fundo_da_pagina_dela": 182
+  },
+  {
+   "n": 23,
+   "nota": "Roteiro decupado (cont.)",
+   "fundo_da_pagina_dela": 183
+  },
+  {
+   "n": 24,
+   "nota": "Roteiro decupado (cont.)",
+   "fundo_da_pagina_dela": 208
+  },
+  {
+   "n": 25,
+   "nota": "Roteiro decupado (cont.)",
+   "fundo_da_pagina_dela": 209
+  },
+  {
+   "n": 26,
+   "nota": "Roteiro decupado (cont.)",
+   "fundo_da_pagina_dela": 216
+  },
+  {
+   "n": 27,
+   "nota": "Roteiro decupado (cont.)",
+   "fundo_da_pagina_dela": 217
+  },
+  {
+   "n": 28,
+   "nota": "Roteiro decupado (cont.)",
+   "fundo_da_pagina_dela": 176
+  },
+  {
+   "n": 29,
+   "nota": "S1 Perfil de personagens",
+   "fundo_da_pagina_dela": 177
+  },
+  {
+   "n": 30,
+   "nota": "Perfil de personagens (cont.)",
+   "fundo_da_pagina_dela": 194
+  },
+  {
+   "n": 31,
+   "nota": "Perfil de personagens (cont.)",
+   "fundo_da_pagina_dela": 195
+  },
+  {
+   "n": 32,
+   "nota": "Perfil de personagens (cont.)",
+   "fundo_da_pagina_dela": 150
+  },
+  {
+   "n": 33,
+   "nota": "Prancha Análise de roteiro",
+   "fundo_da_pagina_dela": 151
+  },
+  {
+   "n": 34,
+   "nota": "Análise de roteiro (cont.)",
+   "fundo_da_pagina_dela": 154
+  },
+  {
+   "n": 35,
+   "nota": "Análise de roteiro (cont.)",
+   "fundo_da_pagina_dela": 155
+  },
+  {
+   "n": 36,
+   "nota": "Análise de roteiro (cont.)",
+   "fundo_da_pagina_dela": 198
+  },
+  {
+   "n": 37,
+   "nota": "Análise de roteiro (cont.)",
+   "fundo_da_pagina_dela": 199
+  },
+  {
+   "n": 38,
+   "nota": "Análise de roteiro (cont.)",
+   "fundo_da_pagina_dela": 182
+  },
+  {
+   "n": 39,
+   "nota": "S1 Conceito de direção",
+   "fundo_da_pagina_dela": 183
+  },
+  {
+   "n": 40,
+   "nota": "Conceito de direção (cont.)",
+   "fundo_da_pagina_dela": 208
+  },
+  {
+   "n": 41,
+   "nota": "PENDENTE Moodboard da direção",
+   "fundo_da_pagina_dela": 209
+  },
+  {
+   "n": 42,
+   "nota": "Prancha Gráfico emocional",
+   "fundo_da_pagina_dela": 216
+  },
+  {
+   "n": 43,
+   "nota": "Tabela deitada Storyboard",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 44,
+   "nota": "Tabela deitada Storyboard",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 45,
+   "nota": "Tabela deitada Storyboard",
+   "fundo_da_pagina_dela": null
+  },
+  {
+   "n": 46,
+   "nota": "Equipe",
+   "fundo_da_pagina_dela": null
+  }
+ ],
+ "medidas": [
+  {
+   "pagina": 4,
+   "equipe_ultima_linha_mm": 266.1
+  },
+  {
+   "pagina": 20,
+   "arquivo": "roteiro_decupado_01.png",
+   "ppi_efetivo": 499
+  },
+  {
+   "pagina": 21,
+   "arquivo": "roteiro_decupado_02.png",
+   "ppi_efetivo": 395
+  },
+  {
+   "pagina": 22,
+   "arquivo": "roteiro_decupado_03.png",
+   "ppi_efetivo": 395
+  },
+  {
+   "pagina": 23,
+   "arquivo": "roteiro_decupado_04.png",
+   "ppi_efetivo": 395
+  },
+  {
+   "pagina": 24,
+   "arquivo": "roteiro_decupado_05.png",
+   "ppi_efetivo": 395
+  },
+  {
+   "pagina": 25,
+   "arquivo": "roteiro_decupado_06.png",
+   "ppi_efetivo": 395
+  },
+  {
+   "pagina": 26,
+   "arquivo": "roteiro_decupado_07.png",
+   "ppi_efetivo": 395
+  },
+  {
+   "pagina": 27,
+   "arquivo": "roteiro_decupado_08.png",
+   "ppi_efetivo": 395
+  },
+  {
+   "pagina": 28,
+   "arquivo": "roteiro_decupado_09.png",
+   "ppi_efetivo": 395
+  },
+  {
+   "pagina": 33,
+   "arquivo": "analise_0_capa.jpg",
+   "ppi_efetivo": 320
+  },
+  {
+   "pagina": 34,
+   "arquivo": "analise_1.jpg",
+   "ppi_efetivo": 257
+  },
+  {
+   "pagina": 35,
+   "arquivo": "analise_2.jpg",
+   "ppi_efetivo": 301
+  },
+  {
+   "pagina": 36,
+   "arquivo": "analise_3.jpg",
+   "ppi_efetivo": 269
+  },
+  {
+   "pagina": 37,
+   "arquivo": "analise_4.jpg",
+   "ppi_efetivo": 265
+  },
+  {
+   "pagina": 38,
+   "arquivo": "analise_5.jpg",
+   "ppi_efetivo": 260
+  },
+  {
+   "pagina": 42,
+   "arquivo": "grafico_emocional.jpg",
+   "ppi_efetivo": 288
+  },
+  {
+   "storyboard_corpo_pt": 8.6,
+   "escala": 1.568
+  },
+  {
+   "pagina": 46,
+   "equipe_ultima_linha_mm": 202.6
+  }
+ ],
+ "avisos": [
+  "p.6: texto não coube na caixa [18.0, 198.0, 166.6, 263.0]",
+  "p.34: scan da análise com 257 ppi efetivos (mínimo 300)",
+  "p.36: scan da análise com 269 ppi efetivos (mínimo 300)",
+  "p.37: scan da análise com 265 ppi efetivos (mínimo 300)",
+  "p.38: scan da análise com 260 ppi efetivos (mínimo 300)",
+  "p.42: gráfico emocional com 288 ppi efetivos (mínimo 300)",
+  "Storyboard: uma linha da tabela passa da página",
+  "Storyboard: uma linha da tabela passa da página",
+  "Storyboard: uma linha da tabela passa da página",
+  "Caderno de Direção com 41 páginas (ímpar): o próximo caderno começaria na direita"
+ ],
+ "total": 46,
+ "caderno_direcao": [
+  6,
+  46
+ ]
+}
