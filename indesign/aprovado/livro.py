@@ -36,7 +36,8 @@ INICIO_CONTEUDO = 73.5      # texto/imagem abaixo do título
 PE_M3 = 253.0               # caixa do M3 dela (p.190)
 COL_S2 = 126.5              # coluna do M2, centrada na mancha
 FUNDOS_DELA = {"Fundo 1.png", "Fundo 4.png", "Fundo 5.png", "Fundo 6.png", "Fundo - destaque.png", "Fundo - verde.png",
-               "Divisao 1.png", "Divisao 2.png", "Divisao 3.png", "concreto_mao.jpg", "concreto_liso.jpg", "papel_bolinhas.jpg"}
+               "Divisao 1.png", "Divisao 2.png", "Divisao 3.png", "concreto_mao.jpg", "concreto_liso.jpg", "papel_bolinhas.jpg",
+               "papel_fita_ciano.png"}   # papel + fita do título "Moodboard" (p.206 dela); só vem com a doadora 206
 
 # ---------------------------------------------------------------- fontes (prévia)
 F = RAIZ / "fontes"
@@ -55,6 +56,8 @@ EST = {
     "Titulo-Fino-Sobre": ("gm", 65, 49, "esq"),
     "Titulo-Divisao": ("gm", 94, 65, "centro"),
     "Titulo-Capa": ("gm", 129, 90, "esq"),
+    "Titulo-Caixa": ("gm", 60, 60, "esq"),          # "Moodboard" no papel (p.206 dela: estilo sem override)
+    "Anotacao": ("gm", 20, 22, "esq"),              # anotações manuscritas; nas pranchas o corpo segue o original
     "Titulo-Capa-Credito": ("gm", 25, 28, "dir"),
     "Direcional": ("ws", 10, 12, "centro"),
 }

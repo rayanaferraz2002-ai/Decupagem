@@ -22,33 +22,23 @@
   },
   {
    "n": 76,
-   "nota": "Prancha Mood board de fotografia",
-   "fundo_da_pagina_dela": 176
+   "nota": "Moodboard de fotografia",
+   "fundo_da_pagina_dela": 206
   },
   {
    "n": 77,
-   "nota": "Mood board de fotografia (cont.)",
-   "fundo_da_pagina_dela": 177
+   "nota": "Moodboard de fotografia (cont.)",
+   "fundo_da_pagina_dela": 207
   },
   {
    "n": 78,
-   "nota": "Mood board de fotografia (cont.)",
+   "nota": "PENDENTE Plantas de câmera e mapa de luz",
    "fundo_da_pagina_dela": 194
   },
   {
    "n": 79,
-   "nota": "PENDENTE Plantas de câmera e mapa de luz",
-   "fundo_da_pagina_dela": 195
-  },
-  {
-   "n": 80,
    "nota": "PENDENTE Equipe de fotografia",
-   "fundo_da_pagina_dela": 150
-  },
-  {
-   "n": 81,
-   "nota": "Página em branco (paridade)",
-   "fundo_da_pagina_dela": 151
+   "fundo_da_pagina_dela": 195
   }
  ],
  "medidas": [
@@ -58,99 +48,86 @@
   },
   {
    "pagina": 76,
-   "arquivo": "moodboard_fotografia_v2.jpg",
-   "ppi_efetivo": 287
-  },
-  {
-   "grade": {
-    "1a_pagina": 2,
-    "continuacao": 2,
-    "por_pagina": 6
-   }
+   "arquivo": "moodboard_fotografia_hq_03.png",
+   "ppi_efetivo": 376
   },
   {
    "pagina": 76,
    "arquivo": "moodboard_fotografia_hq_01.png",
-   "ppi_efetivo": 170
+   "ppi_efetivo": 271
   },
   {
    "pagina": 76,
    "arquivo": "moodboard_fotografia_hq_02.png",
-   "ppi_efetivo": 177
+   "ppi_efetivo": 210
   },
   {
-   "pagina": 77,
-   "arquivo": "moodboard_fotografia_hq_03.png",
-   "ppi_efetivo": 367
-  },
-  {
-   "pagina": 77,
+   "pagina": 76,
    "arquivo": "moodboard_fotografia_hq_04.png",
-   "ppi_efetivo": 490
+   "ppi_efetivo": 502
   },
   {
-   "pagina": 77,
-   "arquivo": "moodboard_fotografia_hq_05.png",
-   "ppi_efetivo": 91
+   "pagina": 76,
+   "arquivo": "moodboard_fotografia_hq_11.png",
+   "ppi_efetivo": 245
   },
   {
-   "pagina": 77,
-   "arquivo": "moodboard_fotografia_hq_06.png",
-   "ppi_efetivo": 100
+   "pagina": 76,
+   "arquivo": "moodboard_fotografia_hq_12.png",
+   "ppi_efetivo": 234
   },
   {
-   "pagina": 77,
-   "arquivo": "moodboard_fotografia_hq_07.png",
-   "ppi_efetivo": 79
+   "pagina": 76,
+   "arquivo": "moodboard_fotografia_hq_13.png",
+   "ppi_efetivo": 276
   },
   {
    "pagina": 77,
    "arquivo": "moodboard_fotografia_hq_08.png",
-   "ppi_efetivo": 205
+   "ppi_efetivo": 194
   },
   {
-   "pagina": 78,
-   "arquivo": "moodboard_fotografia_hq_09.png",
-   "ppi_efetivo": 204
+   "pagina": 77,
+   "arquivo": "moodboard_fotografia_hq_05.png",
+   "ppi_efetivo": 108
   },
   {
-   "pagina": 78,
+   "pagina": 77,
+   "arquivo": "moodboard_fotografia_hq_06.png",
+   "ppi_efetivo": 115
+  },
+  {
+   "pagina": 77,
    "arquivo": "moodboard_fotografia_hq_10.png",
-   "ppi_efetivo": 200
+   "ppi_efetivo": 183
   },
   {
-   "pagina": 78,
-   "arquivo": "moodboard_fotografia_hq_11.png",
-   "ppi_efetivo": 219
+   "pagina": 77,
+   "arquivo": "moodboard_fotografia_hq_07.png",
+   "ppi_efetivo": 94
   },
   {
-   "pagina": 78,
-   "arquivo": "moodboard_fotografia_hq_12.png",
-   "ppi_efetivo": 226
-  },
-  {
-   "pagina": 78,
-   "arquivo": "moodboard_fotografia_hq_13.png",
-   "ppi_efetivo": 190
+   "pagina": 77,
+   "arquivo": "moodboard_fotografia_hq_09.png",
+   "ppi_efetivo": 207
   }
  ],
  "avisos": [
-  "p.76: mood board (colagem) com 287 ppi efetivos (mínimo 300)",
-  "p.76: mood board com 170 ppi efetivos (mínimo 300)",
-  "p.76: mood board com 177 ppi efetivos (mínimo 300)",
-  "p.77: mood board com 91 ppi efetivos (mínimo 300)",
-  "p.77: mood board com 100 ppi efetivos (mínimo 300)",
-  "p.77: mood board com 79 ppi efetivos (mínimo 300)",
-  "p.77: mood board com 205 ppi efetivos (mínimo 300)",
-  "p.78: mood board com 204 ppi efetivos (mínimo 300)",
-  "p.78: mood board com 200 ppi efetivos (mínimo 300)",
-  "p.78: mood board com 219 ppi efetivos (mínimo 300)",
-  "p.78: mood board com 226 ppi efetivos (mínimo 300)",
-  "p.78: mood board com 190 ppi efetivos (mínimo 300)"
+  "p.76: mood board hq_01 com 271 ppi efetivos (mínimo 300)",
+  "p.76: mood board hq_02 com 210 ppi efetivos (mínimo 300)",
+  "p.76: mood board hq_11 com 245 ppi efetivos (mínimo 300)",
+  "p.76: mood board hq_12 com 234 ppi efetivos (mínimo 300)",
+  "p.76: mood board hq_13 com 276 ppi efetivos (mínimo 300)",
+  "p.77: mood board hq_08 com 194 ppi efetivos (mínimo 300)",
+  "p.77: mood board hq_05 com 108 ppi efetivos (mínimo 300)",
+  "p.77: mood board hq_06 com 115 ppi efetivos (mínimo 300)",
+  "p.77: mood board hq_10 com 183 ppi efetivos (mínimo 300)",
+  "p.77: mood board hq_07 com 94 ppi efetivos (mínimo 300)",
+  "p.77: mood board hq_09 com 207 ppi efetivos (mínimo 300)"
  ],
  "caderno": [
   72,
-  81
+  79
  ],
- "total_livro": 81
+ "total_livro": 79
 }

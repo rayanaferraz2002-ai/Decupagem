@@ -88,80 +88,42 @@ def moodboard():
     return out
 
 
-def _cabe(imgs, col, topo1, vao=3.4):
-    """Quantas páginas a grade ocupa com colunas de largura col (mesma regra de encaixe da grade)."""
-    pags, alt = 1, [topo1, topo1]
-    for a in imgs:
-        w, hpx = Image.open(a).size
-        h = col * hpx / w
-        c = 0 if alt[0] <= alt[1] else 1
-        if alt[c] + h > L.PE + 0.01:
-            c = 1 - c
-            if alt[c] + h > L.PE + 0.01:
-                pags, alt, c = pags + 1, [L.TOPO, L.TOPO], 0
-        alt[c] += h + vao
-    return pags
+# ---------------------------------------------------------------- mood board em colagem (modelo Arte pp. 206–207)
+# Ajuste 04/12: "todos os moodboards como os de Arte: colagens, sem fundo branco, todo texto em fonte manuscrita".
+# Página E com o papel + fita e o título "Moodboard" da p.206 dela (doadora 206: fundo + papel_fita_ciano; título no
+# mesmo quadro [15,4 21,4 141,0 42,6], Titulo-Caixa); página D com o fundo da 207. Imagens do "Mood Board
+# HighQuality" (as mesmas da colagem v2, sem o fundo branco), agrupadas por filme como na colagem v2, sobrepostas;
+# os nomes dos filmes (texto da colagem v2, sem alteração) em Anotacao (Gladly Mailed), corpo dos rótulos grandes
+# dela (29,2 pt, p.207 "Tênis / desgastado").
+#   arquivo hq_NN: (x0, y0, largura) em mm; a altura vem da proporção da imagem; a ordem é a de empilhamento.
+COLAGEM = {
+    "E": {"imgs": [(3, 104, 46, 81), (1, 15, 64, 52), (2, 58, 76, 70),
+                   (4, 104, 124, 81),
+                   (11, 15, 186, 74), (12, 70, 212, 80), (13, 128, 236, 57)],
+          "rotulos": [("Vidas Secas", 132, 108, 185), ("A Balada de narayama", 15, 168, 103),
+                      ("Cinzas no paraíso", 15, 258, 69)]},
+    "D": {"imgs": [(8, 25, 22, 88), (5, 100, 46, 70), (6, 40, 92, 72),
+                   (10, 104, 146, 91), (7, 30, 158, 70), (9, 62, 206, 82)],
+          "rotulos": [("Conto de verão", 118, 112, 195), ("Raio verde", 150, 248, 195)]},
+}
+ROT = L.estilo_local("Anotacao", 29.2, 32)
 
 
-def grade(titulo, colagem, imgs):
-    """Mood board em grade, como no Todos os Sons (pp. 159–160: título + imagens em 2 colunas).
-    Geometria do modelo Life Style dela (padrao.md §7): 2 colunas de 83 mm com 4 mm de calha; 3,4 mm entre
-    imagens empilhadas (§8). 1ª página: título S1 + a colagem na largura da mancha; o resto das imagens
-    entra inteiro (sem recorte), em ordem, sempre na coluna mais curta."""
-    COL, CALHA, VAO = 83.0, 4.1, 3.4
-    pg = nova(nota=f"Prancha {titulo}")
-    y = ns["titulo_s1"](pg, titulo)
-    x0, x1 = L.mancha(pg["n"])
-    im = Image.open(colagem)
-    h = (x1 - x0) * im.height / im.width
-    ns["imagem"](pg, [x0, y, x1, y + h], colagem, "topo", "mood board (colagem)")
-    topo = y + h + VAO * 2
-    # sem página órfã (TdS: páginas de grade cheias): as imagens que passam da 1ª página se dividem por igual
-    # entre as páginas de continuação
-    na1 = 0
-    alt = [topo, topo]
-    for a in imgs:
-        w, hpx = Image.open(a).size
-        h = COL * hpx / w
-        c = 0 if alt[0] <= alt[1] else 1
-        if alt[c] + h > L.PE + 0.01:
-            c = 1 - c
-            if alt[c] + h > L.PE + 0.01:
-                break
-        alt[c] += h + VAO
-        na1 += 1
-    resto = len(imgs) - na1
-    n_cont = _cabe(imgs[na1:], COL, L.TOPO) if resto else 0
-    por_pag = -(-resto // n_cont) if n_cont else 0
-    REL.append({"grade": {"1a_pagina": na1, "continuacao": n_cont, "por_pagina": por_pag}})
-    recuo = (170.1 - 2 * COL - CALHA) / 2
-    # 1º passo: posições (página, coluna, y, h); 2º: nas páginas de continuação o bloco fica centrado na altura
-    # da mancha (como título + tabela, §9); na 1ª página a grade segue logo abaixo da colagem
-    lay, pi, alturas, nesta = [], 0, [topo, topo], 0
-    for k, a in enumerate(imgs):
-        w, hpx = Image.open(a).size
-        h = COL * hpx / w
-        c = 0 if alturas[0] <= alturas[1] else 1
-        if k == na1 or (k > na1 and nesta >= por_pag):
-            pi, alturas, nesta, c = pi + 1, [L.TOPO, L.TOPO], 0, 0
-        elif alturas[c] + h > L.PE + 0.01:
-            c = 1 - c
-        lay.append((pi, c, alturas[c], h, a))
-        alturas[c] += h + VAO
-        nesta += 1
-    desloc = {}
-    for p in {l[0] for l in lay if l[0] > 0}:
-        fundo = max(y + h for q, _, y, h, _ in lay if q == p)
-        desloc[p] = ((L.PE - L.TOPO) - (fundo - L.TOPO)) / 2
-    pags = {0: pg}
-    for p, c, yy, h, a in lay:
-        if p not in pags:
-            pags[p] = nova(nota=f"{titulo} (cont.)")
-        g = pags[p]
-        gx0 = L.mancha(g["n"])[0]
-        cx = gx0 + recuo + (0 if c == 0 else COL + CALHA)
-        yy += desloc.get(p, 0)
-        ns["imagem"](g, [cx, yy, cx + COL, yy + h], a, "topo", "mood board")
+def colagem(titulo_secao, arquivos):
+    pe = nova(nota=f"Moodboard {titulo_secao}")
+    pe["doadora"] = 206
+    pd = nova(nota=f"Moodboard {titulo_secao} (cont.)")
+    pd["doadora"] = 207
+    assert pe["n"] % 2 == 0, "a colagem abre na página E (como a 206 dela)"
+    texto(pe, [15.4, 21.4, 141.0, 42.6], [L.P("Titulo-Caixa", "Moodboard")])
+    for pg, lado in ((pe, "E"), (pd, "D")):
+        for k, x, y, w in COLAGEM[lado]["imgs"]:
+            a = arquivos[k - 1]
+            im = Image.open(a)
+            h = w * im.height / im.width
+            ns["imagem"](pg, [x, y, x + w, y + h], a, "topo", f"mood board hq_{k:02d}")
+        for txt, x, y_base, x1 in COLAGEM[lado]["rotulos"]:
+            texto(pg, [x, y_base - 20, x1, y_base], [L.P(ROT, txt)], vertical="base")
 
 
 # ================================================================= CADERNO DE FOTOGRAFIA
@@ -179,7 +141,7 @@ direcional(cred, [110.0, 238.8, 179.0, 262.8], "[CRÉDITO — o doc não traz 'p
 
 secao("Conceito de fotografia", [Ptx(p) for p in C["conceito"]])
 _mb = moodboard()
-grade("Mood board de fotografia", _mb[0], _mb[1:])
+colagem("de fotografia", _mb[1:])      # a colagem v2 (jpg com fundo branco) não entra: as mesmas imagens vêm do HQ
 pendente("Plantas de câmera e mapa de luz", "[PLANTAS DE CÂMERA E MAPA DE LUZ — o doc só traz o título e a pasta do Drive está vazia]")
 pendente("Equipe de fotografia", "[EQUIPE DE FOTOGRAFIA — o doc só traz o título; faltam funções e nomes (modelo Equipe, sem fundo)]")
 
