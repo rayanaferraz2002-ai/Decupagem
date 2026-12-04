@@ -274,3 +274,4 @@
 - 04/12 Produção: recebidos 5 links (conceito, equipe, agenda, cronograma, orçamento) → `materiais/producao/dl/` (fora do git). Caderno pp. 80–93 (14 pp.).
   Prévia/IDML da Produção **fora do git** (a agenda traz telefones e contatos de emergência). Agenda sem CPF/saúde/alimentação/endereço/data (colunas do TdS p.147; a confirmar).
   Abertos: cronograma (aba MELCHIOR, 70 semanas) sai a 1,6 pt deitado; orçamento (aba Melchior) a 5,7–6,8 pt deitado (6 pp.).
+- 04/12 (Rayana: "planilhas como as originais, não mude nada; pode ser 8 pt"): agenda com todas as colunas; cronograma e orçamento em 8 pt com blocos de colunas. Produção: pp. 80–133 (54 pp.). Assistência conferida: sem mudança.

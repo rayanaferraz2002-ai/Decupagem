@@ -6,9 +6,9 @@ Fontes (Drive, links enviados pela Rayana em 04/12) em materiais/producao/dl (fo
   conceito.docx ("conceito de produção - melchior"), equipe.docx ("EQUIPE DE PRODUÇÃO"),
   agenda.xlsx ("Agenda de equipe (Respostas)"), cronograma.xlsx (aba "Cronograma de equipe MELCHIOR"),
   orcamento.xlsx ("ORÇA_WMM_NOVO_02::11", aba "Melchior").
-Agenda: só as colunas que o Todos os Sons publica (p.147: função, nome, nome artístico, matrícula, telefone,
-contato de emergência) + nome do contato e filme; CPF, problemas de saúde, questões alimentícias, endereço e
-carimbo de data/hora ficam de fora (dados pessoais; a confirmar com a Rayana).
+Planilhas como as originais (Rayana 04/12: "não mude nada; pode ser 8 pt"): todas as colunas (a coluna oculta no
+original continua oculta); só a quebra de linha na agenda, para o texto das células não sair cortado.
+Contém dados pessoais (telefones, CPF, saúde, endereço): prévia/IDML/Links da Produção ficam fora do git.
 Uso: python3 indesign/aprovado/producao.py
 """
 import json
@@ -106,7 +106,6 @@ def seleciona(origem, destino, aba, tirar_colunas=(), quebra=False):
     return destino
 
 
-SENSIVEIS = ("carimbo", "cpf", "problemas de saúde", "questões alimentícias", "endereço")
 
 # ================================================================= CADERNO DE PRODUÇÃO
 assert len(PAGS) % 2 == 1, "a capa do caderno precisa cair em página par (E)"
@@ -122,7 +121,7 @@ cred = nova(sem_fundo=True, nota="Crédito")
 direcional(cred, [110.0, 238.8, 179.0, 262.8], "[CRÉDITO — falta o 'por …' (no doc do conceito: 'pedro kinker'; equipe: Rodrigo Lerner e Pedro Kinker)]")
 
 secao("Conceito de produção", [Ptx(p) for p in C["conceito"]])
-tabela("Agenda da equipe", planilha_pdf(seleciona("agenda", "agenda_sel", "Respostas do Formulário 1", SENSIVEIS, quebra=True)), "agenda")
+tabela("Agenda da equipe", planilha_pdf(seleciona("agenda", "agenda_sel", "Respostas do Formulário 1", quebra=True)), "agenda")
 tabela("Cronograma", planilha_pdf(seleciona("cronograma", "cronograma_sel", "Cronograma de equipe MELCHIOR")), "cronograma")
 tabela("Orçamento", planilha_pdf(seleciona("orcamento", "orcamento_sel", "Melchior")), "orcamento")
 ns["equipe"](["Equipe", "de Produção"], C["equipe"])

@@ -101,6 +101,39 @@ def _render(p, clip, s, nome):
     return link_png(nome, im), im
 
 
+def faixas_colunas(pecas, xa, xb, larg_pt, titulo):
+    """Corta a largura [xa, xb] em blocos de até larg_pt, sempre entre colunas (bordas verticais da tabela ou vãos
+    entre textos), nunca atravessando um texto."""
+    vert, spans = set(), []
+    for p, _ in pecas:
+        for b in p.get_text("dict")["blocks"]:
+            for ln in b.get("lines", []):
+                for sp in ln["spans"]:
+                    if sp["text"].strip():
+                        spans.append((sp["bbox"][0], sp["bbox"][2]))
+        for dr in p.get_drawings():
+            for it in dr["items"]:
+                if it[0] == "l" and abs(it[1].x - it[2].x) < 0.5 and abs(it[1].y - it[2].y) > 5:
+                    vert.add(round(it[1].x, 1))
+                elif it[0] == "re" and it[1].width < 1.5 and it[1].height > 5:
+                    vert.add(round(it[1].x0, 1))
+    ss = sorted(spans)
+    vaos = [(ss[k][1] + ss[k + 1][0]) / 2 for k in range(len(ss) - 1) if ss[k + 1][0] > max(b for _, b in ss[:k + 1]) + 1]
+    cortes = sorted(x for x in vert | set(vaos) if xa < x < xb and not any(a + 0.2 < x < b - 0.2 for a, b in spans))
+    faixas, cur = [], xa
+    while cur < xb - 0.5:
+        if xb - cur <= larg_pt:
+            faixas.append((cur, xb))
+            break
+        ok = [x for x in cortes if cur + 5 < x <= cur + larg_pt]
+        nx = ok[-1] if ok else cur + larg_pt
+        if not ok:
+            AVISOS.append(f"{titulo}: bloco de colunas cortado sem borda (coluna mais larga que a página)")
+        faixas.append((cur, nx))
+        cur = nx
+    return faixas
+
+
 def tabela(titulo, doc, chave, paginas=None, folha_por_pagina=False):
     pecas, (xa, xb), corpo0 = pecas_tabela(doc, paginas)
     larg_mm = (xb - xa) / MM
@@ -109,12 +142,17 @@ def tabela(titulo, doc, chave, paginas=None, folha_por_pagina=False):
         return tabela_em_pe(titulo, pecas, xa, xb, corpo0, chave)
     LARG = L.PE - L.TOPO
     s = LARG / larg_mm
-    REL.append({"tabela": titulo, "corpo_pt": round(corpo0 * s, 1), "giro": True})
+    faixas = [(xa, xb)]
     if corpo0 * s < MIN_PT:
-        AVISOS.append(f"{titulo}: {corpo0 * s:.1f} pt mesmo deitada (abaixo de 8)")
+        # 04/12 Rayana: "deixe as planilhas como as originais, não mude nada; pode ser 8 pt" → a planilha sai em 8 pt
+        # e, como na impressão de planilha larga, continua em blocos de colunas (cortes entre colunas): desce pelas
+        # linhas e depois passa ao bloco seguinte, cada bloco começando em página nova.
+        s = MIN_PT / corpo0
+        faixas = faixas_colunas(pecas, xa, xb, LARG * MM / s, titulo)
+    REL.append({"tabela": titulo, "corpo_pt": round(corpo0 * s, 1), "giro": True, "blocos_de_colunas": len(faixas)})
     k_img, pg, usado, disp, inicio = 0, None, 0.0, 0.0, 0.0
-    for p, blocos in pecas:
-        if folha_por_pagina and usado > 0:      # cada folha da planilha (ex.: OD 1…4) começa em página nova
+    for fi, (xa, xb), p, blocos in [(fi, fx, p, b) for fi, fx in enumerate(faixas) for p, b in pecas]:
+        if (folha_por_pagina and usado > 0) or (fi > 0 and p is pecas[0][0]):   # nova folha / novo bloco de colunas
             pg = None
         i = 0
         while i < len(blocos):
@@ -146,10 +184,11 @@ def tabela(titulo, doc, chave, paginas=None, folha_por_pagina=False):
             arq, im = _render(p, pymupdf.Rect(xa, ini, xb, fim), s, f"{chave}_{k_img:02d}.png")
             V = (fim - ini) / MM * s
             x = inicio + usado
-            pg["itens"].append({"t": "img", "r": [x, L.PE - LARG, x + V, L.PE], "arq": arq, "rot": True})
+            Lc = (xb - xa) / MM * s                   # comprimento do bloco ao longo da altura da página
+            pg["itens"].append({"t": "img", "r": [x, L.PE - Lc, x + V, L.PE], "arq": arq, "rot": True})
             sx, sy = X.spread_pt(pg["n"], x, L.PE)
-            pg["xml"].append(X.quadro_imagem((0, 0, LARG * MM, V * MM), arq.name, im.width, im.height, (0, 0),
-                                             LARG * MM / im.width, transf=f"0 -1 1 0 {L.fx(sx)} {L.fx(sy)}"))
+            pg["xml"].append(X.quadro_imagem((0, 0, Lc * MM, V * MM), arq.name, im.width, im.height, (0, 0),
+                                             Lc * MM / im.width, transf=f"0 -1 1 0 {L.fx(sx)} {L.fx(sy)}"))
             usado += V
             i = j + 1
             if disp - usado < 10:
