@@ -320,3 +320,11 @@
 - Faltam 12 (lista no LEIA-ME e em `cadernos/livro_vinculos.json`). No Drive: Fundo 4/5/6, Fundo - destaque,
   Divisao 1 (pasta Links do v2) e Fundo 1 (pasta do v1), todas > 10 MB (o conector não baixa). Fora do Drive:
   Papel 3, fita, Fundo - verde, Divisao 2, Divisao 3, equipe (só no computador dela).
+
+## 2026-12-05 — capa (referência ECO)
+- Recebido: `CAPAS_ECO_FINAL.pdf` (Illustrator, 1 p.) → `patterns/capa/` (fora do git). Livro terminado pela Rayana; falta a capa, em arquivo separado.
+- Medido: refile 445,4 × 297 mm; painéis ≈ 211,2 mm; lombada 23,1 mm (retângulo chapado sangrado); foto sangrada em cada
+  painel; lombada com ano no topo e título no pé, girados (leitura de baixo para cima); capa com elemento gráfico
+  (x 40,6–175 / y 77,3–211,7 mm) e título (x 69,1–146,3 / y 238,1–257,4 mm). Valores em `modelos.yaml` → `capa`.
+- Gerado: `indesign/aprovado/capa.py` → `saida/Melchior_Capa.idml` (1 spread de 3 páginas: quarta 210 · lombada · capa 210,
+  sangria 5) + `saida/Melchior_Capa_previa.pdf` (esquema). Áreas de texto/arte só na camada Direcionais.

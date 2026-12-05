@@ -61,3 +61,10 @@
 - Lado que ela não usou (ex.: Divisao 1 em página direita, Fundo 6/concreto_liso em página esquerda, Fundo 5 em página direita) = espelhado na lombada. Confirmar.
 - Pranchas/prints em Multiply: o fundo aparece através do branco; nas fotos escuras pode escurecer de leve. Alternativa: Normal (caixa branca).
 - Produção de Arte, Mapa, Orçamento, Equipe: sem fundo de "mundo" → só o mestre A (papel amassado), como 145–146.
+
+## Capa (05/12)
+- Lombada do Melchior (236 pp.): vem da gráfica (papel do miolo). Hoje PROVISÓRIA = 23,1 mm da ECO.
+- Painel 210 ou 211 mm (a ECO tem ~1,2 mm de folga por painel): confirmar com a gráfica.
+- Encadernação, orelhas, papel/acabamento da capa: gráfica.
+- Arte: Drive "Capa livro" 1.png / 2.png (~47 MB, o conector não baixa) — Rayana enviar ou aplicar no InDesign.
+- Textos da lombada (ano?) e da quarta capa: Rayana.

@@ -331,3 +331,17 @@ ajustes_aprovacao:        # pedido da cliente 04/12 (arte aprovada; só estes 4 
     escala_max: 1.6       # não ampliar o print além disso
     deitada_titulo_mm: 40     # faixa do título na página deitada (largura = altura da mancha, 253,1 mm)
     deitada_tabela_y_mm: 46   # tabela começa 46 mm abaixo da borda do título (na leitura deitada)
+
+capa:                     # MEDIDO na referência da Rayana (patterns/capa/CAPAS_ECO_FINAL.pdf, 05/12) — capa aberta numa peça só
+  altura: 297
+  largura_painel: 210     # miolo A4 (a ECO tem 211,2 por painel: confirmar com a gráfica se a capa leva folga)
+  lombada: 23.1           # PROVISÓRIO = lombada da ECO; a do Melchior (236 pp.) vem da gráfica → docs/pendencias.md
+  sangria: 5
+  lombada_faixa: Black    # ECO: retângulo chapado na lombada inteira, sangrado em cima e embaixo
+  # zonas em mm (x a partir da borda esquerda do painel; y a partir do topo do refile) — proporção da ECO
+  lombada_texto_topo: [14.2, 35.4]     # ano (ECO "2024"), texto girado lendo de baixo para cima
+  lombada_texto_pe: [248.2, 281.0]     # título (ECO "ECO"), girado
+  lombada_texto_largura: [7.3, 15.5]   # faixa do texto dentro da lombada de 23,1
+  frente_grafico: [40.6, 77.3, 175.0, 211.7]
+  frente_titulo: [69.1, 238.1, 146.3, 257.4]
+  imagem: sangrada em cada painel (quarta capa e capa), entra 5 mm sob a faixa da lombada
