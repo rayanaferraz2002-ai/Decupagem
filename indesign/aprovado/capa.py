@@ -96,9 +96,7 @@ def itens():
     m = "espaço reservado para a Rayana (modelo capa ECO)"
     it.append(direcional("quarta", [20, 120, P - 20, 160], f"[IMAGEM DA QUARTA CAPA (sangrada) — {m}]"))
     it.append(direcional("capa", [20, 20, P - 20, 60], f"[IMAGEM DA CAPA (sangrada) — {m}]"))
-    lx0, lx1 = C["lombada_texto_largura"]
-    k = LB / 23.1                                      # mantém a faixa centrada se a lombada mudar
-    lx0, lx1 = LB / 2 - (23.1 / 2 - lx0) * k, LB / 2 + (lx1 - 23.1 / 2) * k
+    lx0, lx1 = C["lombada_seguranca"], LB - C["lombada_seguranca"]   # textos longe das dobras
     y0, y1 = C["lombada_texto_topo"]
     it.append(direcional("lombada", [lx0, y0, lx1, y1], "[ANO / TEXTO]", girado=True))
     y0, y1 = C["lombada_texto_pe"]
@@ -158,9 +156,7 @@ def previa(destino):
     zonas = [(P + LB + 20, 20, 2 * P + LB - 20, 60, "IMAGEM DA CAPA"), (20, 120, P - 20, 160, "IMAGEM DA QUARTA CAPA")]
     fg, ft = C["frente_grafico"], C["frente_titulo"]
     zonas += [(P + LB + fg[0], fg[1], P + LB + fg[2], fg[3], "ELEMENTO GRÁFICO"), (P + LB + ft[0], ft[1], P + LB + ft[2], ft[3], "TÍTULO")]
-    lx0, lx1 = C["lombada_texto_largura"]
-    k = LB / 23.1
-    lx0, lx1 = LB / 2 - (23.1 / 2 - lx0) * k, LB / 2 + (lx1 - 23.1 / 2) * k
+    lx0, lx1 = C["lombada_seguranca"], LB - C["lombada_seguranca"]   # textos longe das dobras
     for y0, y1, t in [(*C["lombada_texto_topo"], "ANO"), (*C["lombada_texto_pe"], "TÍTULO")]:
         zonas.append((P + lx0, y0, P + lx1, y1, t))
     for x0, y0, x1, y1, t in zonas:
@@ -177,7 +173,7 @@ def previa(destino):
         for x in (-S - M, 2 * P + LB + S):
             pg.draw_line((ox + x * MM, oy + y * MM), (ox + (x + M) * MM, oy + y * MM), color=(0, 0, 0), width=0.4)
     pg.insert_text((ox, oy + (A + S + 8) * MM), f"Capa aberta {fx(2 * P + LB)} × {A} mm · painéis {P} mm · lombada {LB} mm "
-                   "(PROVISÓRIA: medida da ECO — confirmar com a gráfica) · sangria 5 mm", fontsize=8)
+                   "(PROVISÓRIA: 190 pp., papel a definir — confirmar com a gráfica) · sangria 5 mm", fontsize=8)
     for x, t in [(P / 2, "QUARTA CAPA"), (P + LB + P / 2, "CAPA")]:
         pg.insert_text((ox + x * MM - 25, oy - (S + 4) * MM), t, fontsize=9)
     d.save(destino)

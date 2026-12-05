@@ -335,7 +335,8 @@ ajustes_aprovacao:        # pedido da cliente 04/12 (arte aprovada; só estes 4 
 capa:                     # MEDIDO na referência da Rayana (patterns/capa/CAPAS_ECO_FINAL.pdf, 05/12) — capa aberta numa peça só
   altura: 297
   largura_painel: 210     # miolo A4 (a ECO tem 211,2 por painel: confirmar com a gráfica se a capa leva folga)
-  lombada: 23.1           # PROVISÓRIO = lombada da ECO; a do Melchior (236 pp.) vem da gráfica → docs/pendencias.md
+  lombada: 11.0           # PROVISÓRIO: 190 pp. = 95 folhas; meio da faixa dos papéis comuns (~9,5 a ~14 mm). Gráfica confirma → docs/pendencias.md
+  lombada_seguranca: 2.0  # textos da lombada a 2 mm de cada dobra (cabem mesmo se a lombada real for ~9,5 mm)
   sangria: 5
   lombada_faixa: Black    # ECO: retângulo chapado na lombada inteira, sangrado em cima e embaixo
   # zonas em mm (x a partir da borda esquerda do painel; y a partir do topo do refile) — proporção da ECO

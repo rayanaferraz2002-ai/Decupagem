@@ -332,3 +332,6 @@
 ## 2026-12-05 — total de páginas final
 - Rayana: "o nosso livro tem no total 190 pg" (o arquivo gerado tinha 236; ela finalizou o livro no InDesign).
 - Lombada da capa segue PROVISÓRIA (23,1 mm da ECO) até a gráfica informar com base em 190 pp. + papel do miolo.
+- Rayana não sabe o papel: "crie um arquivo com o miolo que seja bom para todos". Capa refeita com lombada 11 mm
+  (190 pp. = 95 folhas; meio da faixa ~9,5–14 mm dos papéis comuns) e textos da lombada a 2 mm de cada dobra.
+  Capa aberta 431 × 297 mm. Continua PROVISÓRIA até a gráfica.
