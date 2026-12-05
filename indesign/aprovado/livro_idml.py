@@ -165,6 +165,102 @@ def parte(cadernos, inicio, antes=(), depois_brancas=0, destino=None):
             "stories": len(stories)}, links
 
 
+# ---------------------------------------------------------------- vínculos do Arte no arquivo único
+def _fontes_locais():
+    """Imagens já recebidas (fora do git): nome → caminhos."""
+    loc = {}
+    for p in RAIZ.rglob("*"):
+        if p.is_file() and "saida" not in p.parts and p.suffix.lower() in (".png", ".jpg", ".jpeg"):
+            loc.setdefault(p.name, []).append(p)
+    return loc
+
+
+def _dims(p):
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    with Image.open(p) as im:
+        dpi = im.info.get("dpi", (72, 72))
+        return im.size, (float(dpi[0]) or 72.0, float(dpi[1]) or 72.0)
+
+
+def relinka_unico(idml, pasta_links):
+    """Todo vínculo do arquivo único passa a apontar para a pasta Links do pacote. Cópia exata (mesmo tamanho em
+    bytes) ou mesma imagem em outra compressão (mesmos pixels): entra como está. Mesma imagem em outra resolução:
+    entra e o quadro recebe a escala que mantém o mesmo tamanho na página. Sem arquivo aqui: fica listado para a
+    Rayana copiar para a pasta Links (mesmo nome)."""
+    loc = _fontes_locais()
+    zi = zipfile.ZipFile(idml)
+    arqs = {n: zi.read(n) for n in zi.namelist()}
+    zi.close()
+    rel = {"exatos": [], "mesmos_pixels": [], "outra_resolucao": [], "faltam": {}}
+    rx = re.compile(r'(<Image [^>]*?ItemTransform=")([^"]+)("(?:(?!</Image>).)*?<GraphicBounds Left=")([^"]+)(" Top=")([^"]+)'
+                    r'(" Right=")([^"]+)(" Bottom=")([^"]+)("(?:(?!</Image>).)*?LinkResourceURI=")([^"]+)("[^>]*?)(/?>)', re.S)
+
+    def troca(m):
+        g = list(m.groups())
+        uri = g[11]
+        nome = uri.split("/")[-1].replace("file:", "").replace("%20", " ")
+        if uri.startswith(URI):
+            return m.group(0)
+        g[11] = URI + nome.replace(" ", "%20")
+        destino = pasta_links / nome
+        tam = re.search(r'LinkResourceSize="0~([0-9a-f]+)"', g[12])
+        tam = int(tam.group(1), 16) if tam else -1
+        ppi = re.search(r'ActualPpi="([\d.]+)', g[0])
+        ppi = float(ppi.group(1)) if ppi else 72.0
+        cands = loc.get(nome, [])
+        exato = [p for p in cands if p.stat().st_size == tam]
+        if exato:
+            if not destino.exists():
+                shutil.copy2(exato[0], destino)
+            rel["exatos"].append(nome)
+            return "".join(g)
+        if not cands:
+            rel["faltam"][nome] = tam
+            return "".join(g)
+        l, t, r, b = (float(g[k]) for k in (3, 5, 7, 9))
+        melhor = None
+        for p in cands:
+            if "fundos_do_pdf" in p.parts:      # extraída do PDF: não é o original
+                continue
+            try:
+                (w, h), (dx, dy) = _dims(p)
+            except Exception:
+                continue
+            nw, nh = w * 72 / dx, h * 72 / dy
+            # mesma proporção e resolução igual ou maior que a do original (nunca piora a imagem)
+            if abs(nw / nh - (r - l) / (b - t)) < 0.01 and w >= (r - l) * ppi / 72 - 2:
+                if melhor is None or w > melhor[1]:
+                    melhor = (p, w, nw, nh)
+        if melhor is None:
+            rel["faltam"][nome] = tam
+            return "".join(g)
+        p, _, nw, nh = melhor
+        if not destino.exists():
+            shutil.copy2(p, destino)
+        k = (r - l) / nw
+        if abs(k - 1) < 0.002:
+            rel["mesmos_pixels"].append(nome)
+            return "".join(g)
+        t6 = [float(v) for v in g[1].split()]
+        ex = t6[4] + l * t6[0] + t * t6[2]          # o canto (l, t) antigo vira a origem (0, 0) nova
+        ey = t6[5] + l * t6[1] + t * t6[3]
+        g[1] = " ".join(L.fx(v) for v in [t6[0] * k, t6[1] * k, t6[2] * k, t6[3] * k, ex, ey])
+        g[3], g[5], g[7], g[9] = "0", "0", L.fx(nw), L.fx(nh)
+        rel["outra_resolucao"].append(nome)
+        return "".join(g)
+    for n in list(arqs):
+        if n.startswith(("Spreads/", "MasterSpreads/")):
+            arqs[n] = rx.sub(troca, arqs[n].decode("utf-8")).encode("utf-8")
+    with zipfile.ZipFile(idml, "w") as zo:
+        zo.writestr(zipfile.ZipInfo("mimetype"), arqs.pop("mimetype"), compress_type=zipfile.ZIP_STORED)
+        for n, d in arqs.items():
+            zo.writestr(n, d, compress_type=zipfile.ZIP_DEFLATED)
+    for k in ("exatos", "mesmos_pixels", "outra_resolucao"):
+        rel[k] = sorted(set(rel[k]))
+    return rel
+
+
 rel = lambda c: json.loads((RAIZ / f"cadernos/{c}/relatorio.json").read_text(encoding="utf-8"))
 pac = RAIZ / "saida/Melchior_Livro_InDesign"
 if pac.exists():
@@ -193,6 +289,8 @@ for nm in sorted(l1 | l2 | lu):
         shutil.copy2(achou[0], pac / "Links" / nome)
     else:
         faltam.append(nome)
+VINC = relinka_unico(pac / "Melchior_Livro.idml", pac / "Links")
+(RAIZ / "cadernos/livro_vinculos.json").write_text(json.dumps(VINC, ensure_ascii=False, indent=1), encoding="utf-8")
 shutil.copy2(RAIZ / "indesign/aprovado/juntar-livro.jsx", pac / "juntar-livro.jsx")      # um .indd só
 shutil.copy2(RAIZ / "indesign/aprovado/montar-livro.jsx", pac / "montar-livro.jsx")      # alternativa: Livro .indb
 (pac / "LEIA-ME.txt").write_text(f"""Melchior — livro inteiro editável (InDesign)
@@ -200,8 +298,10 @@ shutil.copy2(RAIZ / "indesign/aprovado/montar-livro.jsx", pac / "montar-livro.js
 >>> ARQUIVO ÚNICO: Melchior_Livro.idml (pp. 1–{pu['paginas'][1]}, já com o seu Caderno de Arte dentro).
   1. Descompacte esta pasta em C:/Users/rodri/Desktop/RENAN/ com o nome "Pasta Melchior_Livro".
   2. No InDesign: Arquivo > Abrir > Melchior_Livro.idml. Depois Arquivo > Salvar como > Melchior_Livro.indd.
-  As imagens do Arte continuam vinculadas à sua pasta "Pasta Melchior_Caderno_de_Arte_v1/Links";
-  as dos outros cadernos, à pasta Links deste pacote. Se faltar vínculo: Janela > Vínculos > Revincular.
+  TODAS as imagens (inclusive as do Arte) estão vinculadas à pasta Links deste pacote.
+  Faltam {len(VINC['faltam'])} imagens que não tenho aqui. Copie-as para a pasta Links (mesmo nome) antes de abrir:
+{chr(10).join('    - ' + n for n in sorted(VINC['faltam']))}
+  Se o InDesign avisar vínculo ausente: Janela > Vínculos > selecione > Revincular > pasta Links.
 
 Se o arquivo único não abrir, use as partes abaixo (plano B).
 
@@ -226,4 +326,4 @@ zipf = RAIZ / "saida/Melchior_Livro_InDesign.zip"
 if zipf.exists():
     zipf.unlink()
 shutil.make_archive(str(zipf)[:-4], "zip", pac.parent, pac.name)
-print(json.dumps({"unico": pu, "parte1": p1, "parte2": p2, "vinculos": len(l1 | l2), "faltando": faltam}, ensure_ascii=False))
+print(json.dumps({"vinc": {k: len(v) for k, v in VINC.items()}, "faltam": VINC["faltam"], "unico": pu, "parte1": p1, "parte2": p2, "vinculos": len(l1 | l2), "faltando": faltam}, ensure_ascii=False))

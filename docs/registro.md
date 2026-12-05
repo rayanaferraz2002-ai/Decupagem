@@ -311,3 +311,12 @@
   sem escala). Nada mais do Arte foi alterado. Vínculos do Arte seguem para a pasta Links do Arte dela.
 - Verificado: XML válido, IDs sem repetição, páginas 1–236 em ordem, spreads pares começando em página par.
 - Partes 1/2 + scripts continuam no pacote como plano B.
+
+## 2026-12-05 — vínculos do Arte (Rayana: "perdi os links do caderno de arte")
+- Arquivo único: todos os vínculos (Arte incluído) apontam para `Pasta Melchior_Livro/Links`; imagens copiadas para o pacote.
+- Das 124 imagens do Arte: 74 cópias exatas + 30 mesma imagem/mesmos pixels (recebidas antes, fora do git);
+  9 em outra resolução (≥ a dela), quadro ajustado para o mesmo tamanho na página (diferença ≤ 0,44 pt).
+  Imagens extraídas do PDF não foram usadas (não são o original).
+- Faltam 12 (lista no LEIA-ME e em `cadernos/livro_vinculos.json`). No Drive: Fundo 4/5/6, Fundo - destaque,
+  Divisao 1 (pasta Links do v2) e Fundo 1 (pasta do v1), todas > 10 MB (o conector não baixa). Fora do Drive:
+  Papel 3, fita, Fundo - verde, Divisao 2, Divisao 3, equipe (só no computador dela).
