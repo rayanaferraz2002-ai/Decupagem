@@ -328,3 +328,7 @@
   (x 40,6–175 / y 77,3–211,7 mm) e título (x 69,1–146,3 / y 238,1–257,4 mm). Valores em `modelos.yaml` → `capa`.
 - Gerado: `indesign/aprovado/capa.py` → `saida/Melchior_Capa.idml` (1 spread de 3 páginas: quarta 210 · lombada · capa 210,
   sangria 5) + `saida/Melchior_Capa_previa.pdf` (esquema). Áreas de texto/arte só na camada Direcionais.
+
+## 2026-12-05 — total de páginas final
+- Rayana: "o nosso livro tem no total 190 pg" (o arquivo gerado tinha 236; ela finalizou o livro no InDesign).
+- Lombada da capa segue PROVISÓRIA (23,1 mm da ECO) até a gráfica informar com base em 190 pp. + papel do miolo.

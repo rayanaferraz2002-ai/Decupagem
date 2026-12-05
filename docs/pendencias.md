@@ -63,7 +63,7 @@
 - Produção de Arte, Mapa, Orçamento, Equipe: sem fundo de "mundo" → só o mestre A (papel amassado), como 145–146.
 
 ## Capa (05/12)
-- Lombada do Melchior (236 pp.): vem da gráfica (papel do miolo). Hoje PROVISÓRIA = 23,1 mm da ECO.
+- Lombada do Melchior (190 pp., informado pela Rayana 05/12): vem da gráfica (papel do miolo). 190 não é múltiplo de 4: confirmar com a gráfica. Hoje PROVISÓRIA = 23,1 mm da ECO.
 - Painel 210 ou 211 mm (a ECO tem ~1,2 mm de folga por painel): confirmar com a gráfica.
 - Encadernação, orelhas, papel/acabamento da capa: gráfica.
 - Arte: Drive "Capa livro" 1.png / 2.png (~47 MB, o conector não baixa) — Rayana enviar ou aplicar no InDesign.
